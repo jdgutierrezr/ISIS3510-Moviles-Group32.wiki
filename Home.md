@@ -5,7 +5,7 @@
 **Team:** [Team Name]
 
 **Members:**
-- [Name 1]
+- Juan David Gutierrez Rodriguez
 - [Name 2]
 - [Name 3]
 - [Name 4]
