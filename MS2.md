@@ -116,7 +116,7 @@
 |---|---|
 | Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/juandavid-transcript.md) |
 | Catalina | ([Transcript](https://github.com/user-attachments/files/31089086/New.Recording.5.mp3.zip) |
-| *[Name]* | [Transcript/Audio/Video]() |
+| Manuela Ragua | [Audio](https://github.com/user-attachments/files/31090176/Entrevista.smartfood.victoria.mp3.zip)|
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
