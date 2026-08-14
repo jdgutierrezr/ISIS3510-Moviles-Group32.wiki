@@ -162,3 +162,7 @@
 | *[Name 2]* | *[E.g., script, recording]* |
 | *[Name 3]* | *[E.g., sketches, storyboard]* |
 | *[Name 4]* | *[E.g., voice-over, assembly]* |
+
+---
+
+[⬅️ Go to Sprint 1](Sprint-1)
