@@ -78,9 +78,25 @@
 
 ---
 
-### Interview 5 - Conducted by: *[Member's name]*
+### Interview 5 - Conducted by: Manuela Ragua
 
-*(Repeat the same structure as Interview 1)*
+- **Interviewee:** *Karin Guerrero*
+- **Addressed problem:** smart food management
+- **Date / Duration:** *August 14 2026 - 4 minutes*
+
+| # | Question | Purpose |
+|---|---|---|
+| 1 | What do you do and who do you live with? | Introductory question |
+| 2 | How do you keep track of the food you have at home? | Understand her habits |
+| 3 | Can you remember a situation when you forgot about some food you had at home? | Identify experiences |
+| 4 | What do you do to keep track of food expiration dates? | Understand her habits |
+| 5 | Have you ever had to throw away food because it expired or went bad? | Impact of the problem |
+| 6 | What is the most frustrating part of managing the food you have at home? | Identify main sub-problems |
+| 7 | Have you ever tried using an app, notes, or reminders to solve this problem?| current solutions and their limitations |
+| 8 | How do you usually decide what you are going to eat or cook? | Understand habits |
+| 9 | If there were a mobile app where you could keep track of the food you have, receive expiration notifications, and get recipe suggestions, do you think it would be useful? | Validate the solution |
+| 10 | What would make you use this app regularly? | Identify factors for continued use |
+| 11 | What other features would you like the app to have? | Identify user needs and opportunities |
 
 ---
 
