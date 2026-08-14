@@ -6,10 +6,10 @@
 
 | # | Problem | Brief description / justification |
 |---|---|---|
-| 1 | Wellness Made Fun                     | *Usually when it comes to wellness and mental health the most difficult part comes from putting on the work to change and adapt new habits, a fun idea to make abilities and habits more palpable sounds really interesting* |
+| 1 | Wellness Made Fun                     | Usually when it comes to wellness and mental health the most difficult part comes from putting on the work to change and adapt new habits, a fun idea to make abilities and habits more palpable sounds really interesting |
 | 2 | Side-Quests: Breaking out the routine | *[Why the team found it interesting]* |
 | 3 | Smart Food Management                 | Many students and young people live on their own. Because of their busy daily routines, they often don't have time to check their fridges or manage their food. We believe this is a common problem in university communities, especially for students who move from other cities to start living alone. |
-| 4 | Girl Math                              | *Not many people actually has financial education and that comes with challenges itself, girl math is a trendy way of calling a problem that many young adults come across when they star to manage their own money* |
+| 4 | Girl Math                              | Not many people actually has financial education and that comes with challenges itself, girl math is a trendy way of calling a problem that many young adults come across when they star to manage their own money |
 
 ---
 
