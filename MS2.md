@@ -6,10 +6,10 @@
 
 | # | Problem | Brief description / justification |
 |---|---|---|
-| 1 | Wellness Made Fun                     | *[Why the team found it interesting]* |
+| 1 | Wellness Made Fun                     | *Usually when it comes to wellness and mental health the most difficult part comes from putting on the work to change and adapt new habits, a fun idea to make abilities and habits more palpable sounds really interesting* |
 | 2 | Side-Quests: Breaking out the routine | *[Why the team found it interesting]* |
 | 3 | Smart Food Management                 | *[Why the team found it interesting]* |
-| 4 | Finanzas                              | *[Why the team found it interesting]* |
+| 4 | Girl Math                              | *Not many people actually has financial education and that comes with challenges itself, girl math is a trendy way of calling a problem that many young adults come across when they star to manage their own money* |
 
 ---
 
