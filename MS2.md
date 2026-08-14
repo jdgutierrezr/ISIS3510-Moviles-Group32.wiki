@@ -97,24 +97,32 @@
 
 > For each interview, identify **4 complete situations**.
 
-### Situations — Interview 1
+### Situations - Interview 1 (Mariana Medina)
 
-| Situation | What? (What are they doing?) | How? (How do they behave?) | Why? (Why do they do it like that?) | Who? (Who is involved?) |
+| Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|
-| 1 | *[Description of the observed/reported action]* | *[How they behave, using descriptive adjectives]* | *[Educated guess about motivations]* | *[Profile/personality of the participant]* |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
+| 1 | Mariana opens her fridge and finds containers/jars she doesn't recognize, having to open them just to identify what's inside | She reacts with amusement/resignation ("jaja"), treating it as a normal, recurring annoyance rather than a big deal | She lives alone and buys items assuming she'll use them up quickly, but ends up forgetting about them since there's no system to track what she already has | University student living alone, has been managing her own kitchen for a while, casual and easygoing about small inconveniences |
+| 2 | Sauces and yogurt sit unused in her fridge for long periods and often expire before she gets to use them | She shows mild resignation about the sauces (barely notices until it's too late), but is slightly more attentive with yogurt, actively checking dates to consume it in time | She doesn't use sauces frequently, so they get pushed to the back of the fridge and forgotten; with yogurt she's more careful because she associates it with quicker spoilage | Same profile — cooks and manages groceries entirely on her own, applies inconsistent effort depending on the product |
+| 3 | When she realizes food has gone bad, she doesn't get angry at the situation itself | She describes feeling guilt rather than anger ("mal genio conmigo misma"), framing wasted food as wasted money | She associates food waste directly with financial loss, and blames herself for not managing her groceries better, showing a personal sense of responsibility | Budget-conscious student living independently, self-critical about household management |
+| 4 | When she doesn't know what to cook with what's available, she sometimes ends up ordering delivery instead of cooking | She seems slightly frustrated with herself, admitting she "doesn't come up with anything" to cook | Without a clear view of her available ingredients, she can't easily plan a meal, so ordering food becomes the easier default option | University student with limited time/energy to plan meals, prioritizes convenience when overwhelmed by uncertainty |
 
-### Situations — Interview 2
-
-*(Same table)*
-
-### Situations — Interview 3
+### Situations - Interview 2
 
 *(Same table)*
 
-### Situations — Interview 4
+### Situations - Interview 3
+
+*(Same table)*
+
+### Situations - Interview 4
+
+*(Same table)*
+
+### Situations - Interview 5
+
+*(Same table)*
+
+### Situations - Interview 6
 
 *(Same table)*
 
