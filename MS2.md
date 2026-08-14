@@ -99,8 +99,8 @@
 
 | Interviewer | Interview |
 |---|---|
-| Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/juandavid-transcript.md) |
-| Catalina | [Transcript]([text] ) |
+| Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/juandavid-transcript.md) |
+| Catalina | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/catalina-transcript.md) |
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
@@ -147,17 +147,10 @@
 
 > Minimum of 2 journey maps, based on the interviews. Include images/diagrams.
 
-### Journey Map 1 — *[Fictional persona/user name]*
-**Problem/process:** *[Description of the analyzed process]*
+### Journey Map 1 — Mariana Medina
+**Problem/process:** Deciding what to cook with what's available at home
 
-| Stage | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stage 5 |
-|---|---|---|---|---|---|
-| **Activities** | | | | | |
-| **Thoughts/Emotions** | 🙂/😐/😞 | | | | |
-| **Pain points** | | | | | |
-| **Improvement opportunities** | | | | | |
-
-*[Insert journey map image/diagram here]*
+![Mariana's Journey Map](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/journey-maps/Journey-map-JuanDavid.png)
 
 ---
 
