@@ -6,10 +6,10 @@
 
 | # | Problem | Brief description / justification |
 |---|---|---|
-| 1 | *[Problem name]* | *[Why the team found it interesting]* |
-| 2 | *[Problem name]* | *[Why the team found it interesting]* |
-| 3 | *[Problem name]* | *[Why the team found it interesting]* |
-| 4 | *[Problem name]* | *[Why the team found it interesting]* |
+| 1 | Wellness Made Fun                     | *[Why the team found it interesting]* |
+| 2 | Side-Quests: Breaking out the routine | *[Why the team found it interesting]* |
+| 3 | Smart Food Management                 | *[Why the team found it interesting]* |
+| 4 | Finanzas                              | *[Why the team found it interesting]* |
 
 ---
 
