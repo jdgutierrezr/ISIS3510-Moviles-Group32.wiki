@@ -75,7 +75,7 @@
 
 ---
 
-## 3. Interview Summary (Audio)
+## 3. Interview Summary
 
 - 🎧 **Podcast-style audio summary (max 5 min):** [Link to audio file]
 - Must include the most relevant clips from **all** interviews.
@@ -93,7 +93,7 @@
 
 ---
 
-## 4. Situations - What–How–Why–Who Method
+## 4. Situations
 
 > For each interview, identify **4 complete situations**.
 
@@ -177,7 +177,7 @@
 
 ---
 
-## 7. Video – Low-Fidelity Prototype
+## 7. Low-Fidelity Prototype
 
 - 🎥 **Video link:** [Link]
 - **Presented solution:** *[Name of the first chosen solution]*
