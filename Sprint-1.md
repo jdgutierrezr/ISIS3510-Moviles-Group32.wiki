@@ -1,6 +1,4 @@
 # 🚀 Sprint 1
-
-## 📋 Micro Sprints
  
 | Micro Sprint | Description | Page |
 |---|---|---|
