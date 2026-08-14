@@ -33,9 +33,24 @@
 
 ---
 
-### Interview 2 - Conducted by: *[Member's name]*
+### Interview 2 - Conducted by: Sharik Paola Galviz Meza
 
-*(Repeat the same structure as Interview 1)*
+- **Interviewee:** Carolina Ceballos
+- **Problem addressed:** Side-Quests
+- **Date / Duration:** August 14th, 2026 - 10 minutes
+
+| # | Question | Purpose |
+|---|----------|---------|
+1 | What does a typical day look like for you, and how do you usually spend your free time? | Understand their routine and context|
+2 | When was the last time you wanted to do something different from your usual routine? | Identify the need to break out of routine|
+3 | What did you do, and how did you find that activity? | Understand how they currently discover new experiences|
+4 | Have you ever wanted to try something but ended up not doing it? Why? | Identify barriers and frustrations|
+5 | What usually motivates you to try a new activity? | Understand motivations|
+6 | If you wanted to find something new to do in Bogotá, where would you look? | Identify current ways of discovering events and activities|
+7 | Have you ever missed an event or plan because you found out about it too late? | Validate the information/discovery problem|
+8 | Would you use an app that suggests small activities or “side-quests” based on your interests, time, or location? Why or why not? | Explore interest in the proposed concept|
+9 | What would make you actually use an app like this regularly? | Identify key requirements and opportunities|
+
 
 ---
 
