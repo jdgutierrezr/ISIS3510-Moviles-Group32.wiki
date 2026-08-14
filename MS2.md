@@ -5,7 +5,7 @@
 | # | Problem | Brief description / justification |
 |---|---|---|
 | 1 | Wellness Made Fun | Usually when it comes to wellness and mental health the most difficult part comes from putting on the work to change and adapt new habits, a fun idea to make abilities and habits more palpable sounds really interesting |
-| 2 | Side-Quests: Breaking out the routine | *[Why the team found it interesting]* |
+| 2 | Side-Quests: Breaking out the routine | People often struggle to break out of their routines and find the motivation to try new things. They may want to explore new activities, experiences, or situations, but staying within their comfort zone feels easier and more familiar, making it hard to introduce variety and spontaneity into everyday life. Incorporating "side-quests" across multiple categories (food, art, sports, social events, nature) could encourage people to step outside their routines through a playful, game-like dynamic. As a complement, we proposed adding a calendar of events happening in Bogotá, fed by activity accounts on Instagram, so users always have access to the latest plans without needing to actively search for them. |
 | 3 | Smart Food Management | Many students and young people live on their own. Because of their busy daily routines, they often don't have time to check their fridges or manage their food. We believe this is a common problem in university communities, especially for students who move from other cities to start living alone. |
 | 4 | Girl Math | Not many people actually has financial education and that comes with challenges itself, girl math is a trendy way of calling a problem that many young adults come across when they star to manage their own money |
 
