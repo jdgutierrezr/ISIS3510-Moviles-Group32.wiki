@@ -100,7 +100,7 @@
 | Interviewer | Interview |
 |---|---|
 | Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/juandavid-transcript.md) |
-| *[Name]* | [Transcript/Audio/Video]() |
+| Catalina | [Transcript]([text](New Recording 5.m4a)) |
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
