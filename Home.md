@@ -1,37 +1,37 @@
-# 🏠 Home - [Nombre del Proyecto]
+# 🏠 Home - [Project Name]
 
-**Curso:** ISIS-3510 - Construcción de Aplicaciones Móviles
+**Course:** ISIS 3510 - Construcción de Aplicaciones Móviles
 
-**Equipo:** [Nombre del equipo]
+**Team:** [Team Name]
 
-**Integrantes:**
-- [Nombre 1]
-- [Nombre 2]
-- [Nombre 3]
-- [Nombre 4]
-- [Nombre 5]
-- [Nombre 6]
-
----
-
-## 📖 Sobre el proyecto
-
-*[Breve descripción del proyecto/app: 2-3 líneas sobre qué problema resuelve y para quién.]*
+**Members:**
+- [Name 1]
+- [Name 2]
+- [Name 3]
+- [Name 4]
+- [Name 5]
+- [Name 6]
 
 ---
 
-## 🗺️ Índice de Entregables
+## 📖 About the project
 
-El proyecto está organizado en **4 Sprints**, cada uno compuesto por **4 Micro Sprints (MS)**.
+*[Brief description of the project/app: 2-3 lines about what problem it solves and for whom.]*
+
+---
+
+## 🗺️ Deliverables Index
+
+The project is organized into **4 Sprints**, and each one has **4 Micro Sprints (MS)**.
 
 ### 🚀 Sprint 1
-| Micro Sprint | Descripción | Página |
+| Micro Sprint | Description | Page |
 |---|---|---|
-| [MS1]() | *[Título/objetivo del MS1]*      | [MS1](MS1) |
+| [MS1]() | *[MS1 title/goal]* | [MS1](MS1) |
 | [MS2]() | Design thinking process practice | [MS2](MS2) |
-| [MS3]() | *[Título/objetivo del MS3]*      | [MS3](MS3) |
-| [MS4]() | *[Título/objetivo del MS4]*      | [MS4](MS4) |
+| [MS3]() | *[MS3 title/goal]* | [MS3](MS3) |
+| [MS4]() | *[MS4 title/goal]* | [MS4](MS4) |
 
 ---
 
-*Wiki mantenida por el equipo [Nombre del equipo] - ISIS-3510*
+*Wiki maintained by team [Team Name] - ISIS-3510*
