@@ -8,7 +8,7 @@
 - Juan David Gutierrez Rodriguez
 - Manuela Galarza Velasco
 - Sharik Paola Galviz Meza
-- [Name 4]
+- Manuela Victoria Ragua Perez
 - [Name 5]
 - [Name 6]
 
