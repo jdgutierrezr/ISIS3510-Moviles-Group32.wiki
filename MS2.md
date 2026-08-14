@@ -49,7 +49,19 @@
 
 ### Interview 4 — Conducted by: *[Member's name]*
 
-*(Repeat the same structure — add as many sections as there are team members)*
+- **Interviewee:** *[Name or profile description]*
+- **Addressed problem:** * Girl Math*
+- **Date / Duration:** *[Date] — [Duration]*
+
+| # | Question | Purpose |
+|---|---|---|
+| 1 | How do you usually manage your spending or daily budget? | *Introductory question* |
+| 2 | Do you usually use an application, like Excel, or do you do it mentally? | *Introductory question* |
+| 3 | How often do you or your friends use jokes or creative reasoning to justify a purchase you knew you didn't need? Can you give me a recent example? | *Exploration of the hypothesis* |
+| 4 | At the end of the month, have you ever been surprised to see how much you spent in total? | * Impact of the problem* |
+| 5 | Do you think these small mental justifications affect your actual ability to save or meet long-term financial goals? | *Impact of the problem*|
+| 6 | Did you feel stressed or guilty when you realized that the mental calculation you made did not reflect the reality of your finances? | *Impact of the problem*|
+| 7 | If there were a digital tool or mobile app that could help you visualize the cumulative impact of these "small, justifiable expenses," would you like to use it? How would you prefer it to alert you without feeling judgmental or scolding you? | *Opportunities and solutions*|
 
 ---
 
