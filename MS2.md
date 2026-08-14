@@ -2,66 +2,76 @@
 
 ## 1. Selected Problems
 
-> List of the 4 problems chosen as a team based on the MS2-O1 activity.
-
 | # | Problem | Brief description / justification |
 |---|---|---|
-| 1 | Wellness Made Fun                     | Usually when it comes to wellness and mental health the most difficult part comes from putting on the work to change and adapt new habits, a fun idea to make abilities and habits more palpable sounds really interesting |
+| 1 | Wellness Made Fun | Usually when it comes to wellness and mental health the most difficult part comes from putting on the work to change and adapt new habits, a fun idea to make abilities and habits more palpable sounds really interesting |
 | 2 | Side-Quests: Breaking out the routine | *[Why the team found it interesting]* |
-| 3 | Smart Food Management                 | Many students and young people live on their own. Because of their busy daily routines, they often don't have time to check their fridges or manage their food. We believe this is a common problem in university communities, especially for students who move from other cities to start living alone. |
-| 4 | Girl Math                              | Not many people actually has financial education and that comes with challenges itself, girl math is a trendy way of calling a problem that many young adults come across when they star to manage their own money |
+| 3 | Smart Food Management | Many students and young people live on their own. Because of their busy daily routines, they often don't have time to check their fridges or manage their food. We believe this is a common problem in university communities, especially for students who move from other cities to start living alone. |
+| 4 | Girl Math | Not many people actually has financial education and that comes with challenges itself, girl math is a trendy way of calling a problem that many young adults come across when they star to manage their own money |
 
 ---
 
 ## 2. Interview Structure
 
-> One table for each interview conducted. Remember: a minimum of 1 interview per team member.
+### Interview 1 - Conducted by: Juan David Gutiérrez Rodríguez
 
-### Interview 1 — Conducted by: *[Member's name]*
-
-- **Interviewee:** *[Name or profile description]*
-- **Addressed problem:** *[Which of the 4 problems]*
-- **Date / Duration:** *[Date] — [Duration]*
+- **Interviewee:** Mariana Medina (university student, lives alone)
+- **Problem addressed:** Smart Food Management
+- **Date / Duration:** August 13th, 2026 - 30 minutes
 
 | # | Question | Purpose |
-|---|---|---|
-| 1 | *[Question]* | *[E.g., Get to know the interviewee / icebreaker]* |
-| 2 | *[Question]* | *[E.g., Understand the problem they experience]* |
-| 3 | *[Question]* | *[E.g., Go deeper into a specific aspect]* |
-| 4 | *[Question]* | *[E.g., Validate team hypotheses]* |
-| ... | | |
-
-**Participation evidence:** *[Photo, video call screenshot, link to individual recording, etc.]*
+|---|----------|---------|
+| 1 | Do you live alone or with someone else? Who usually cooks at your place? | Icebreaker / understand her context |
+| 2 | What's your usual routine for grocery shopping or buying food? | Understand her current routine |
+| 3 | Tell me about the last time you opened your fridge and weren't sure what you had | Detect if she experiences the "not knowing what's available" problem |
+| 4 | Has it ever happened that food went bad or expired without you noticing? Tell me about that time | Validate the food expiration problem |
+| 5 | When that happens, how do you feel? Are you annoyed, does it not bother you? | Explore the emotional response |
+| 6 | What do you usually do when you don't know what to cook with what you have at home? | Understand how she currently solves the problem |
+| 7 | Have you ever used an app, list, or notes to keep track of your food? | Find out if she already uses or has tried existing solutions |
+| 8 | If you had something that warned you when food was about to expire, would you use it? Why or why not? | Validate interest in the proposed solution |
+| 9 | What frustrates you the most or takes up the most time in your routine when it comes to food at home? | Trying to reveal problems not yet considered |
 
 ---
 
-### Interview 2 — Conducted by: *[Member's name]*
+### Interview 2 - Conducted by: *[Member's name]*
 
 *(Repeat the same structure as Interview 1)*
 
 ---
 
-### Interview 3 — Conducted by: *[Member's name]*
+### Interview 3 - Conducted by: *[Member's name]*
 
 *(Repeat the same structure)*
 
 ---
 
-### Interview 4 — Conducted by: *[Member's name]*
+### Interview 4 - Conducted by: *[Member's name]*
 
 - **Interviewee:** *[Name or profile description]*
-- **Addressed problem:** * Girl Math*
-- **Date / Duration:** *[Date] — [Duration]*
+- **Addressed problem:** Girl Math
+- **Date / Duration:** *[Date] - [Duration]*
 
 | # | Question | Purpose |
 |---|---|---|
-| 1 | How do you usually manage your spending or daily budget? | *Introductory question* |
-| 2 | Do you usually use an application, like Excel, or do you do it mentally? | *Introductory question* |
-| 3 | How often do you or your friends use jokes or creative reasoning to justify a purchase you knew you didn't need? Can you give me a recent example? | *Exploration of the hypothesis* |
-| 4 | At the end of the month, have you ever been surprised to see how much you spent in total? | *Impact of the problem* |
-| 5 | Do you think these small mental justifications affect your actual ability to save or meet long-term financial goals? | *Impact of the problem*|
-| 6 | Did you feel stressed or guilty when you realized that the mental calculation you made did not reflect the reality of your finances? | *Impact of the problem*|
-| 7 | If there were a digital tool or mobile app that could help you visualize the cumulative impact of these "small, justifiable expenses," would you like to use it? How would you prefer it to alert you without feeling judgmental or scolding you? | *Opportunities and solutions*|
+| 1 | How do you usually manage your spending or daily budget? | Introductory question |
+| 2 | Do you usually use an application, like Excel, or do you do it mentally? | Introductory question |
+| 3 | How often do you or your friends use jokes or creative reasoning to justify a purchase you knew you didn't need? Can you give me a recent example? | Exploration of the hypothesis |
+| 4 | At the end of the month, have you ever been surprised to see how much you spent in total? | Impact of the problem |
+| 5 | Do you think these small mental justifications affect your actual ability to save or meet long-term financial goals? | Impact of the problem |
+| 6 | Did you feel stressed or guilty when you realized that the mental calculation you made did not reflect the reality of your finances? | Impact of the problem |
+| 7 | If there were a digital tool or mobile app that could help you visualize the cumulative impact of these "small, justifiable expenses," would you like to use it? How would you prefer it to alert you without feeling judgmental or scolding you? | Opportunities and solutions |
+
+---
+
+### Interview 5 - Conducted by: *[Member's name]*
+
+*(Repeat the same structure as Interview 1)*
+
+---
+
+### Interview 6 - Conducted by: *[Member's name]*
+
+*(Repeat the same structure as Interview 1)*
 
 ---
 
@@ -70,7 +80,7 @@
 - 🎧 **Podcast-style audio summary (max 5 min):** [Link to audio file]
 - Must include the most relevant clips from **all** interviews.
 
-### Full Interviews (audio or transcript — no time limit)
+### Full Interviews (audio or transcript - no time limit)
 
 | Interview | Interviewer | Full Audio | Transcript |
 |---|---|---|---|
@@ -81,7 +91,7 @@
 
 ---
 
-## 4. Situations — What–How–Why–Who Method
+## 4. Situations - What–How–Why–Who Method
 
 > For each interview, identify **4 complete situations**.
 
