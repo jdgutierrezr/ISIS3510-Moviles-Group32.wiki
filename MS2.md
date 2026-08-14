@@ -17,7 +17,7 @@
 
 - **Interviewee:** Mariana Medina (university student, lives alone)
 - **Problem addressed:** Smart Food Management
-- **Date / Duration:** August 13th, 2026 - 30 minutes
+- **Date / Duration:** August 13th, 2026 - 10 minutes
 
 | # | Question | Purpose |
 |---|----------|---------|
@@ -80,14 +80,16 @@
 - 🎧 **Podcast-style audio summary (max 5 min):** [Link to audio file]
 - Must include the most relevant clips from **all** interviews.
 
-### Full Interviews (audio or transcript - no time limit)
+### Full Interviews
 
-| Interview | Interviewer | Full Audio | Transcript |
-|---|---|---|---|
-| 1 | *[Name]* | [Link] | [Link] |
-| 2 | *[Name]* | [Link] | [Link] |
-| 3 | *[Name]* | [Link] | [Link] |
-| 4 | *[Name]* | [Link] | [Link] |
+| Interviewer | Interview |
+|---|---|---|
+| Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/juandavid-transcript.md) |
+| *[Name]* | [Transcript/Audio/Video]() |
+| *[Name]* | [Transcript/Audio/Video]() |
+| *[Name]* | [Transcript/Audio/Video]() |
+| *[Name]* | [Transcript/Audio/Video]() |
+| *[Name]* | [Transcript/Audio/Video]() |
 
 ---
 
