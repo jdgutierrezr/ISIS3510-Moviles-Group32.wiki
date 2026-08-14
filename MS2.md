@@ -60,11 +60,11 @@
 
 ---
 
-### Interview 4 - Conducted by: *[Member's name]*
+### Interview 4 - Conducted by: Catalina Villacris
 
-- **Interviewee:** *[Name or profile description]*
+- **Interviewee:** *Sebastian Salazar*
 - **Addressed problem:** Girl Math
-- **Date / Duration:** *[Date] - [Duration]*
+- **Date / Duration:** *August 14 2026 - 4 minutes*
 
 | # | Question | Purpose |
 |---|---|---|
