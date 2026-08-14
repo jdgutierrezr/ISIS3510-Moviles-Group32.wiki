@@ -1,7 +1,7 @@
-### 🏠 [Home](Home)
-&nbsp;&nbsp;&nbsp;📖 [About the project](about-the-project)
+## 🏠 [Home](Home)
+#### &nbsp;&nbsp;&nbsp;📖 [About the project](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/wiki#-about-the-project)
 
-&nbsp;&nbsp;&nbsp;📗 [Deliverables Index](deliverables-index)
+#### &nbsp;&nbsp;&nbsp;📗 [Deliverables Index](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/wiki#%EF%B8%8F-deliverables-index)
  
-### 🚀 [Sprint 1](Sprint-1)
-&nbsp;&nbsp;&nbsp;#### 📄 [MS2](MS2)
+## 🚀 [Sprint 1](Sprint-1)
+### &nbsp;&nbsp;&nbsp;📄 [MS2](MS2)
