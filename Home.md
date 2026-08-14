@@ -6,7 +6,7 @@
 
 **Members:**
 - Juan David Gutierrez Rodriguez
-- [Name 2]
+- Manuela Galarza Velasco
 - [Name 3]
 - [Name 4]
 - [Name 5]
