@@ -83,7 +83,7 @@
 ### Full Interviews
 
 | Interviewer | Interview |
-|---|---|---|
+|---|---|
 | Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/juandavid-transcript.md) |
 | *[Name]* | [Transcript/Audio/Video]() |
 | *[Name]* | [Transcript/Audio/Video]() |
