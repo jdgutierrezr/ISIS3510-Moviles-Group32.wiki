@@ -92,8 +92,7 @@
 
 ## 3. Interview Summary
 
-- 🎧 **Podcast-style audio summary (max 5 min):** [Link to audio file]
-- Must include the most relevant clips from **all** interviews.
+- 🎧 **Podcast-style audio summary:** [Link to audio file]()
 
 ### Full Interviews
 
@@ -109,8 +108,6 @@
 ---
 
 ## 4. Situations
-
-> For each interview, identify **4 complete situations**.
 
 ### Situations - Interview 1 (Mariana Medina)
 
@@ -145,9 +142,7 @@
 
 ## 5. Journey Maps
 
-> Minimum of 2 journey maps, based on the interviews. Include images/diagrams.
-
-### Journey Map 1 — Mariana Medina
+### Journey Map 1 - Mariana Medina
 **Problem/process:** Deciding what to cook with what's available at home
 
 ![Mariana's Journey Map](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/journey-maps/Journey-map-JuanDavid.png)
