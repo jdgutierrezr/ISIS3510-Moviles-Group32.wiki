@@ -224,7 +224,11 @@ Situation | What? | How? | Why? | Who?|
 5. As a group, grouped similar ideas together and discussed them.
 6. Voted using dot voting to select the top solutions.
 
-**Process evidence:**  *[Photos of the board, Miro/Figjam screenshots, etc.]*
+**Process evidence:**  
+
+<img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/7524ccf8-e1c9-4653-b589-2279c72adae6" />
+<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/38c9a2c1-e1b1-4795-b312-14b2a97b4bf9" />
+
 
 ### Generated Solutions
 
