@@ -241,7 +241,9 @@ Situation | What? | How? | Why? | Who?|
 
 **Tool used:** Google Stitch (AI-assisted UI design tool), used to generate a low-fidelity, playful prototype of "Side Quests" based on the solutions selected during our brainstorming session.
 
-- 🎥 **Video link:** [Link]
+- 🎥 **Video link:** [Link](https://github.com/user-attachments/assets/7fd838e4-29ab-4b6c-a02e-bde125d9cb2e)
+
+
 - **Presented solution:** Side Quests — a gamified app that suggests personalized "side quests" to help users break out of their routine, combining random quest suggestions, a Bogotá events calendar, and a points/streaks gamification system.
 
 **Video content includes:**
