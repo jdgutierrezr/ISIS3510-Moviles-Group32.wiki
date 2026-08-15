@@ -56,7 +56,6 @@
 
 ### Interview 3 - Conducted by: Manuela Galarza
 
-### Interview 3 - Conducted by: [tu nombre]
 - **Interviewee:** Tomás Galarza
 - **Problem addressed:** Side-Quests
 - **Date / Duration:** August 14th - ~4 minutes
