@@ -117,7 +117,7 @@
 
 ---
 
-### Interview 6 - Conducted by: *[Member's name]*
+### Interview 6 - Conducted by: *Daniel Reales*
 
 *(Repeat the same structure as Interview 1)*
 
