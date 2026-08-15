@@ -54,9 +54,27 @@
 
 ---
 
-### Interview 3 - Conducted by: *[Member's name]*
+### Interview 3 - Conducted by: Manuela Galarza
 
-*(Repeat the same structure)*
+### Interview 3 - Conducted by: [tu nombre]
+- **Interviewee:** Tomás Galarza
+- **Problem addressed:** Side-Quests
+- **Date / Duration:** August 14th - ~4 minutes
+
+| # | Question | Purpose |
+|---|----------|---------|
+| 1 | Tell me a bit about yourself: what do you do and what does your typical week look like? | Get to know the interviewee and their context |
+| 2 | On a normal day, how varied would you say your routine is? | Soft entry into the topic |
+| 3 | When was the last time you did something different from what you usually do? Tell me about that experience. | Check whether the problem shows up in practice |
+| 4 | Would you like to do more different things than what you normally do? Why don't you do it more often? | Identify perceived barriers |
+| 5 | What does it feel like when you think about stepping out of your routine? | Understand the emotional dimension |
+| 6 | What holds you back the most from trying something new? | Identify root cause of the problem |
+| 7 | When you do feel like doing something different, how do you find out what activities are available? | Validate the calendar/discovery complement |
+| 8 | Has there ever been an event or plan you missed because you didn't find out in time? | Look for concrete evidence of the discovery problem |
+| 9 | If an app suggested "challenges" or "quests" to get you out of your routine, would that appeal to you? | Validate the gamified side-quest concept |
+| 10 | What categories of activities would interest you most? | Gather design input |
+| 11 | If there was a calendar with the latest plans/events in Bogotá in one place, would you use it? | Validate the calendar idea |
+| 12 | Is there anything else you'd like to add? | Leave room for extra insights |
 
 ---
 
@@ -138,9 +156,14 @@
 
 *(Same table)*
 
-### Situations - Interview 3
+### Situations - Interview 3 (Tomás)
 
-*(Same table)*
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | He follows nearly the same weekly schedule (university Mon-Fri, work, resting on weekends) with little variety. | He doesn't actively seek out anything different, sticking to the same subjects and routine every week. | He feels too busy and doesn't think he has time to add new things. | Busy university student who studies and works at the same time. |
+| 2 | He has missed several concerts of bands he likes because he found out too late. | He relies on social media and recommendations from friends to hear about events. | He lacks a centralized, timely way of finding out about events he cares about. | Someone interested in music and events but passive about seeking information. |
+| 3 | When he does have free time, coordinating plans with friends is difficult because they are busy too. | He waits for everyone's schedules to align instead of doing something on his own. | Coordinating with equally busy people limits his chances to break his routine. | Social student who prefers doing activities accompanied rather than alone. |
+| 4 | He'd be willing to try a "quest" suggested by an app without putting in extra effort himself. | He sees it as appealing precisely because the app does the searching for him. | He wants variety but doesn't want to spend time researching options himself. | Young student open to novelty but time-constrained and effort-averse to planning. |
 
 ### Situations - Interview 4
 
