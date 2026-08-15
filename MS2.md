@@ -37,7 +37,7 @@
 
 - **Interviewee:** Carolina Ceballos
 - **Problem addressed:** Side-Quests
-- **Date / Duration:** August 14th, 2026 - 10 minutes
+- **Date / Duration:** August 14th, 2026 - 4 minutes
 
 | # | Question | Purpose |
 |---|----------|---------|
