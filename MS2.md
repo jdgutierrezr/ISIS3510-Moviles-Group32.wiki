@@ -136,7 +136,7 @@
 | Manuela Ragua | [Audio](https://github.com/user-attachments/files/31090176/Entrevista.smartfood.victoria.mp3.zip)|
 | Manuela Galarza | [Audio](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/entrevista_tomas.mp4)|
 | Sharik Galviz | [Audio](https://github.com/user-attachments/assets/5dff4602-f36f-4122-8fe1-dbbeac3e4f31) |
-| *[Name]* | [Transcript/Audio/Video]() |
+| Daniel Reales | [Audio](https://github.com/user-attachments/files/31095375/Interview.mp3)|
 
 ---
 
