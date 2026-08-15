@@ -204,7 +204,12 @@ Situation | What? | How? | Why? | Who?|
 
 ### Situations - Interview 6
 
-
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | He earns additional money by working as an English tutor at the university. | He uses his tutoring income for personal expenses instead of relying entirely on his parents. | Earning his own money gives him greater financial independence and freedom when deciding what to buy. | Engineering student who still receives parental support but is beginning to generate his own income. |
+| 2 | He spent his first tutoring paycheck on clothes almost immediately. | He completed the purchase in about 30 seconds and later regretted how quickly the money disappeared. | He wanted to use his first personal earnings to buy something for himself, but did not have a spending plan or budget. | Young student and first-time earner who is vulnerable to impulsive discretionary spending. |
+| 3 | He prepares lunch at home and takes it to the university instead of buying food on campus. | He changed his routine after noticing that purchasing lunch at the university was significantly more expensive. | He wants to reduce a frequent expense and make his available money last longer. | Budget-conscious university student who adapts his habits when he identifies opportunities to save. |
+| 4 | He manages his finances week by week without using a financial planner or budgeting application. | He keeps general saving and investing guidelines in mind, but does not consistently track expenses or plan toward specific goals. | He and many students his age are not fully conscious of the long-term impact of financial decisions and tend to view saving and investing as concerns for older adults. | Financially curious young adult who recognizes the value of planning but has not yet adopted a structured system. |
 
 ---
 
