@@ -146,9 +146,14 @@
 
 *(Same table)*
 
-### Situations - Interview 5
+### Situations - Interview 5 (Karin Guerrero)
 
-*(Same table)*
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | She checks her fridge when she needs something instead of keeping an inventory of her food. | She relies on memory and forgets the products she already has. | She doesnt have a system or tool to keep track of her food | University student living alone who is responsible for managing her groceries. |
+| 2 | She forgets about food like vegetables and fruit in the fridge, causing them to go bad. | She notices days later when she checks the fridge again. | Food can be forgotten when its not visible, especially when she is busy with university. | University student who manages her food but does not regularly check all she has. |
+| 3 | She throws away fruits, vegetables, and dairy because they expire. | She feels frustrated because she ended up forgetting the food and loses it and the money. | Her responsibilities make it easy to forget about food before it expires. | Independent student who is responsible for her own food management and wants to avoid wasting money. |
+| 4 | She chooses a simple meal or orders food when she doesnt know what to cook with what she has. | She looks at what she has, but if she cant think of a recipe she chooses another option. | She has difficulty knowing what she can prepare with the ingredients at home. | University student with a busy schedule who values convenient and easy meal options. |
 
 ### Situations - Interview 6
 
