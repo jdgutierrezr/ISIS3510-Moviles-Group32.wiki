@@ -117,7 +117,7 @@
 
 ---
 
-### Interview 6 - Conducted by: *Daniel Reales*
+### Interview 6 - Conducted by: Daniel Reales
 
 - **Interviewee:** Mateo Reales
 - **Addressed problem:** Girl Math
@@ -202,7 +202,7 @@ Situation | What? | How? | Why? | Who?|
 | 3 | She throws away fruits, vegetables, and dairy because they expire. | She feels frustrated because she ended up forgetting the food and loses it and the money. | Her responsibilities make it easy to forget about food before it expires. | Independent student who is responsible for her own food management and wants to avoid wasting money. |
 | 4 | She chooses a simple meal or orders food when she doesnt know what to cook with what she has. | She looks at what she has, but if she cant think of a recipe she chooses another option. | She has difficulty knowing what she can prepare with the ingredients at home. | University student with a busy schedule who values convenient and easy meal options. |
 
-### Situations - Interview 6
+### Situations - Interview 6 (Mateo Reales)
 
 | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|
