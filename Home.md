@@ -10,7 +10,7 @@
 - Sharik Paola Galviz Meza
 - Manuela Victoria Ragua Perez
 - [Name 5]
-- [Name 6]
+- Daniel Reales
 
 ---
 
