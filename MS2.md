@@ -244,8 +244,8 @@ Situation | What? | How? | Why? | Who?|
 
 **Process evidence:**  
 
-<img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/7524ccf8-e1c9-4653-b589-2279c72adae6" />
-<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/38c9a2c1-e1b1-4795-b312-14b2a97b4bf9" />
+![Evidence 1](https://github.com/user-attachments/assets/7524ccf8-e1c9-4653-b589-2279c72adae6)
+![Evidence 2](https://github.com/user-attachments/assets/38c9a2c1-e1b1-4795-b312-14b2a97b4bf9)
 
 ### Generated Solutions (top voted)
 | # | Solution | Source Situation / Interview | Brief description |
