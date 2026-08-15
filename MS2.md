@@ -79,9 +79,9 @@
 
 ### Interview 4 - Conducted by: Catalina Villacris
 
-- **Interviewee:** *Sebastian Salazar*
+- **Interviewee:** Sebastian Salazar
 - **Addressed problem:** Girl Math
-- **Date / Duration:** *August 14 2026 - 4 minutes*
+- **Date / Duration:** August 14 2026 - 4 minutes
 
 | # | Question | Purpose |
 |---|---|---|
@@ -97,9 +97,9 @@
 
 ### Interview 5 - Conducted by: Manuela Ragua
 
-- **Interviewee:** *Karin Guerrero*
+- **Interviewee:** Karin Guerrero
 - **Addressed problem:** smart food management
-- **Date / Duration:** *August 14 2026 - 4 minutes*
+- **Date / Duration:** August 14 2026 - 4 minutes
 
 | # | Question | Purpose |
 |---|---|---|
@@ -132,7 +132,7 @@
 | Interviewer | Interview |
 |---|---|
 | Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/juandavid-transcript.md) |
-| Catalina | ([Transcript](https://github.com/user-attachments/files/31089086/New.Recording.5.mp3.zip) |
+| Catalina | [Transcript](https://github.com/user-attachments/files/31089086/New.Recording.5.mp3.zip) |
 | Manuela Ragua | [Audio](https://github.com/user-attachments/files/31090176/Entrevista.smartfood.victoria.mp3.zip)|
 | Manuela Galarza | [Audio](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/entrevista_tomas.mp4)|
 | Sharik Galviz | [Audio](https://github.com/user-attachments/assets/5dff4602-f36f-4122-8fe1-dbbeac3e4f31) |
@@ -204,11 +204,12 @@ Situation | What? | How? | Why? | Who?|
 
 ---
 
-### Journey Map 2 — Tomás
+### Journey Map 2 - Tomás
 
 **Problem/process:** Trying to break out of his routine and find something new to do
 
-<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/51d9fb04-74b5-4396-83ba-4a7d9e880bcb" />
+![Tomas's Journey Map](https://github.com/user-attachments/assets/51d9fb04-74b5-4396-83ba-4a7d9e880bcb)
+
 ---
 
 ## 6. Brainstorming Process
