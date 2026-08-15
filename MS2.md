@@ -239,22 +239,27 @@ Situation | What? | How? | Why? | Who?|
 
 ## 7. Low-Fidelity Prototype
 
+**Tool used:** Google Stitch (AI-assisted UI design tool), used to generate a low-fidelity, playful prototype of "Side Quests" based on the solutions selected during our brainstorming session.
+
 - 🎥 **Video link:** [Link]
-- **Presented solution:** *[Name of the first chosen solution]*
-- **Video content must explain:**
-  - The proposed solution
-  - How it came from the brainstorming process
-  - Participation of each member (evidence)
+- **Presented solution:** Side Quests — a gamified app that suggests personalized "side quests" to help users break out of their routine, combining random quest suggestions, a Bogotá events calendar, and a points/streaks gamification system.
 
-**Individual contribution evidence:**
+**Video content includes:**
+- The proposed solution and how it works
+- How each screen emerged from the brainstorming process (How Might We + voted solutions)
+- Evidence of each member's individual contribution
 
-| Member | Contribution to the prototype/video |
-|---|---|
-| *[Name 1]* | *[E.g., screen design, editing, narration]* |
-| *[Name 2]* | *[E.g., script, recording]* |
-| *[Name 3]* | *[E.g., sketches, storyboard]* |
-| *[Name 4]* | *[E.g., voice-over, assembly]* |
+### Individual Contribution Evidence
 
----
+| Member | Screen designed | Contribution |
+|---|---|---|
+| Sharik | Welcome / Onboarding | Designed the interests & energy level onboarding screen and narrated the intro in the video |
+| Victoria | Home / Random Quest | Designed the home screen with the Random Quest button and Quest of the Week card, narrated its section |
+| Juan David | Quest Detail | Designed the quest detail/accept screen, narrated its section |
+| Manuela | Calendar / Bogotá Events | Designed the events calendar screen, narrated its section |
+| Catalina | Profile / Points & Streaks | Designed the profile screen with points, streaks, and achievements, narrated its section |
+| Daniel | Quest Completed | Designed the quest completion/reward screen, narrated the closing section |
+
+All screens were generated using Stitch prompts crafted by the team, following a consistent color palette to keep the prototype visually cohesive across all 6 screens.
 
 [⬅️ Go to Sprint 1](Sprint-1)
