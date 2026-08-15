@@ -151,9 +151,15 @@
 | 3 | She feels guilty when she realizes her food has gone bad. | She feels regret instead of anger, seeing wasted food as wasted money. | She connects food waste to financial loss and blames herself for poor planning. | Budget conscious student living independently who feels responsible for her management. |
 | 4 | She orders delivery food when she does not know what to cook. | She feels frustrated with herself for not coming up with recipe ideas. | She cannot see her ingredients clearly, so ordering delivery becomes the easiest choice. | Busy university student who chooses convenience when meal planning gets hard. |
 
-### Situations - Interview 2
+### Situations - Interview 2 (Sharik Galviz)
 
-*(Same table)*
+Situation | What? | How? | Why? | Who?|
+-- | -- | -- | -- | --|
+1 | She spends most of her free time at home watching TV, using her phone, or reading. | She follows the same routine after spending most of the day at university. | She has very little free time, making familiar activities the easiest option. | University student with a busy schedule who spends most of her day at university.|
+2 | She joins activities she would not normally do when she is with her student group. | She participates in plans with the group and tries new experiences with them. | Having other people around makes it easier for her to break out of her usual routine. | Social university student who enjoys trying new things but benefits from having company.|
+3 | She often decides not to try activities she is interested in. | She avoids doing them when she cannot find someone willing to go with her. | She does not want to experience new activities alone and feels that others may not want to change their routines. | Student who wants to try new experiences but depends on having company.|
+4 | She looks for new activities mainly through TikTok and social media. | She watches recommendations and experiences shared by other people. | She wants to escape a monotonous routine and finds it difficult when activities are far from where she lives or when she discovers events too late. | University student looking for personalized and accessible ways to discover new experiences.|
+
 
 ### Situations - Interview 3 (Tomás)
 
