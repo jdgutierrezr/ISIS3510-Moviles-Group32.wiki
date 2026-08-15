@@ -138,7 +138,7 @@
 
 ## 3. Interview Summary
 
-- 🎧 **Podcast-style audio summary:** [Link to audio file]()
+- 🎧 **Podcast-style audio summary:** [Link](https://youtu.be/gnHfNfTSRkE)
 
 ### Full Interviews
 
