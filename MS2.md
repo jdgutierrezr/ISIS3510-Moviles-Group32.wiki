@@ -204,7 +204,7 @@ Situation | What? | How? | Why? | Who?|
 
 ---
 
-### Journey Map 2 — Tomás*
+### Journey Map 2 — Tomás
 
 **Problem/process:** Trying to break out of his routine and find something new to do
 
@@ -213,15 +213,17 @@ Situation | What? | How? | Why? | Who?|
 
 ## 6. Brainstorming Process
 
-**Methodology used:** *[E.g., Crazy 8s, Brainwriting, SCAMPER, etc. — reference to MS2-C1]*
+**Methodology used:** How Might We (HMW)
 
 **Followed procedure:**
-1. *[Step 1 of the process, e.g., review of situations and journey maps]*
-2. *[Step 2, e.g., individual idea generation]*
-3. *[Step 3, e.g., sharing and grouping ideas]*
-4. *[Step 4, e.g., voting/prioritization]*
+1. Reviewed the situations, journey maps, and interview insights collected for each problem.
+2. Selected two problems to focus on: Smart Food Management and Side-Quests, based on the strength of the evidence gathered in the interviews.
+3. For each problem, defined a vision statement and translated key pain points into "How Might We" questions.
+4. Each team member individually generated 2-3 solution ideas per HMW question on sticky notes (Canva board).
+5. As a group, grouped similar ideas together and discussed them.
+6. Voted using dot voting to select the top solutions.
 
-**Process evidence:** *[Photos of the board, Miro/Figjam screenshots, etc.]*
+**Process evidence:**  *[Photos of the board, Miro/Figjam screenshots, etc.]*
 
 ### Generated Solutions
 
