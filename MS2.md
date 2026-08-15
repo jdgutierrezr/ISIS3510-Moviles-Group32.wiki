@@ -192,12 +192,11 @@
 
 ---
 
-### Journey Map 2 — *[Fictional persona/user name]*
+### Journey Map 2 — Tomás*
 
-*(Same structure as Journey Map 1)*
+**Problem/process:** Trying to break out of his routine and find something new to do
 
-*[Insert journey map image/diagram here]*
-
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/51d9fb04-74b5-4396-83ba-4a7d9e880bcb" />
 ---
 
 ## 6. Brainstorming Process
