@@ -229,17 +229,13 @@ Situation | What? | How? | Why? | Who?|
 <img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/7524ccf8-e1c9-4653-b589-2279c72adae6" />
 <img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/38c9a2c1-e1b1-4795-b312-14b2a97b4bf9" />
 
-
-### Generated Solutions
-
-| # | Solution | Source Situation / Journey Map / Interview | Brief description |
+### Generated Solutions (top voted)
+| # | Solution | Source Situation / Interview | Brief description |
 |---|---|---|---|
-| 1 | *[Solution name]* | *[Reference]* | *[Description]* |
-| 2 | *[Solution name]* | *[Reference]* | *[Description]* |
-| 3 | *[Solution name]* | *[Reference]* | *[Description]* |
-| ... | | | |
-
----
+| 1 | Random "mystery quest" button | Interview 3 (Tomás), Situation 4 | A slot-machine-style button that instantly assigns a quest to the user, removing the need to browse or decide, appealing to users who want variety without extra effort. |
+| 2 | Gamification: points & streaks system | Interview 2 (Carolina) & Interview 3 (Tomás) | Users earn points for completing quests and build a weekly "streak," turning breaking the routine into a game-like, motivating habit rather than a chore. |
+| 3 | Events calendar (fed by Instagram accounts) | Interview 3 (Tomás), Situation 2; original problem complement | A centralized calendar showing the latest plans and events in Bogotá, solving the recurring problem of finding out about events too late (e.g., missed concerts). |
+| 4 | Filter by energy level and interests | Interview 3 (Tomás), Situation 1 | Users set their interests and available time/energy, and the app only suggests quests that match, addressing the barrier of feeling "too busy" to plan something new. |
 
 ## 7. Low-Fidelity Prototype
 
