@@ -119,7 +119,20 @@
 
 ### Interview 6 - Conducted by: *Daniel Reales*
 
-*(Repeat the same structure as Interview 1)*
+- **Interviewee:** Mateo Reales
+- **Addressed problem:** Girl Math
+- **Date / Duration:** August 14 2026 - 6 minutes
+
+| # | Question | Purpose |
+|---|---|---|
+| 1 | How do you manage to organize your personal finances and personal financial goals? | Introductory question |
+| 2 | How do you budget for your expense categories? | Introductory question |
+| 3 | Do you feel that you are already in control of your personal finances? | Exploration of the hypothesis |
+| 4 | Do you personally feel that you run out of money or that you would use it differently? | Impact of the problem |
+| 5 | What financial decisions hurt you or you feel remorse about? | Impact of the problem |
+| 6 | Do you think finances are relevant for young students such as yourself? | Impact of the problem |
+| 7 | What would you find compelling about a system that allows you to understand the implications of your financial decisions? | Opportunities and solutions |
+
 
 ---
 
@@ -191,7 +204,7 @@ Situation | What? | How? | Why? | Who?|
 
 ### Situations - Interview 6
 
-*(Same table)*
+
 
 ---
 
