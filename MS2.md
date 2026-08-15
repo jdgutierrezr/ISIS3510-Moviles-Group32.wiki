@@ -164,9 +164,15 @@
 | 3 | When he does have free time, coordinating plans with friends is difficult because they are busy too. | He waits for everyone's schedules to align instead of doing something on his own. | Coordinating with equally busy people limits his chances to break his routine. | Social student who prefers doing activities accompanied rather than alone. |
 | 4 | He'd be willing to try a "quest" suggested by an app without putting in extra effort himself. | He sees it as appealing precisely because the app does the searching for him. | He wants variety but doesn't want to spend time researching options himself. | Young student open to novelty but time-constrained and effort-averse to planning. |
 
-### Situations - Interview 4
+### Situations - Interview 4 (Sebastian Salazar)
 
-*(Same table)*
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | He tries to keep track of his daily expenses and budget entirely in his head. | He struggles to maintain the routine and ends up losing track of where his money goes. | He lacks a formal backlog or system to log purchases consistently. |University student living independently who relies on mental math for his finances. |
+| 2 | He purchases clothes or non-essential items impulsively because they fit his personal style. | He buys them immediately without thinking much about whether he actually needs them.| He uses spontaneous emotional triggers to justify unnecessary spending. | Young adult who is vulnerable to impulsive buying habits due to poor financial organization.|
+| 3 | He acknowledges that his spending habits affect his long-term savings and emergency funds.| He feels regretful about overspending, but does not panic or get overly stressed. | He connects his lack of tracking to a real risk of lacking money for emergencies or required purchases | Budget-conscious student who feels responsible for his lack of financial discipline.|
+| 4 | He looks at digital tools that could help him visualize cumulative non-essential spending. | He evaluates app features carefully, preferring engaging mechanics over strict warnings. | He wants to build micro-habits without feeling judged, attacked, or scolded by the system.| User seeking supportive, gamified guidance to improve money habits.|
+
 
 ### Situations - Interview 5 (Karin Guerrero)
 
