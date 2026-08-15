@@ -151,7 +151,7 @@
 | 3 | She feels guilty when she realizes her food has gone bad. | She feels regret instead of anger, seeing wasted food as wasted money. | She connects food waste to financial loss and blames herself for poor planning. | Budget conscious student living independently who feels responsible for her management. |
 | 4 | She orders delivery food when she does not know what to cook. | She feels frustrated with herself for not coming up with recipe ideas. | She cannot see her ingredients clearly, so ordering delivery becomes the easiest choice. | Busy university student who chooses convenience when meal planning gets hard. |
 
-### Situations - Interview 2 (Sharik Galviz)
+### Situations - Interview 2 (Carolina Ceballos)
 
 Situation | What? | How? | Why? | Who?|
 -- | -- | -- | -- | --|
