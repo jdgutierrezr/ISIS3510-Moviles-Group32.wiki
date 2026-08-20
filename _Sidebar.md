@@ -12,3 +12,5 @@
 <br> &nbsp;&nbsp;&nbsp;&nbsp; [5. Journey maps](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/wiki/MS2#5-journey-maps)
 <br> &nbsp;&nbsp;&nbsp;&nbsp; [6. Brainstorming process](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/wiki/MS2#6-brainstorming-process)
 <br> &nbsp;&nbsp;&nbsp;&nbsp; [7. Low-fidelity prototype](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/wiki/MS2#7-low-fidelity-prototype)
+
+### &nbsp;&nbsp;&nbsp;📄 [MS3](MS3)
