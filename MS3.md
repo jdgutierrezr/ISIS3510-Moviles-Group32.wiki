@@ -22,7 +22,7 @@ For this brainstorming session, the team used **Silent Brainwriting**: each memb
  
 ## 2. Decision Process
  
-The team used an **Impact vs. Effort Matrix**, where all the sticky notes generated during the Silent Brainwriting session were dragged onto a four-quadrant chart, with *Impact* (how much value the idea brings to the user) vs *Effort* (how easy the idea would be to build within the semester). Ideas landing in the **High Impact / Low Effort** quadrant were prioritized as the core of the solution.
+The team used an Impact vs. Effort Matrix, where all the sticky notes generated during the Silent Brainwriting session were placed onto a four-quadrant chart, with Impact (how much value the idea brings to the user) vs. Effort (how easy the idea would be to build within the semester). Ideas landing in the High Impact / Low Effort quadrant were prioritized as the core of the solution.
  
 ### Evidence
  
@@ -33,9 +33,9 @@ The team used an **Impact vs. Effort Matrix**, where all the sticky notes genera
  
 **Chosen solution:** Popular activities to do in nearby places
  
-**Justification:** The idea was selected because it had a high impact and low effort, besides it solved the main need identified by the interviews, journey maps and past activities, which is helping people discover what they can do around them instead of having to search for activities independently and all the implications that leads. 
+**Justification:** The idea was selected because it had a high impact and low effort, and it addressed the main need identified through the interviews, journey maps, and past activities: helping people discover what they can do around them instead of having to search for activities independently and deal with the difficulties that this involves.
 
-Additionally, it can act as a foundation to incorporate more of the ideas expressed while brainstorming. For example, filters, categories, points and reviews can be added later on, but they are not essencial to fulfill the objetive.
+Additionally, it can act as a foundation for incorporating more of the ideas generated during brainstorming. For example, filters, categories, points, and reviews can be added later, but they are not essential to fulfilling the main objective.
  
 ---
  
