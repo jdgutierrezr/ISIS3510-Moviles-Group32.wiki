@@ -26,7 +26,8 @@ The team used an **Impact vs. Effort Matrix**, where all the sticky notes genera
  
 ### Evidence
  
-*Include a screenshot of the voting/matrix/prioritization exercise.*
+<img width="1920" height="1080" alt="4" src="https://github.com/user-attachments/assets/49e78b6a-bff0-4ed1-9042-b672c0047e7f" />
+
  
 ### Selected Idea
  
