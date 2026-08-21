@@ -138,6 +138,33 @@
 
 ## 3. Interview Summary
 
+### Key Excerpts
+
+**Interview 1 — Mariana Medina (Smart Food):**
+> "Abro la nevera y hay unos tarros por ahí que ni me acuerdo qué es, entonces toca destaparlos para saber qué es."
+> "La verdad no me da como rabia, más bien como culpa, porque uno piensa 'uy, boté comida y eso es plata perdida'."
+
+**Interview 2 — Carolina Ceballos (Side-Quests):**
+> "Cuando siento que ya mi vida está como muy monótona, o sea como que todos mis días son iguales..."
+> "Definitivamente [usaría la app], porque reúne todo lo que uno a veces busca en diferentes redes sociales y tenerlo en un mismo lugar facilitaría mucho las cosas."
+
+**Interview 3 — Tomás (Side-Quests):**
+> "Mi rutina no es variada, pues lo que hago repito las mismas materias semanalmente."
+> "Si la aplicación lo hiciera por mí, no tuviera que hacer más cosas. Sería bastante interesante."
+
+**Interview 4 — Sebastián Salazar (Girl Math):**
+> "Compro a veces cosas que sé que no son importantes sino que son impulsivas más que nada... si veo algún saco que me gusta mucho, lo compro sin pensarlo mucho."
+> "Con misiones tipo Duolingo, que no me ataque ni me juzgue, sino más bien que me motive a seguir intentándolo."
+
+**Interview 5 — Victoria (Smart Food):**
+> "Lo más frustrante es no saber exactamente qué tengo en la nevera... termino comprando cosas que ya tenía."
+> "Tendría que ser muy fácil y rápida de usar porque si tuviera que ingresar manualmente cada alimento, probablemente no la usaría."
+
+**Interview 6 — Mateo Reales (Girl Math):**
+> "My first paycheck was like 600,000 and just went in like a 30 second purchase which hurt a lot."
+> "I do not have a financial planner. I think it would be beneficial. I do not use it right now."
+
+
 - 🎧 **Podcast-style audio summary:** [Link](https://youtu.be/gnHfNfTSRkE)
 
 ### Full Interviews
