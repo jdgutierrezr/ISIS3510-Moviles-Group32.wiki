@@ -1,5 +1,15 @@
 # MS3 - Defining a Solution: Problem, Solution, Empathy Maps, and Personas
  
+## 0. MS2 Corrections
+
+Based on the feedback received for MS2, the following improvements were made:
+
+- **Journey Maps:** Rebuilt both journey maps (Mariana - Smart Food, and Tomás - Side-Quests) from scratch using a proper Customer Journey Map template in Canva, now including Customer Actions, Touch Points, Goals, Customer Experience (emotion curve), Pain Points, and Solutions for each stage. Both maps now follow the same consistent format.
+
+- **Interview Summary:** Added a "Key Excerpts" section with direct textual quotes from each of the 6 interviews, to complement the podcast-style audio summary with verifiable excerpts from the original conversations.
+
+- **Full Interviews:** Replaced download-only zip links with direct written transcripts uploaded to the repository, so each interview can be reviewed without needing to download any files. Audio links were kept alongside the new transcripts.
+
 ## 1. Brainstorming Process
  
 For this brainstorming session, the team used **Silent Brainwriting**: each member wrote ideas individually on their own color-coded sticky notes for 5 minutes in absolute silence, based on the situations and the emotional journey map.
