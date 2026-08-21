@@ -31,7 +31,7 @@ The team used an **Impact vs. Effort Matrix**, where all the sticky notes genera
  
 ### Selected Idea
  
-**Chosen solution:** [Name of selected idea]
+**Chosen solution:** Popular activities to do in nearby places
  
 **Justification:** [Explain why this idea was selected over the others, referencing the criteria/technique above]
  
