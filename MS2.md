@@ -168,15 +168,14 @@
 - 🎧 **Podcast-style audio summary:** [Link](https://youtu.be/gnHfNfTSRkE)
 
 ### Full Interviews
-
 | Interviewer | Interview |
 |---|---|
 | Juan David | [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/juandavid-transcript.md) |
-| Catalina | [Transcript](https://github.com/user-attachments/files/31089086/New.Recording.5.mp3.zip) |
-| Manuela Ragua | [Audio](https://github.com/user-attachments/files/31090176/Entrevista.smartfood.victoria.mp3.zip)|
-| Manuela Galarza | [Audio](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/entrevista_tomas.mp4)|
-| Sharik Galviz | [Audio](https://github.com/user-attachments/assets/5dff4602-f36f-4122-8fe1-dbbeac3e4f31) |
-| Daniel Reales | [Audio](https://github.com/user-attachments/files/31095375/Interview.mp3)|
+| Catalina | [Audio](https://github.com/user-attachments/files/31089086/New.Recording.5.mp3.zip) / [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/interview_catalina.md) |
+| Manuela Ragua | [Audio](https://github.com/user-attachments/files/31090176/Entrevista.smartfood.victoria.mp3.zip) / [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/interview_victoria.md) |
+| Manuela Galarza | [Audio](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/entrevista_tomas.mp4) / [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/interview_manuela.md) |
+| Sharik Galviz | [Audio](https://github.com/user-attachments/assets/5dff4602-f36f-4122-8fe1-dbbeac3e4f31) / [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/interview_sharik.md) |
+| Daniel Reales | [Audio](https://github.com/user-attachments/files/31095375/Interview.mp3) / [Transcript](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/interviews/interview_daniel.md) |
 
 ---
 
