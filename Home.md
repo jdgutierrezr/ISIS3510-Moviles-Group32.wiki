@@ -1,22 +1,18 @@
-# 🏠 Home - [Project Name]
+# 🏠 Home
 
 **Course:** ISIS 3510 - Construcción de Aplicaciones Móviles
-
-**Team:** [Team Name]
 
 **Members:**
 - Juan David Gutierrez Rodriguez
 - Manuela Galarza Velasco
 - Sharik Paola Galviz Meza
 - Manuela Victoria Ragua Perez
-- [Name 5]
+- Catalina Villacris
 - Daniel Reales
 
 ---
 
 ## 📖 About the project
-
-*[Brief description of the project/app: 2-3 lines about what problem it solves and for whom.]*
 
 ---
 
