@@ -218,8 +218,7 @@ Situation | What? | How? | Why? | Who?|
 ### Journey Map 1 - Mariana Medina
 **Problem/process:** Deciding what to cook with what's available at home
 
-<img width="1920" height="1080" alt="CJM smartFood" src="https://github.com/user-attachments/assets/f42d80a8-cd96-4ca1-903a-84f3efe2b7a9" />
-
+<img width="1920" height="1080" alt="CJM smart food" src="https://github.com/user-attachments/assets/a004b732-2711-4a81-bfe3-5a8bfe5bce09" />
 
 ---
 
@@ -227,7 +226,7 @@ Situation | What? | How? | Why? | Who?|
 
 **Problem/process:** Trying to break out of his routine and find something new to do
 
-![Tomas's Journey Map](https://github.com/user-attachments/assets/51d9fb04-74b5-4396-83ba-4a7d9e880bcb)
+<img width="1920" height="1080" alt="CJM side quests" src="https://github.com/user-attachments/assets/ef2a3359-a2fa-436f-894e-36d3571ee63e" />
 
 ---
 
