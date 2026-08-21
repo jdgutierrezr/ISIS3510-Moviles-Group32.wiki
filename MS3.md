@@ -2,7 +2,7 @@
  
 ## 1. Brainstorming Process
  
-*Describe the brainstorming session(s) your team held for this Micro Sprint. Explain the method(s) used (e.g., Crazy 8s, mind mapping, SCAMPER, How Might We ideation, etc.), who participated, and how the situations, journey maps, and interview findings from MS2 were used as the starting point.*
+For this brainstorming session, the team used **Silent Brainwriting**: each member wrote ideas individually on their own color-coded sticky notes for 5 minutes in absolute silence, based on the situations and the emotional journey map.
  
 ### Session Evidence
  
@@ -22,13 +22,7 @@
  
 ## 2. Decision Process
  
-*Explain how your team narrowed down the list of ideas into a single solution. Clearly state which convergence/divergence technique from class you used (e.g., dot voting, impact/effort matrix, affinity diagramming, weighted scoring).*
- 
-| Idea | Criterion 1 | Criterion 2 | Criterion 3 | Total Score |
-|------|-------------|-------------|--------------|-------------|
-| Idea 1 | | | | |
-| Idea 2 | | | | |
-| Idea 3 | | | | |
+The team used an **Impact vs. Effort Matrix**, where all the sticky notes generated during the Silent Brainwriting session were dragged onto a four-quadrant chart, with *Impact* (how much value the idea brings to the user) vs *Effort* (how easy the idea would be to build within the semester). Ideas landing in the **High Impact / Low Effort** quadrant were prioritized as the core of the solution.
  
 ### Evidence
  
@@ -44,53 +38,29 @@
  
 ## 3. Empathy Maps
  
-### Empathy Map – [User 1 Name / Role]
+### Empathy Map 1
  
-[Insert empathy map image/diagram if applicable]
+![Empathy Map 1](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy1.png)
  
-### Empathy Map – [User 2 Name / Role]
+### Empathy Map 2
 
-[Insert empathy map image/diagram if applicable]
+![Empathy Map 2](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy2.png)
  
-### 3.3 Empathy Map – [User 3 Name / Role]
+### Empathy Map 3
 
-[Insert empathy map image/diagram if applicable]
+![Empathy Map 3](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy3.png)
+
+### Empathy Map 4
+
+![Empathy Map 4](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy4.png)
 
 ---
  
 ## 4. Personas
  
-### Persona 1 – [Name]
- 
-| Field | Description |
-|-------|--------------|
-| **Photo/Avatar** | `[Insert image]` |
-| **Name** | |
-| **Age** | |
-| **Occupation** | |
-| **Bio/Background** | |
-| **Goals** | |
-| **Frustrations** | |
-| **Needs** | |
-| **Behaviors/Habits** | |
-| **Tech Proficiency** | |
-| **Quote** | |
- 
-### Persona 2 - [Name]
- 
-| Field | Description |
-|-------|--------------|
-| **Photo/Avatar** | `[Insert image]` |
-| **Name** | |
-| **Age** | |
-| **Occupation** | |
-| **Bio/Background** | |
-| **Goals** | |
-| **Frustrations** | |
-| **Needs** | |
-| **Behaviors/Habits** | |
-| **Tech Proficiency** | |
-| **Quote** | |
+### Persona 1 - Paola Gonzalez
+
+![Persona 1 - Paola Gonzalez](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/persona/PersonaPaola.png)
  
 ---
  
