@@ -36,7 +36,7 @@ The team used an Impact vs. Effort Matrix, where all the sticky notes generated 
  
 ### Evidence
  
-<img width="1920" height="1080" alt="4" src="https://github.com/user-attachments/assets/49e78b6a-bff0-4ed1-9042-b672c0047e7f" />
+<img width="1000" alt="4" src="https://github.com/user-attachments/assets/49e78b6a-bff0-4ed1-9042-b672c0047e7f" />
 
  
 ### Selected Idea
