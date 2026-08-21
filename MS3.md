@@ -59,7 +59,7 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
 
 ### Empathy Map 5
 
-<img width="1920" height="1080" alt="EMPATHY MAP 1" src="https://github.com/user-attachments/assets/5a7bff2a-d78d-487d-aa69-1a8b51895bd9" />
+<img width="1000"  alt="EMPATHY MAP 1" src="https://github.com/user-attachments/assets/5a7bff2a-d78d-487d-aa69-1a8b51895bd9" />
 ---
  
 ## 4. Personas
