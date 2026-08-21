@@ -33,7 +33,9 @@ The team used an **Impact vs. Effort Matrix**, where all the sticky notes genera
  
 **Chosen solution:** Popular activities to do in nearby places
  
-**Justification:** [Explain why this idea was selected over the others, referencing the criteria/technique above]
+**Justification:** The idea was selected because it had a high impact and low effort, besides it solved the main need identified by the interviews, journey maps and past activities, which is helping people discover what they can do around them instead of having to search for activities independently and all the implications that leads. 
+
+Additionally, it can act as a foundation to incorporate more of the ideas expressed while brainstorming. For example, filters, categories, points and reviews can be added later on, but they are not essencial to fulfill the objetive.
  
 ---
  
