@@ -218,7 +218,7 @@ Situation | What? | How? | Why? | Who?|
 ### Journey Map 1 - Mariana Medina
 **Problem/process:** Deciding what to cook with what's available at home
 
-![Mariana's Journey Map](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/journey-maps/Journey-map-JuanDavid.png)
+![Mariana's Journey Map](<img width="1920" height="1080" alt="CJM smartFood" src="https://github.com/user-attachments/assets/e206a679-649c-450d-ac6b-f42e6fa205e1" />)
 
 ---
 
