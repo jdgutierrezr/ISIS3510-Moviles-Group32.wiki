@@ -18,7 +18,7 @@ To generate potential solutions for the problem identified during our research, 
  
 ### Session Evidence
  
-<img width="1920" height="1080" alt="3" src="https://github.com/user-attachments/assets/1370899a-3cd4-4591-9cca-9435e185036f" />
+<img width="1000" alt="3" src="https://github.com/user-attachments/assets/1370899a-3cd4-4591-9cca-9435e185036f" />
 
  
 ### Solutions Generated
