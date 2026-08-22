@@ -45,7 +45,7 @@ The brainstorming also allowed us to identify opportunities for smart features, 
  
 ## 2. Decision Process
  
-The team used an Impact vs. Effort Matrix, where all the sticky notes generated during the Silent Brainwriting session were placed onto a four-quadrant chart, with Impact (how much value the idea brings to the user) vs. Effort (how easy the idea would be to build within the semester). Ideas landing in the High Impact / Low Effort quadrant were prioritized as the core of the solution.
+The team used an Impact vs. Effort Matrix, where all the sticky notes generated during the "Yes, and..." brainstorming session were placed onto a four-quadrant chart, with Impact (how much value the idea brings to the user) vs. Effort (how easy the idea would be to build within the semester). Ideas landing in the High Impact / Low Effort quadrant were prioritized as the core of the solution.
  
 ### Evidence
  
