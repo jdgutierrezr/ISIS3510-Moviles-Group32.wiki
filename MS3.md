@@ -10,6 +10,8 @@ Based on the feedback received for MS2, the following improvements were made:
 
 - **Full Interviews:** Replaced download-only zip links with direct written transcripts uploaded to the repository, so each interview can be reviewed without needing to download any files. Audio links were kept alongside the new transcripts.
 
+- **Prototype Video:** Since the video was not re-recorded, added a written section explaining how each of the 6 screens ties back to a specific HMW question and voted solution from the brainstorming process, addressing the feedback that only one screen had an explicit connection.
+
 ## 1. Brainstorming Process
  
 To generate potential solutions for the problem identified during our research, the team conducted a brainstorming session using the “Yes, and…” technique. The purpose of this technique was to encourage the team to build on each other's ideas instead of immediately rejecting or criticizing them.
