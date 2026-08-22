@@ -17,7 +17,14 @@ Based on the feedback received for MS2, the following improvements were made:
 To generate potential solutions for the problem identified during our research, the team conducted a brainstorming session using the “Yes, and…” technique. The purpose of this technique was to encourage the team to build on each other's ideas instead of immediately rejecting or criticizing them.
  
 ### Session Evidence
- 
+
+*Team collaborating live during the "Yes, and..." brainstorming session (Zoom call):*
+
+<img width="1000" alt="evidence 1" src="https://github.com/user-attachments/assets/a9b75bb8-2e8e-4f39-957a-01cfb4156b13" />
+
+<img width="1000" alt="evidence 2" src="https://github.com/user-attachments/assets/324b93e4-910b-48e3-8efd-adaebe1f943f" />
+
+### Final result 
 <img width="1000" alt="3" src="https://github.com/user-attachments/assets/1370899a-3cd4-4591-9cca-9435e185036f" />
 
  
@@ -48,7 +55,13 @@ The brainstorming also allowed us to identify opportunities for smart features, 
 The team used an Impact vs. Effort Matrix, where all the sticky notes generated during the "Yes, and..." brainstorming session were placed onto a four-quadrant chart, with Impact (how much value the idea brings to the user) vs. Effort (how easy the idea would be to build within the semester). Ideas landing in the High Impact / Low Effort quadrant were prioritized as the core of the solution.
  
 ### Evidence
+
+*Team collaborating live while building the Impact vs. Effort matrix (Zoom call):*
+
+<img width="1000" alt="Zoom - decision process session" src="https://github.com/user-attachments/assets/cbe0c1b8-c8d5-4448-9102-9226cb047625" />
  
+### Final result
+
 <img width="1000" alt="4" src="https://github.com/user-attachments/assets/49e78b6a-bff0-4ed1-9042-b672c0047e7f" />
 
  
