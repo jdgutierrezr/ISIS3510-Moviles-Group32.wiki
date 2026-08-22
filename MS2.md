@@ -311,4 +311,18 @@ Situation | What? | How? | Why? | Who?|
 
 All screens were generated using Stitch prompts crafted by the team, following a consistent color palette to keep the prototype visually cohesive across all 6 screens.
 
+### How Each Screen Ties to the Brainstorming Process
+
+- **Welcome / Onboarding (Sharik):** Comes from the HMW question "How might we take into account the person's interests and time availability?", and directly implements the voted solution "Filter by energy level and interests."
+
+- **Home / Random Quest (Victoria):** Comes from the HMW question "How might we make trying something new feel like a game instead of extra effort?", implementing the voted solution "Random mystery quest button."
+
+- **Quest Detail (Juan David):** Comes from the HMW question "How might we make trying something unfamiliar feel low-risk?", allowing users to accept or skip a quest with no commitment, addressing the coordination/effort barriers found in the interviews.
+
+- **Calendar / Bogotá Events (Manuela):** Comes from the HMW question "How might we suggest a new plan to someone without them having to search for it?", implementing the voted solution "Events calendar fed by Instagram accounts."
+
+- **Profile / Points & Streaks (Catalina):** Implements the voted solution "Gamification: points & streaks system," reinforcing the same HMW question about making routine-breaking feel like a game.
+
+- **Quest Completed (Daniel):** Closes the gamification loop from the Home and Profile screens, reinforcing the points/streaks mechanic that came out of the same brainstorming solution.
+
 [⬅️ Go to Sprint 1](Sprint-1)
