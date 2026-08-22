@@ -77,7 +77,7 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
 ### Persona 1 - Paola Gonzalez
 
 ![Persona 1 - Paola Gonzalez](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/persona/PersonaPaola.png)
-![Persona 2 - Camila Rodriguez]()
+![Persona 2 - Camila Rodriguez](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/persona/persona_camila.png)
  
 ---
  
