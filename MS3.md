@@ -81,14 +81,17 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
 ---
  
 ## 5. Solution Description
- 
-*Provide a general explanation of how the selected solution would work — the core concept, main functionality, and how it addresses the problem identified in MS2.*
- 
+
+The solution we propose is an application that helps people discover popular activities to do in nearby places. Its purpose is to make it easier for users to find interesting things to do without having to search through multiple platforms or decide on an activity from scratch.
+
+The solution would use the user's location to identify activities available in nearby places and present them in an accessible way. Users would be able to explore different activities and see relevant information about them, allowing them to choose an option according to their interests and location.
+
+As a starting point, we would focus on showing nearby and popular activities. Additional features identified during brainstorming, such as filters, categories, reviews, and points, could later be incorporated to make the experience more personalized and engaging.
+
 ### Key Features
- 
-- [Feature 1]
-- [Feature 2]
-- [Feature 3]
+
+* **Nearby activities:** Shows popular activities available near the user's current location.
+* **Activity discovery:** Allows users to explore different activities without having to search across multiple platforms.
 
 ---
  
