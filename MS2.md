@@ -164,7 +164,10 @@
 > "My first paycheck was like 600,000 and just went in like a 30 second purchase which hurt a lot."
 > "I do not have a financial planner. I think it would be beneficial. I do not use it right now."
 
+**Audio Excerpts:** To complement the written quotes above with verifiable audio evidence, we compiled the corresponding clips (with the question) from each interview into a single audio file, preserving the original tone and context of each response.
+🎧 [Listen to the compiled audio excerpts](https://1drv.ms/u/c/6be56e4ab69127ae/IQD0qN8aJOs9Sb_aq3r1cuCDAT2VHyg2oJH2VCmahaChwdU?e=7KVosN)
 
+### Podcast
 - 🎧 **Podcast-style audio summary:** [Link](https://youtu.be/gnHfNfTSRkE)
 
 ### Full Interviews
