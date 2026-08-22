@@ -12,21 +12,32 @@ Based on the feedback received for MS2, the following improvements were made:
 
 ## 1. Brainstorming Process
  
-For this brainstorming session, the team used **Silent Brainwriting**: each member wrote ideas individually on their own color-coded sticky notes for 5 minutes in absolute silence, based on the situations and the emotional journey map.
+To generate potential solutions for the problem identified during our research, the team conducted a brainstorming session using the “Yes, and…” technique. The purpose of this technique was to encourage the team to build on each other's ideas instead of immediately rejecting or criticizing them.
  
 ### Session Evidence
  
-*Include screenshots of the brainstorming board (Miro/FigJam/Whiteboard/etc.), sticky notes, or photos of physical sessions.*
+<img width="1920" height="1080" alt="3" src="https://github.com/user-attachments/assets/1370899a-3cd4-4591-9cca-9435e185036f" />
+
  
 ### Solutions Generated
  
-| # | Idea | Description | Possible Smart Feature |
-|---|------|-------------|--------------------------|
-| 1 | [Idea name] | [Short description] | [e.g., AI-based expiration prediction] |
-| 2 | [Idea name] | [Short description] | [Smart feature] |
-| 3 | [Idea name] | [Short description] | [Smart feature] |
-| 4 | [Idea name] | [Short description] | [Smart feature] |
-| 5 | [Idea name] | [Short description] | [Smart feature] |
+Some of the ideas generated during the brainstorming session included:
+
+* Showing popular activities to do in nearby places.
+* Using filters for distance, price, and date.
+* Grouping activities according to interests, hobbies, and past activities.
+* Recommending activities based on the user's location and frequently visited places.
+* Allowing users to explore activities through a map.
+* Providing reviews to help users determine whether an activity fits their profile and is worth their time.
+* Giving users points for completing activities.
+* Using points, rewards, and discounts to incentivize users to try different activities.
+* Allowing users to broadcast activities to find people who want to do them together.
+* Creating group and global leaderboards.
+* Allowing users to find their friends' avatars on the city map.
+* Using photos as proof of completed activities.
+* Progressively upgrading the user's profile according to the side quests completed.
+
+The brainstorming also allowed us to identify opportunities for smart features, such as recommending activities based on the user's location, interests, and previously visited places. These features could make the experience more personalized by helping users discover activities that are relevant to them.
  
 ---
  
