@@ -95,10 +95,10 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
 
 ### Empathy Map 5
 
-<img width="1000"  alt="EMPATHY MAP 1" src="https://github.com/user-attachments/assets/5a7bff2a-d78d-487d-aa69-1a8b51895bd9" />
+![Empathy Map 5](https://github.com/user-attachments/assets/5a7bff2a-d78d-487d-aa69-1a8b51895bd9)
 
 ### Empathy Map 6
-<img width="1672" height="941" alt="empathy-map" src="https://github.com/user-attachments/assets/98bb93f2-2bab-4468-a8cc-18fb1a330d7a" />
+![Empathy Map 6](https://github.com/user-attachments/assets/98bb93f2-2bab-4468-a8cc-18fb1a330d7a)
 
 ---
  
@@ -112,8 +112,9 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
 
 ![Persona 2 - Camila Rodriguez](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/persona/persona_camila.png)
 
-### Persona 3 - Daniel Reales
-<img width="1522" height="1636" alt="persona" src="https://github.com/user-attachments/assets/64ee7729-3980-43d8-be16-d8c2cd63a103" />
+### Persona 3 - Andres Morales
+
+![Persona 3 - Andres Morales](https://github.com/user-attachments/assets/64ee7729-3980-43d8-be16-d8c2cd63a103)
  
 ---
  
