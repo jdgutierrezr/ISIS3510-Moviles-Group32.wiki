@@ -15,6 +15,17 @@ Based on the feedback received for MS2, the following improvements were made:
 ## 1. Brainstorming Process
  
 To generate potential solutions for the problem identified during our research, the team conducted a brainstorming session using the “Yes, and…” technique. The purpose of this technique was to encourage the team to build on each other's ideas instead of immediately rejecting or criticizing them.
+
+### Session Structure
+
+**Methodology:** The "Yes, and…" technique
+- Each idea was acknowledged and expanded upon, creating chains of related concepts
+- Team members built iteratively on previous suggestions, combining and evolving concepts
+- No ideas were rejected during the ideation phase; criticism was deferred to evaluation
+
+**Participants:** Full team (6 members)
+**Format:** Live Zoom collaborative session
+**Duration:** Single intensive session with out loud open ideation flow
  
 ### Session Evidence
 
