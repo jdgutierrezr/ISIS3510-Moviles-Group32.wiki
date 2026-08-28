@@ -14,6 +14,8 @@
 
 ## 📖 About the project
 
+Many people fall into repetitive routines because discovering new local activities currently requires searching across multiple platforms, reading reviews, and manually comparing options. This friction often leads to decision fatigue, causing users to give up and default to their usual habits. Our application solves this by using real-time location data to aggregate popular nearby activities into a single, accessible interface, allowing users to effortlessly discover and choose fresh plans tailored to their proximity and interests without the hassle of multi-platform searches.
+
 ---
 
 ## 🗺️ Deliverables Index
