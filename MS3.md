@@ -131,16 +131,80 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
  
 ## 5. Solution Description
 
-The solution we propose is an application that helps people discover popular activities to do in nearby places. Its purpose is to make it easier for users to find interesting things to do without having to search through multiple platforms or decide on an activity from scratch.
+### Core Concept
+Our proposed solution is a mobile application for side quests that transforms activity discovery from a time-consuming, multi-platform search into a gamified, location-based experience. The app aggregates nearby activities and presents them as personalized micro-quests, reducing decision friction while encouraging users to break their routines.
 
-The solution would use the user's location to identify activities available in nearby places and present them in an accessible way. Users would be able to explore different activities and see relevant information about them, allowing them to choose an option according to their interests and location.
+### How It Works: Implementation Details
 
-As a starting point, we would focus on showing nearby and popular activities. Additional features identified during brainstorming, such as filters, categories, reviews, and points, could later be incorporated to make the experience more personalized and engaging.
+**1. Discovery Engine**
+- Users receive a personalized feed of "quests" (activities) based on:
+  - Real-time location proximity (within user-defined radius)
+  - Interest categories (tagged during onboarding and profile refinement)
+  - Time availability (filters for duration, time of day, scheduling flexibility)
+  - Past activity history (machine learning-based recommendations)
 
-### Key Features
+**2. Quest Mechanics**
+- Each activity is gamified as a "quest" with:
+  - Clear acceptance/rejection flow (low commitment entry point)
+  - Visual difficulty/duration indicators
+  - Social proof elements (reviews, completion count, average rating)
+  - Point rewards and streak tracking upon completion
+  - Photo verification option to document completion
 
-* **Nearby activities:** Shows popular activities available near the user's current location.
-* **Activity discovery:** Allows users to explore different activities without having to search across multiple platforms.
+**3. Social Discovery Features (Addressing Solo Participation Anxiety)**
+- **Buddy System:** Users can view which friends are interested in the same quest or nearby quests, reducing anxiety about going alone
+- **Group Quests:** Activities are tagged as "solo-friendly" or "group-friendly"; users can see friend recommendations or connect with other participants
+- **Friend Avatars on Map:** See where friends are in real-time or planning to be, enabling spontaneous meetups
+- **Activity Broadcasting:** Users can post a quest and invite others to join, converting solo activities into social opportunities
+
+**4. Personalization & Profile Growth**
+- User profile progressively upgrades based on completed quests
+- Leaderboards (personal, friend, neighborhood) encourage healthy competition
+- Achievement badges tied to specific activity types or patterns
+
+### How This Addresses Core Pain Points
+
+**Paola's Pain Point: "I don't want to try things alone"**
+- Buddy system highlights which friends are interested in the same activities
+- Group quest feature enables co-participation with matched users
+- Friend map visualization provides reassurance about social options nearby
+- Broadcasting feature converts solo plans into group opportunities
+- Gamification rewards participation (whether solo or with friends)
+
+**Mariana's Pain Point: "Decision fatigue and routine"**
+- Time-filtered recommendations respect busy schedules
+- Quick acceptance/rejection UI reduces decision time
+- Micro-quests fit between existing commitments
+- Streaks and profile progression motivate behavioral change
+
+**Tomás's Pain Point: "Multi-platform searching and time constraints"**
+- Centralized app eliminates searching across Instagram, TikTok, and Google
+- AI-powered recommendations surface relevant activities proactively
+- Filters reduce manual browsing and comparison effort
+
+### Implementation Roadmap
+
+**Phase 1 (MVP):**
+- Nearby activities with location-based discovery
+- Activity categories and basic filtering (distance, time)
+- User profiles with interest tags
+
+**Phase 2:**
+- Reviews and social proof elements
+- Points and streak tracking
+- Friend connections and buddy system
+
+**Phase 3:**
+- Leaderboards and achievements
+- Activity broadcasting and group matching
+- Advanced personalization engine
+
+### Key Differentiators
+
+The solution uniquely combines three elements rarely seen together:
+1. **Gamification that motivates behavioral change** (not just engagement metrics)
+2. **Location intelligence with social discovery** (reducing solo participation anxiety)
+3. **Micro-commitment design** (low-barrier entry to try new activities)
 
 ---
  
