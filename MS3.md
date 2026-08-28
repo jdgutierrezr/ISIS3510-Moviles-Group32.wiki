@@ -95,7 +95,7 @@ Additionally, it can act as a foundation for incorporating more of the ideas gen
 
 ### Empathy Map 5
 
-![Empathy Map 5](https://github.com/user-attachments/assets/5a7bff2a-d78d-487d-aa69-1a8b51895bd9)
+![Empathy Map 5](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy5.png)
 
 ### Empathy Map 6
 ![Empathy Map 6](https://github.com/user-attachments/assets/98bb93f2-2bab-4468-a8cc-18fb1a330d7a)
