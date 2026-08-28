@@ -44,30 +44,57 @@ The solution is an application that helps people discover popular activities to 
 
 ---
  
-## 5. Business Questions
+# 5. Business Questions
 
-### Type 1
-1. Are we meeting our 2-second average response time goal for quest recommendations?
+### Type 1 - App's Telemetry
 
-### Type 2
-2. What activities near me match my interests and energy level right now?
-3. How is my activity streak trending compared to previous weeks?
-4. What quest should be recommended to me next, based on my past activity?
-5. Which of my favorite places or activities are near me right now?
-
-### Type 3
-6. Which activity categories are being selected less than 3 times a week?
-7. At which step do users most often abandon a quest without finishing it?
-8. What characteristics do the users that haven't opened the app in the last 2 weeks have?
-
-### Type 4
-9. Which neighborhoods have the most quest activity, so we can offer partnerships to local businesses there?
-
-### Type *
-10. What characteristics do highly active users have if they haven't tried a sponsored quest yet, and how should we notify them?
+1. **During the last 30 days, what has been our average response time for quest recommendations?**
+   - *Justification:* Monitors app performance and stability over time for developers to check.
 
 ---
- 
+
+### Type 2 - Direct User Experience Improvement
+
+2. What activities near me match my interests and energy level right now?
+   - *Justification:* Delivers personalized recommendations directly in the app based on user context and preferences.
+
+3. How is my activity streak trending compared to previous weeks?
+   - *Justification:* Shows user engagement trends to encourage habit formation.
+
+4. What quest should be recommended to me next, based on my past activity?
+   - *Justification:* Provides personalized quest suggestions based on user behavior.
+
+5. Which of my favorite places or activities are near me right now?
+   - *Justification:* Displays relevant locations in real-time to improve discovery and engagement.
+
+---
+
+### Type 3 - Features Analysis
+
+6. Which activity categories are being selected less than 3 times a week?
+   - *Justification:* Identifies underused features to inform decisions on improvement or removal.
+
+7. At which step do users most often abandon a quest without finishing it?
+   - *Justification:* A step is a phase in the quest flow (e.g., view details → accept → navigate → complete). Identifying drop-off points helps optimize UX.
+
+8. What characteristics do users who haven't opened the app in the last 2 weeks have in common?
+   - *Justification:* Identifies common traits of inactive users to target re-engagement campaigns.
+
+---
+
+### Type 4 - Benefits from Data
+
+9. Which neighborhoods have the most quest activity, so we can offer partnerships to local businesses there?
+   - *Justification:* Identifies high-activity areas for possible business partnerships and monetization.
+
+---
+
+### Type * - Mixed
+
+10. What characteristics do highly active users have if they haven't tried a sponsored quest yet, and how should we notify them?
+    - *Justification:* Combines UX improvement (notifications) with data monetization (sponsored quests targeting).
+
+---
 ## 6. VD Map (Value/Data Map)
  
 > Must display all 10 business questions and their data sources. Sources must be obtainable through the designed solution or must be publicly available.
