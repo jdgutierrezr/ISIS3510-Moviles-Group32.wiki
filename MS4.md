@@ -3,13 +3,13 @@
 ## 0. MS3 Corrections
 Based on the feedback received for MS3, the following improvements were made:
 
-- **Empathy Maps:** Reorganized information across quadrants to correctly map perceptions, thoughts, and feelings. Reclassified entries that were incorrectly placed (e.g., "I notice that my daily routine is reduced to a repetitive cycle" moved from Perceives to Thinks, as it reflects personal reflection rather than external sensory input), ensuring behavioral consistency across all 5 personas.
+- **Empathy Maps:** Reorganized entries in Empathy Map 5 to correctly assign information across quadrants (Thinks, Feels, Perceives, Does). Reclassified misplaced entries and added additional content to balance all sections. 
 
-- **Personas:** Refined Paola's persona to align core pain points with the chosen solution. Added emphasis on her desire for social discovery and buddy-finding features, bridging the gap between "not wanting to go alone" and the popular activities/location-based recommendations approach.
+- **Brainstorming Process:** Enhanced documentation to provide more in-depth explanation of the brainstorming methodology, session structure, and how ideas were organized and prioritized for the final solution.
 
-- **Solution Description:** Expanded the "how" section with detailed implementation mechanics, including the quest system, recommendation algorithm, and social features that directly address Paola's pain point of solo activity engagement. Added step-by-step user flow diagrams showing how the solution interacts with each persona's key needs.
+- **Solution Description:** Expanded the "how" section with detailed implementation details explaining how each feature works and how the solution addresses the core pain points identified in the personas, particularly Paola's concern about doing activities alone.
 
-- **Brainstorming Documentation:** Detailed the brainstorming process with additional context on ideation sessions, voting criteria used in the Impact vs. Effort matrix, and rationale behind solution selection to provide more in-depth process transparency.
+- **Personas:** Refined persona definitions (for Paola) to ensure core pain points align with the proposed solution. Updated Needs & Expectations to include social and group discovery features. Clarified Desires & Motivations to emphasize companion-based activities and social connection. Refined pain points to be more specific and solution-oriented (e.g., "struggles to find suitable companions" rather than generic concerns). Enhanced technical environment sections to reflect willingness to use social features in apps.
 
 ## 1. Problem and Solution Description
  
