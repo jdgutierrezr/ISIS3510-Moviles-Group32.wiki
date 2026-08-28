@@ -58,13 +58,13 @@ The solution is an application that helps people discover popular activities to 
 ### Type 3
 6. Which activity categories are being selected less than 3 times a week?
 7. At which step do users most often abandon a quest without finishing it?
-8. Which users haven't opened the app in the last 2 weeks and might stop using it?
+8. What characteristics do the users that haven't opened the app in the last 2 weeks have?
 
 ### Type 4
 9. Which neighborhoods have the most quest activity, so we can offer partnerships to local businesses there?
 
 ### Type *
-10. Which highly active users haven't tried a sponsored quest yet, and how should we notify them?
+10. What characteristics do highly active users have if they haven't tried a sponsored quest yet, and how should we notify them?
 
 ---
  
