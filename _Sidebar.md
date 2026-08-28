@@ -4,6 +4,6 @@
 #### &nbsp;&nbsp;&nbsp;📗 [Deliverables Index](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/wiki#%EF%B8%8F-deliverables-index)
  
 ## 🚀 [Sprint 1](Sprint-1)
-### &nbsp;&nbsp;&nbsp;📄 [MS2](MS2)
-### &nbsp;&nbsp;&nbsp;📄 [MS3](MS3)
-### &nbsp;&nbsp;&nbsp;📄 [MS4](MS4)
+#### &nbsp;&nbsp;&nbsp;📄 [MS2](MS2)
+#### &nbsp;&nbsp;&nbsp;📄 [MS3](MS3)
+#### &nbsp;&nbsp;&nbsp;📄 [MS4](MS4)
