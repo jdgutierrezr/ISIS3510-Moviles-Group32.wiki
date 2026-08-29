@@ -50,7 +50,7 @@ The solution is an application that helps people discover popular activities to 
  
 ## 4. Context Canvas
  
-<img  height="1000" alt="context canvas drawio" src="https://github.com/user-attachments/assets/ca8ed291-f8a9-4175-8a62-a2d293a6f97a" />
+![Context Canvas](https://github.com/user-attachments/assets/ca8ed291-f8a9-4175-8a62-a2d293a6f97a)
 
 ---
  
