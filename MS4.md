@@ -40,8 +40,8 @@ The solution is an application that helps people discover popular activities to 
 | 4 | People new to Bogotá have difficulty discovering activities that fit their interests, location, and schedule. | Searching across Instagram, TikTok, and Google for different plans. | An activity calendar that recommends nearby events based on the user's interests and availability. |
 | 5 | Users struggle to maintain consistency in trying new activities and lose motivation over time. | Relying on willpower or friend reminders. | A gamified system with activity streaks, achievements, and progress tracking to encourage habit formation. |
 | 6 | Users feel uncertain about trying unfamiliar activities without social proof or reviews. | Asking friends for recommendations or reading reviews on multiple platforms. | Built-in ratings, reviews, and user feedback directly on each activity to build trust and confidence. |
-| 7 | | | |
-| 8 | | | |
+| 7 | People struggle to find activities that fit into their limited free time.| Searching manually for activities during weekends or after work.| A schedule-based recommendation system that suggests activities that fit the user's available time.|
+| 8 | Users feel overwhelmed when there are too many possible activities to choose from.| Looking through different platforms to compare all available activities.| A short list of a few suitable options with a simple comparison to make the decision easier.|
 | 9 | | | |
 | 10 | | | |
 | 11 | | | |
