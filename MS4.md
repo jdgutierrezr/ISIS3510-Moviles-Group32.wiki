@@ -41,10 +41,10 @@ The solution is an application that helps people discover popular activities to 
 | 6 | Users feel uncertain about trying unfamiliar activities without social proof or reviews. | Asking friends for recommendations or reading reviews on multiple platforms. | Built-in ratings, reviews, and user feedback directly on each activity to build trust and confidence. |
 | 7 | People struggle to find activities that fit into their limited free time.| Searching manually for activities during weekends or after work.| A schedule-based recommendation system that suggests activities that fit the user's available time.|
 | 8 | Users feel overwhelmed when there are too many possible activities to choose from.| Looking through different platforms to compare all available activities.| A short list of a few suitable options with a simple comparison to make the decision easier.|
-| 9 | | | |
-| 10 | | | |
-| 11 | | | |
-| 12 | | | |
+| 9 | People avoid activities they would enjoy when they cannot find someone to join them. | Waiting for friends schedules to align or posting invitations in group chats. | Buddy and group quest features that show interested friends or participants and let users invite others to join. |
+| 10 | Users have difficulty finding activities that fit their budget because prices are often unclear or scattered across different sources. | Opening several venue pages or contacting organizers to compare prices. | Price filters and clear cost information on each quest, including a category for free activities. |
+| 11 | Users become discouraged when a suggested activity is too far away or requires too much travel time. | Checking each location manually in a separate maps application before deciding. | A map-based discovery view with distance filters that prioritizes quests within the user's preferred radius. |
+| 12 | Users have no simple way to record and share the new experiences they complete. | Saving photos in their gallery or posting each activity separately on social media. | A quest history with optional photo verification that records completed activities and displays them on the user's evolving profile. |
  
 ---
  
