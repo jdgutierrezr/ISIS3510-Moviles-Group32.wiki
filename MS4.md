@@ -50,11 +50,13 @@ The solution is an application that helps people discover popular activities to 
  
 ## 4. Context Canvas
  
-> Use the template from the book (chapter 3). Fill in each block.
+<img  height="1265" alt="context canvas drawio" src="https://github.com/user-attachments/assets/ca8ed291-f8a9-4175-8a62-a2d293a6f97a" />
 
 ---
  
 # 5. Business Questions
+
+
 
 ### Type 1 - App's Telemetry
 
