@@ -111,6 +111,8 @@ The solution is an application that helps people discover popular activities to 
  
 > Must display all 10 business questions and their data sources. Sources must be obtainable through the designed solution or must be publicly available.
 
+<img width="1677" height="938" alt="MS4_VD_Map_png" src="https://github.com/user-attachments/assets/4d40032d-a3e4-49c8-bd9a-a8b749ca0ab8" />
+
 ---
  
 [⬅️ Go to Sprint 1](Sprint-1)
