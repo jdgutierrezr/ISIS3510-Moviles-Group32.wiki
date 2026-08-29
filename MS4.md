@@ -25,8 +25,7 @@ The solution is an application that helps people discover popular activities to 
  
 ## 2. Analytics Persona
  
-<img width="1522" height="1554" alt="Analytics_Persona drawio" src="https://github.com/user-attachments/assets/84f9566d-ee0d-41bf-ba3d-932e21571b31" />
-
+![Analytics Persona diagram](https://github.com/user-attachments/assets/84f9566d-ee0d-41bf-ba3d-932e21571b31)
  
 ---
  
@@ -106,7 +105,7 @@ The solution is an application that helps people discover popular activities to 
     - *Justification:* Combines UX improvement (notifications) with data monetization (sponsored quests targeting).
 
 ---
-## 6. VD Map (Value/Data Map)
+## 6. VD Map
  
 > Must display all 10 business questions and their data sources. Sources must be obtainable through the designed solution or must be publicly available.
 
