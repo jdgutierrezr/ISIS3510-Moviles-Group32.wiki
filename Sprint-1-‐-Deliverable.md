@@ -270,17 +270,17 @@ The app provides a local, intent driven discovery channel to connect experiences
 
 **System Reaction:** The list of activities loads and appears on the screen in less than 2 seconds
  
-### Quality Scenario 3: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+### Quality Scenario 3: Location update
+**Quality Attributes:** Performance / Usability
+**App Status and Context:** The user is viewing nearby quests with GPS enabled.
+**Changes in Context:** The user's location changes while browsing the map.
+**System Reaction:** The app updates the displayed quests according to the user's new location within 2 seconds.
  
-### Quality Scenario 4: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+### Quality Scenario 4: Quest detail accessibility
+**Quality Attributes:** Usability
+**App Status and Context:** The user opens a quest detail page.
+**Changes in Context:** The user needs to review the activity information before deciding whether to accept the quest.
+**System Reaction:** The app displays the key information clearly, including location, time, duration, price, and reward, without requiring unnecessary navigation.
  
 ### Quality Scenario 5: [Scenario Name]
 **Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
