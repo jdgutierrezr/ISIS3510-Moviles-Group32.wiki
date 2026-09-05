@@ -7,4 +7,4 @@
 #### &nbsp;&nbsp;&nbsp;📄 [MS2](MS2)
 #### &nbsp;&nbsp;&nbsp;📄 [MS3](MS3)
 #### &nbsp;&nbsp;&nbsp;📄 [MS4](MS4)
-#### &nbsp;&nbsp;&nbsp;📄 [MS4](Sprint-1---Deliverable)
+#### &nbsp;&nbsp;&nbsp;📄 [Sprint 1](Sprint-1-‐-Deliverable)
