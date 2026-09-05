@@ -206,15 +206,15 @@ The app provides a local, intent driven discovery channel to connect experiences
 
 **Execution Context:** GPS and internet connectivity are enabled
  
-### Scenario 5: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 5: Viewing Quest Details
+**User Action:** The user taps on a quest from the activity feed.
+**System Response:** The system opens the Quest Detail view showing the activity description, location, schedule, duration, price, and reward points.
+**Execution Context:** The user is logged in, the quest is available, and the application has internet connectivity.
  
-### Scenario 6: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 6: Saving a Quest
+**User Action:** The user taps the save button on a quest they are interested in.
+**System Response:** The system saves the quest to the user's saved activities and confirms that it has been added.
+**Execution Context:** The user has an active session and the application has internet connectivity.
  
 ### Scenario 7: [Descriptive Title]
 **User Action:** [What the user does]
