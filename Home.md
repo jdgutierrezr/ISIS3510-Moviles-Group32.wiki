@@ -28,4 +28,4 @@ The project is organized into **4 Sprints**, and each one has **4 Micro Sprints 
 | MS2 | Design thinking process practice | [MS2](MS2) |
 | MS3 | Defining a solution: problem, solution, empathy maps, and personas | [MS3](MS3) |
 | MS4 | Integrating Analytics | [MS4](MS4) |
-| sprint 1 deliverable |[Sprint 1](Sprint-1-‐-Deliverable)
+| sprint 1 | deliverable |[Sprint 1](Sprint-1-‐-Deliverable)
