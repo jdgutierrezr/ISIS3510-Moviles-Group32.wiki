@@ -332,19 +332,19 @@ The app provides a local, intent driven discovery channel to connect experiences
 
 | Field | Description |
 |---|---|
-|**Quality Attributes:** | Performance |
-|**App Status and Context:** | The user is viewing the activity catalog |
-|**Changes in Context:** | The user applies a filter, such as duration or category |
-|**System Reaction:** | The app updates the displayed activities according to the selected filter within 2 seconds |
+|**Quality Attributes** | Performance |
+|**App Status and Context** | The user is viewing the activity catalog |
+|**Changes in Context** | The user applies a filter, such as duration or category |
+|**System Reaction** | The app updates the displayed activities according to the selected filter within 2 seconds |
  
 ### Quality Scenario 8: Quest progress persistence
 
 | Field | Description |
 |---|---|
-|**Quality Attributes:** | Reliability |
-|**App Status and Context:** | The user is completing an active quest and has completed some of its steps, but not the whole quest itself
-|**Changes in Context:** | The user closes and reopens the app before finishing the quest
-|**System Reaction:** | The app preserves the user quest progress and shows the completed steps correctly marked when the user returns |
+|**Quality Attributes** | Reliability |
+|**App Status and Context** | The user is completing an active quest and has completed some of its steps, but not the whole quest itself
+|**Changes in Context** | The user closes and reopens the app before finishing the quest
+|**System Reaction** | The app preserves the user quest progress and shows the completed steps correctly marked when the user returns |
  
 ### Quality Scenario 9: [Scenario Name]
  
