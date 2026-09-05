@@ -67,8 +67,8 @@ The solution is an application that helps people discover popular activities to 
 
 ### Type 2 - Direct User Experience Improvement
 
-2. What activities near me match my interests and energy level right now?
-   - *Justification:* Delivers personalized recommendations directly in the app based on user context and preferences.
+2. What activities near me match my interests and energy level (1-5 scale: low to very high) right now?
+   - *Justification:* Delivers personalized recommendations directly in the app by using explicit user input (Likert scale 1-5) combined with location data. Data sources: user input + GPS location + activity database. Privacy/Ethics: Energy level is strictly first-party user data with no third-party sharing required.
 
 3. How is my activity streak trending compared to previous weeks?
    - *Justification:* Shows user engagement trends to encourage habit formation.
@@ -76,7 +76,7 @@ The solution is an application that helps people discover popular activities to 
 4. What quest should be recommended to me next, based on my past activity?
    - *Justification:* Provides personalized quest suggestions based on user behavior.
 
-5. Which of my favorite places or activities are near me right now?
+5. Which of my favorite places or activities (bookmarked or visited >2 times) are near me right now (within 5km radius)?
    - *Justification:* Displays relevant locations in real-time to improve discovery and engagement.
 
 ---
@@ -89,22 +89,21 @@ The solution is an application that helps people discover popular activities to 
 7. At which step do users most often abandon a quest without finishing it?
    - *Justification:* A step is a phase in the quest flow (e.g., view details → accept → navigate → complete). Identifying drop-off points helps optimize UX.
 
-8. What characteristics do users who haven't opened the app in the last 2 weeks have in common?
+8. What characteristics do users who haven't opened the app in the last 2 weeks have in common (demographics, activity history, notification preferences)?
    - *Justification:* Identifies common traits of inactive users to target re-engagement campaigns.
 
 ---
 
 ### Type 4 - Benefits from Data
 
-9. Which neighborhoods have the most quest activity, so we can offer partnerships to local businesses there?
-   - *Justification:* Identifies high-activity areas for possible business partnerships and monetization.
-
+9. Which neighborhoods (defined by geographical zones in Bogotá) have the most quest activity, so we can offer partnerships to local businesses there?
+   - *Justification:* Identifies high-activity areas for possible business partnerships and monetization strategies. Data source: aggregated quest completion data by location.
 ---
 
 ### Type * - Mixed
 
-10. What characteristics do highly active users have if they haven't tried a sponsored quest yet, and how should we notify them?
-    - *Justification:* Combines UX improvement (notifications) with data monetization (sponsored quests targeting).
+10. What characteristics do users classified as "highly active" (defined as: ≥5 completed quests per month) have if they haven't tried a sponsored quest yet, and how should we notify them (email, in-app, push notification)?
+    - *Justification:* Combines UX improvement (strategic notification delivery) with data monetization (sponsored quests targeting). Privacy/Ethics: Sponsored content targeting uses only aggregated behavioral data; users can opt out of sponsored content notifications. No third-party data sharing occurs, all data remains within the app.
 
 ---
 ## 6. VD Map
