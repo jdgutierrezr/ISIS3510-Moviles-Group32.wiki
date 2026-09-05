@@ -328,23 +328,18 @@ The app provides a local, intent driven discovery channel to connect experiences
 | **Changes in Context** | The user's location data is sent to the server to get quest recommendations |
 | **System Reaction** | The app sends the location data over a secure connection and does not store more precise location history than what is needed for the recommendation |
  
-### Quality Scenario 7: [Scenario Name]
+### Quality Scenario 7: Filter response time
+**Quality Attributes:** Performance
+**App Status and Context:** The user is viewing the activity catalog
+**Changes in Context:** The user applies a filter, such as duration or category
+**System Reaction:** The app updates the displayed activities according to the selected filter within 2 seconds
  
-| Field | Description |
-|---|---|
-| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
-| **App Status and Context** | [Initial state] |
-| **Changes in Context** | [What changes (user actions, environmental factors)] |
-| **System Reaction** | [How the system responds to maintain quality] |
+### Quality Scenario 8: Quest progress persistence
+**Quality Attributes:** Reliability
+**App Status and Context:** The user is completing an active quest and has completed some of its steps, but not the whole quest itself
+**Changes in Context:** The user closes and reopens the app before finishing the quest
+**System Reaction:** The app preserves the user quest progress and shows the completed steps correctly marked when the user returns
  
-### Quality Scenario 8: [Scenario Name]
- 
-| Field | Description |
-|---|---|
-| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
-| **App Status and Context** | [Initial state] |
-| **Changes in Context** | [What changes (user actions, environmental factors)] |
-| **System Reaction** | [How the system responds to maintain quality] |
  
 ### Quality Scenario 9: [Scenario Name]
  
