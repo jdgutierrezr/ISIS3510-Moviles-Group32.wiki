@@ -182,104 +182,139 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 ## 8. Functional Scenarios
  
-### Scenario 1: Triggering a Random Mystery Quest
+---
+ 
+### Scenario 1: Discovering a Random Quest with Energy and Distance Filters
  
 | Field | Description |
 |---|---|
-| **User Action** | The user taps the Random Mystery Quest button on the home screen while applying the energy and proximity filters |
-| **System Response** | The system retrieves the user's current location, filters uncompleted activities in the catalog that match the chosen distance and energy constraints, and opens the Quest Detail view displaying the recommended plan, expected duration, distance, reward points, and the option to accept or skip the quest |
-| **Execution Context** | The application is running in the foreground with an active user session, GPS location enabled, and standard internet connectivity |
- 
-### Scenario 2: Filtering Activities by Schedule and Availability
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user selects a time filter, for example this weekend, and toggles a duration tag on the activity catalog view |
-| **System Response** | The system queries the activities database for events scheduled according to the time filters within the specified duration window, removes outdated or fully booked events, and renders the updated list ordered by proximity |
-| **Execution Context** | The device is connected to mobile data, user profile preferences are loaded, and the app is in the foreground |
- 
-### Scenario 3: Completing a Quest
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user marks a quest as completed after finishing the activity |
-| **System Response** | The system verifies the quest completion, records it in the user's activity history, updates the user's completed quest count and streak, and displays the points or reward earned |
-| **Execution Context** | The user has an active quest, is logged in, and the application has access to the quest data and internet connection |
- 
-### Scenario 4: Viewing Quests on the Map
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user taps the map option to look for quests depending on location |
-| **System Response** | The system displays different quest locations on a map |
-| **Execution Context** | GPS and internet connectivity are enabled |
- 
-### Scenario 5: Viewing Quest Details
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user taps on a quest from the activity feed |
-| **System Response** | The system opens the Quest Detail view showing the activity description, location, schedule, duration, price, and reward points |
-| **Execution Context** | The user is logged in, the quest is available, and the application has internet connectivity |
- 
-### Scenario 6: Saving a Quest
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user taps the save button on a quest they are interested in |
-| **System Response** | The system saves the quest to the user's saved activities and confirms that it has been added |
-| **Execution Context** | The user has an active session and the application has internet connectivity |
- 
-### Scenario 7: Rating a Completed Quest
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user opens a quest from their completed history and gives it a star rating and an optional short comment |
-| **System Response** | The system saves the rating to the quest's record, updates the average rating shown to other users, and thanks the user for the feedback |
-| **Execution Context** | The user has already completed the quest, is logged in, and the application has internet connectivity |
- 
-### Scenario 8: Sharing a Quest with a Friend
- 
-| Field | Description |
-|---|---|
-| **User Action** | The user taps the share button on a quest and picks a friend or app (like WhatsApp) to send it to |
-| **System Response** | The system generates a shareable link with the quest details and opens the device's share menu so the user can send it |
-| **Execution Context** | The user has an active session, the quest is available, and the device has internet connectivity |
- 
-### Scenario 9: [Descriptive Title]
- 
-| Field | Description |
-|---|---|
-| **User Action** | [What the user does] |
-| **System Response** | [How the app responds] |
-| **Execution Context** | [Where and when this happens] |
- 
-### Scenario 10: [Descriptive Title]
- 
-| Field | Description |
-|---|---|
-| **User Action** | [What the user does] |
-| **System Response** | [How the app responds] |
-| **Execution Context** | [Where and when this happens] |
- 
-### Scenario 11: [Descriptive Title]
- 
-| Field | Description |
-|---|---|
-| **User Action** | [What the user does] |
-| **System Response** | [How the app responds] |
-| **Execution Context** | [Where and when this happens] |
- 
-### Scenario 12: [Descriptive Title]
- 
-| Field | Description |
-|---|---|
-| **User Action** | [What the user does] |
-| **System Response** | [How the app responds] |
-| **Execution Context** | [Where and when this happens] |
+| **WHO** | A user who is at home on a Sunday afternoon, has moderate energy, and wants to do something nearby but doesn't want to spend time deciding what |
+| **WHAT** | The user taps the "Random Mystery Quest" button after setting energy level to 3 and distance to 5km |
+| **HOW** | The system retrieves the user's current location, queries the activity catalog for unstarted quests within the 5km radius and energy level 3 constraints, and displays one random quest from the filtered results showing details (title, location, expected duration, distance, reward points), with options to Accept or Skip |
+| **WHY** | The user wants to reduce decision fatigue by letting the app suggest a suitable activity, ensuring it matches their current energy and willingness to travel, while maintaining agency through the Skip option |
  
 ---
  
+### Scenario 2: Filtering Activities by Time and Duration to Find Weekend Plans
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A working professional who has limited free time and is planning their weekend on Friday evening |
+| **WHAT** | The user navigates to the Activities feed, applies two filters: "This Weekend" for time and "30-60 minutes" for duration |
+| **HOW** | The system queries the quest catalog for events scheduled between Saturday and Sunday, filters results to only activities lasting between 30-60 minutes, removes fully booked or cancelled events, and displays the updated list sorted by proximity to the user's current location |
+| **WHY** | The user wants to quickly surface activities that realistically fit into their weekend schedule without having to manually evaluate each option, allowing them to make time-appropriate choices without analysis paralysis |
+ 
+---
+ 
+### Scenario 3: Completing a Quest and Earning Streak Continuation
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who has maintained a 7-day activity streak and just finished their last quest for the day |
+| **WHAT** | The user marks the quest as completed by tapping the "Mark as Complete" button in the active quest detail view |
+| **HOW** | The system verifies the quest acceptance timestamp and current time to confirm the user's participation, records the completion in the user's quest history with a timestamp, increments their quest completion count, extends their activity streak by 1 day, calculates and displays earned reward points, and shows a congratulatory message highlighting the streak continuation |
+| **WHY** | The user wants confirmation of their accomplishment and visual reinforcement of their consistency through streak continuation, which motivates them to maintain engagement and return tomorrow to extend the streak further |
+ 
+---
+ 
+### Scenario 4: Viewing Quests on an Interactive Map to Understand Geographic Distribution
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user new to Bogotá who wants to understand which neighborhoods and areas have activities available, and wants to visually judge distances before committing |
+| **WHAT** | The user taps the map icon on the home screen to switch from list view to a map-based discovery interface |
+| **HOW** | The system displays the user's current location as a blue dot, plots nearby quest locations as markers/pins on the map with color coding by category or engagement level, and allows the user to tap individual pins to see quest previews or apply distance-based filters (e.g., show only quests within 3km radius) |
+| **WHY** | The user wants spatial context to understand activity clusters and travel distances at a glance, which helps them choose activities that feel geographically accessible and discover neighborhoods they haven't explored before |
+ 
+---
+ 
+### Scenario 5: Viewing Quest Details Before Making a Commitment
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user browsing through recommended quests who is interested in one but wants complete information before deciding to accept it |
+| **WHAT** | The user taps on a quest in the activity feed or map view to open the detailed quest information page |
+| **HOW** | The system displays a comprehensive quest detail view containing: quest title and description, exact location with address, scheduled date and time, expected duration, price or free indicator, difficulty/energy level, number of available spots, user ratings and review summary, reward points offered, and action buttons (Accept, Save, Share, Rate if previously completed) |
+| **WHY** | The user wants all decision-relevant information centralized in one view before committing time and effort to an activity, reducing regret and ensuring the activity truly matches their expectations and constraints |
+ 
+---
+ 
+### Scenario 6: Saving a Quest for Later Consideration
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who finds an interesting quest but isn't ready to commit now due to schedule conflicts or needing time to discuss with friends |
+| **WHAT** | The user taps the "Save" or bookmark icon while viewing a quest detail page or from a card in the activity feed |
+| **HOW** | The system records the saved quest reference in the user's profile, adds it to their "Saved Quests" collection, displays a confirmation message (e.g., "Added to your list"), and the quest becomes accessible from a dedicated Saved Quests tab in the user's profile for future reference |
+| **WHY** | The user wants to curate a personal collection of interesting activities without committing immediately, allowing them to revisit candidates later, compare options with friends, or wait for better timing without losing track of good activity opportunities |
+ 
+---
+ 
+### Scenario 7: Rating a Completed Quest and Providing Feedback
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who just completed a quest and wants to share their experience to help other users and improve the platform's recommendations |
+| **WHAT** | The user opens the quest from their Quest History, taps the "Rate & Review" option, selects a star rating (1-5 stars), optionally writes a short comment describing their experience, and taps "Submit" |
+| **HOW** | The system validates the user's completion of the quest, accepts the rating and comment, stores them in the quest's feedback database, updates the quest's average rating displayed to other users, archives the review on the user's public profile, and thanks the user with a confirmation message |
+| **WHY** | The user wants to contribute to community trust signals and help other users make informed decisions based on real experiences, while also giving the app development team valuable qualitative feedback to improve future recommendations and understand which activities deliver real value |
+ 
+---
+ 
+### Scenario 8: Sharing a Quest with Friends via Multiple Channels
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who just discovered an interesting quest and wants to invite a specific friend to join them or suggest it to their social network |
+| **WHAT** | While viewing a quest detail page, the user taps the "Share" button and selects a sharing method (WhatsApp, email, SMS, or direct in-app invite if the friend is also an app user) |
+| **HOW** | The system generates a shareable deep link containing the quest ID and summary details, opens the device's native share menu or in-app messaging interface, pre-populates the quest information (title, location, time), and allows the user to add a personal message before sending |
+| **WHY** | The user wants to lower the friction of coordinating group activities by enabling easy social sharing, turning personal discoveries into social opportunities and creating secondary discovery channels through friend recommendations, which increases both engagement and social proof |
+ 
+---
+ 
+### Scenario 9: Accepting a Quest and Immediately Starting Navigation
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who has decided on a quest and is ready to attend the activity, now needs to navigate to the location |
+| **WHAT** | The user reviews the quest details one final time and taps the "Accept Quest" button, which immediately prompts navigation options |
+| **HOW** | The system records the quest as "Active" in the user's profile, displays a confirmation with next steps, and offers two navigation options: (1) "Open in Maps" to use integrated or device mapping, or (2) "Navigate Now" to launch default navigation app. The system stores the quest location coordinates and triggers the navigation handoff with turn-by-turn directions to the activity location |
+| **WHY** | The user wants a seamless transition from decision to execution, minimizing friction between committing to an activity and actually arriving, while maintaining flexibility in navigation tool choice (preferred maps app vs. integrated navigation) |
+ 
+---
+ 
+### Scenario 10: Viewing Personal Activity Streak and Achievements
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who has developed a habit of completing quests and wants to see visual confirmation of their progress, consistency, and unlocked rewards |
+| **WHAT** | The user navigates to their Profile tab, taps the "Streak & Achievements" section to view their personal achievement dashboard |
+| **HOW** | The system displays the user's current activity streak (e.g., "14 days in a row"), total quests completed (e.g., "47 quests"), earned achievement badges with unlock dates (e.g., "First 5K Runner," "Weekend Warrior"), points balance, progress bar towards the next achievement milestone, and a historical graph of weekly activity |
+| **WHY** | The user wants gamified reinforcement of their consistency and accomplishment, which serves as intrinsic motivation to maintain or extend their streak, provides social proof of engagement for sharing with friends, and creates a sense of progression and investment in the app |
+ 
+---
+ 
+### Scenario 11: Discovering Personalized Recommendations Based on Past Behavior
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who has completed several quests in similar categories (e.g., outdoor activities, fitness classes) and returns to the app looking for more suggestions aligned with their demonstrated preferences |
+| **WHAT** | The user opens the app to the Home screen where a "Recommended for You" section appears at the top of the activity feed with 3-5 personalized quest suggestions |
+| **HOW** | The system analyzes the user's quest history (completed quests, saved quests, ratings), identifies patterns in categories and difficulty levels they engage with, queries the active quest catalog for matches, and ranks results by alignment with user history, proximity, and current availability. The recommendations are displayed prominently with a "Because you liked [category]" explanatory tag |
+| **WHY** | The user wants the app to reduce discovery friction by proactively surfacing activities matching their demonstrated interests, creating a personalized experience that acknowledges their previous choices and saves them time browsing, while encouraging category exploration within their demonstrated comfort zone |
+ 
+---
+ 
+### Scenario 12: Handling Quest Acceptance When Near Capacity
+ 
+| Field | Description |
+|---|---|
+| **WHO** | A user who is interested in a popular quest that is nearly full (only 2 spots remaining) and wants to secure their spot before it becomes unavailable |
+| **WHAT** | The user views a quest with limited availability (shown as "2 spots left") and taps "Accept Quest" to commit before capacity is reached |
+| **HOW** | The system checks real-time capacity against confirmed acceptances, locks the user into an available spot, records their acceptance timestamp, decrements the available spots counter (now showing "1 spot left" to others), sends a confirmation with attendance details and directions, and opens a cancellation window (typically 24-48 hours before the event) |
+| **WHY** | The user wants the confidence that their spot is secured for a popular activity before it fills up, especially for high-demand or time-sensitive experiences, and wants clear expectations about commitment level (i.e., they can't casually abandon plans once accepted) |
+ 
+--- 
 ## 9. Quality Scenarios
  
 ### Quality Scenario 1: Offline Warning on Screen
@@ -354,23 +389,25 @@ The app provides a local, intent driven discovery channel to connect experiences
 |**Changes in Context** | The user closes and reopens the app before finishing the quest
 |**System Reaction** | The app preserves the user quest progress and shows the completed steps correctly marked when the user returns |
  
-### Quality Scenario 9: [Scenario Name]
+### Quality Scenario 9: High Volume User Load - Search Performance
  
 | Field | Description |
 |---|---|
-| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
-| **App Status and Context** | [Initial state] |
-| **Changes in Context** | [What changes (user actions, environmental factors)] |
-| **System Reaction** | [How the system responds to maintain quality] |
+| **Quality Attributes** | Performance / Scalability |
+| **App Status and Context** | The app is running during peak hours with thousands of concurrent users searching for quests in Bogotá |
+| **Changes in Context** | Multiple users simultaneously trigger search and filter requests on the activity catalog |
+| **System Reaction** | The app maintains response times under 3 seconds for search queries and does not crash or become unresponsive, even with high concurrent load |
  
-### Quality Scenario 10: [Scenario Name]
+---
+ 
+### Quality Scenario 10: Poor Network Connectivity - Data Sync
  
 | Field | Description |
 |---|---|
-| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
-| **App Status and Context** | [Initial state] |
-| **Changes in Context** | [What changes (user actions, environmental factors)] |
-| **System Reaction** | [How the system responds to maintain quality] |
+| **Quality Attributes** | Resilience / Reliability |
+| **App Status and Context** | The user is on a slow 2G/3G network connection while trying to complete a quest |
+| **Changes in Context** | The user marks a quest as completed but the network connection drops before the data is synced to the server |
+| **System Reaction** | The app saves the completion locally, notifies the user that it will sync when connectivity is restored, and automatically retries the sync without requiring user intervention once the connection is re-established |
  
 ### Quality Scenario 11: [Scenario Name]
  
