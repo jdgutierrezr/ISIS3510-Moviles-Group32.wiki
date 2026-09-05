@@ -93,17 +93,28 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 ## 5. Empathy Maps
  
-### Empathy Map 1: [Persona Name]
-[Include Thinks, Sees, Feels, Does sections with user-centered insights]
+### Empathy Map 1
  
-### Empathy Map 2: [Persona Name]
-[Include Thinks, Sees, Feels, Does sections with user-centered insights]
+![Empathy Map 1](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy1.png)
  
-### Empathy Map 3: [Persona Name]
-[Include Thinks, Sees, Feels, Does sections with user-centered insights]
+### Empathy Map 2
+
+![Empathy Map 2](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy2.png)
  
-### Empathy Map 4: [Persona Name]
-[Include Thinks, Sees, Feels, Does sections with user-centered insights]
+### Empathy Map 3
+
+![Empathy Map 3](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy3.png)
+
+### Empathy Map 4
+
+![Empathy Map 4](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy4.png)
+
+### Empathy Map 5
+
+![Empathy Map 5](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/empathy-maps/Empathy5.png)
+
+### Empathy Map 6
+![Empathy Map 6](https://github.com/user-attachments/assets/98bb93f2-2bab-4468-a8cc-18fb1a330d7a)
  
 ---
  
