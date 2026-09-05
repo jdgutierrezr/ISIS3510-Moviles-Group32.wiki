@@ -23,7 +23,7 @@ Event organizers and local venues pay for access to an analytics dashboard that 
 **Stream 3: Merchant Partnership Commissions & Perks**
 Local merchants partner with the platform to offer exclusive perks, discounts, or direct ticket bookings for specific activities within a quest. This stream operates as an affiliate and marketplace model that monetizes direct customer acquisition for partner venues. The pricing mechanic is based on a commission fee per transaction, where the business pays a percentage on each ticket booked or on each verified coupon redeemed in-store through the app
 
-**Stream 4: B2C Premium Tier: Side-Quests Explorer**
+**Stream 4: B2C Premium Tier**
 Individual users can opt into a low-cost subscription that unlocks additional customization and convenience features while keeping the core experience entirely free. This stream functions as a B2C freemium model targeting power users who want more flexibility in how they explore plans. The pricing mechanic follows a recurring monthly subscription, granting users perks such as unlimited mystery quest re-rolls, advanced filtering options, profile badges, and weekly streak-freeze protections
 
  
