@@ -430,6 +430,60 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 ---
 
-## Ethics Video
+## 10. Ethics Video
 
 https://youtu.be/wKgrljF56Ao
+
+--- 
+## 11. Sprint 1 wiki Contributions ([Kanban Board](https://github.com/users/jdgutierrezr/projects/2))
+
+**See the board for more information about contributions on all wiki pages (some activities are not included here), descriptions and participants**
+
+**Manuela Ragua’s contributions**
+
+- PAS Hypotheses
+- Persona artifacts
+- Complete Business Questions
+- Functional and Quality Scenarios
+- Ethics video
+
+**Catalina Villacris’s contributions**
+
+- Revenue model and Value proposition
+- PAS Hypotheses
+- Context canvas
+- Empathy maps
+- Functional and Quality Scenarios
+- Ethics video
+
+**Daniel Reales’s contributions**
+
+- PAS Hypotheses
+- Persona artifacts
+- VD Map
+- Functional and Quality Scenarios
+- Ethics video
+
+**Juan David Gutierrez’s contributions**
+
+- PAS Hypotheses
+- Persona artifacts
+- Empathy maps
+- Functional and Quality Scenarios
+- Ethics video
+- Business questions
+
+**Manuela Galarza’s contributions**
+
+- MS4 Corrections
+- PAS Hypotheses
+- Functional and Quality Scenarios
+- Ethics video
+- Business questions
+
+**Sharik Galvis’s contributions**
+
+- PAS Hypotheses
+- Functional and Quality Scenarios
+- Ethics video
+- Analytics persona
