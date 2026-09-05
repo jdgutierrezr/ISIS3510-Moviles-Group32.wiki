@@ -198,9 +198,12 @@ The app provides a local, intent driven discovery channel to connect experiences
 
 **Execution Context:** The user has an active quest, is logged in, and the application has access to the quest data and internet connection
  
-### Scenario 4: Viewing a Quest on the Map
-**User Action:** The user taps the map option for a quest
-**System Response:** The system displays the quest location on a map
+### Scenario 4: Viewing Quests on the Map
+
+**User Action:** The user taps the map option to look for quests depending on location
+
+**System Response:** The system displays different quest locations on a map
+
 **Execution Context:** GPS and internet connectivity are enabled
  
 ### Scenario 5: [Descriptive Title]
