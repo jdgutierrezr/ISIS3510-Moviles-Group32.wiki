@@ -168,8 +168,8 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 > Must display all 14 business questions and their data sources. Sources must be obtainable through the designed solution or must be publicly available.
  
-![VD Map](image_link_here)
- 
+<img width="1000" alt="vdmap drawio" src="https://github.com/user-attachments/assets/9a07f9a8-d777-454d-b52f-b7266aa3932f" /> 
+
 ---
  
 ## 8. Functional Scenarios
