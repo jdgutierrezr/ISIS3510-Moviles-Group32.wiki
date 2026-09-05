@@ -14,13 +14,13 @@ The solution is an application that helps people discover popular activities to 
  
 The application implements a B2B, Freemium B2C revenue model to ensure zero barrier to entry for end users while monetizing of local commerce and business analytics. It was proposed four revenue streams.
 
-**Stream 1: Sponsored Quests and Featured Placements **
+**Stream 1: Sponsored Quests and Featured Placements**
 Local businesses pay to feature their activities as Sponsored Quests or pinned recommendations within specific categories and geographic radiuses. This will be the primary revenue stream and it was raised as a B2B strategy.  For the pricing mechanics will be cost-per-engagement where the business pay based on verified interactions and promoted tier packages which are monthly subscriptions that offer to local business priority placement in the nearbt feed and calendar highlights.
 
-**Stream 2: B2B Analytics and Event Insights Dashboard **
+**Stream 2: B2B Analytics and Event Insights Dashboard**
 Event organizers and local venues pay for access to an analytics dashboard that provides anonymized, aggregate telemetry data about user demand and behavior. This stream operates as a B2B SaaS model designed to help organizers optimize their scheduling, pricing, and promotional reach. The pricing mechanic consists of a monthly or tiered subscription, giving organizers access to funnel drop-off metrics, neighborhood demand heatmaps, and category interest trends across Bogotá.
 
-**Stream 3: Merchant Partnership Commissions & Perks **
+**Stream 3: Merchant Partnership Commissions & Perks**
 Local merchants partner with the platform to offer exclusive perks, discounts, or direct ticket bookings for specific activities within a quest. This stream operates as an affiliate and marketplace model that monetizes direct customer acquisition for partner venues. The pricing mechanic is based on a commission fee per transaction, where the business pays a percentage on each ticket booked or on each verified coupon redeemed in-store through the app
 
 **Stream 4: B2C Premium Tier: Side-Quests Explorer**
