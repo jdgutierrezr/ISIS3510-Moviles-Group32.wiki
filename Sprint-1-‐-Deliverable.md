@@ -1,5 +1,13 @@
 # Sprint 1 - Solution Context and Design
- 
+
+## 0. MS4 Corrections
+
+Based on the feedback received for MS4, the following improvements were made:
+
+- **Business Questions:** Enhanced existing questions (Q2, Q5, Q8, Q10) with measurable thresholds (e.g., 1-5 Likert scale, ≥5 quests/month, ~30% activity drop) and explicit privacy/ethics considerations for data handling and third-party sharing.
+
+- **VD Map:** Rebuilt with the template with proper labeling of all transformation and aggregated nodes. Implemented distinction between SOLID cylinders (app-internal databases: User Profiles, Quest History, Interaction Logs, etc.) and DOTTED cylinders (external data sources: GPS Location). Ensured consistent connection directions, clear traceability (question → visualization → transformation → data sources), and maximum 1 visualization node per question as per requirements. 
+
 ## 1. Problem and Solution Description
  
 ### Problem
