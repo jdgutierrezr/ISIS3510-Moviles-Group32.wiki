@@ -14,29 +14,25 @@ The solution is an application that helps people discover popular activities to 
  
 The application implements a B2B, Freemium B2C revenue model to ensure zero barrier to entry for end users while monetizing of local commerce and business analytics. It was proposed four revenue streams.
 
-### Stream 1: Sponsored Quests and Featured Placements 
-
+**Stream 1: Sponsored Quests and Featured Placements **
 Local businesses pay to feature their activities as Sponsored Quests or pinned recommendations within specific categories and geographic radiuses. This will be the primary revenue stream and it was raised as a B2B strategy.  For the pricing mechanics will be cost-per-engagement where the business pay based on verified interactions and promoted tier packages which are monthly subscriptions that offer to local business priority placement in the nearbt feed and calendar highlights.
 
-### Stream 2: B2B Analytics and Event Insights Dashboard 
-
+**Stream 2: B2B Analytics and Event Insights Dashboard **
 Event organizers and local venues pay for access to an analytics dashboard that provides anonymized, aggregate telemetry data about user demand and behavior. This stream operates as a B2B SaaS model designed to help organizers optimize their scheduling, pricing, and promotional reach. The pricing mechanic consists of a monthly or tiered subscription, giving organizers access to funnel drop-off metrics, neighborhood demand heatmaps, and category interest trends across Bogotá.
 
-### Stream 3: Merchant Partnership Commissions & Perks 
-
+**Stream 3: Merchant Partnership Commissions & Perks **
 Local merchants partner with the platform to offer exclusive perks, discounts, or direct ticket bookings for specific activities within a quest. This stream operates as an affiliate and marketplace model that monetizes direct customer acquisition for partner venues. The pricing mechanic is based on a commission fee per transaction, where the business pays a percentage on each ticket booked or on each verified coupon redeemed in-store through the app
 
-### Stream 4: B2C Premium Tier: Side-Quests Explorer
-
+**Stream 4: B2C Premium Tier: Side-Quests Explorer**
 Individual users can opt into a low-cost subscription that unlocks additional customization and convenience features while keeping the core experience entirely free. This stream functions as a B2C freemium model targeting power users who want more flexibility in how they explore plans. The pricing mechanic follows a recurring monthly subscription, granting users perks such as unlimited mystery quest re-rolls, advanced filtering options, profile badges, and weekly streak-freeze protections
 
  
 ### Value Proposition
  
-### B2C For End Users:
+**B2C For End Users:**
 The app eliminates the fatigue and stress planning activities by curating contextual, low-effort, and nearby activities tailored to personal interests, schedule, and social context. Among the key differentiators provided there are context and proximity aware suggestions, gamified discovery in order to motivate the user to try new things with points, streaks and alike features, frictionless decision making using features like random quest button, energy levels based activities, etc.
 
-### B2B For Local Businesses and Event Organizers:
+**B2B For Local Businesses and Event Organizers:**
 The app provides a local, intent driven discovery channel to connect experiences, small businesses, and events with targeted local audiences at the same time they are seeking nearby plans. Among the key differentiators provided there are performance analytics and telemetry on user interest, discovery patterns, and completion rates and direct conversion from discovery to predestrian traffic without competing against noise on mass social media advertising.
 
  
