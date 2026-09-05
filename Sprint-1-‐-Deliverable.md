@@ -120,7 +120,8 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 1. **During the last 30 days, what has been our average response time for quest recommendations?**
    - *Justification:* Monitors app performance and stability over time for developers to check.
-2. [Add additional Type 1 question if needed]
+2. **Which quest step has the highest average response time?**
+   - *Justification:* Identifies which app functionalities have the longest response times allowing developers to detect performance issues.
 ---
  
 ### Type 2 - Direct User Experience Improvement
@@ -143,21 +144,24 @@ The app provides a local, intent driven discovery channel to connect experiences
    - *Justification:* A step is a phase in the quest flow. Identifying drop-off points helps optimize UX and reduce friction.
 9. What characteristics do users who haven't opened the app in the last 2 weeks have in common (demographics, activity history, notification preferences)?
    - *Justification:* Identifies common traits of inactive users to target re-engagement campaigns through personalized outreach.
-10. [Add additional Type 3 question if needed]
+10. Which quest recommendation criteria should be updated based on the quests users choose after receiving a suggestion?
+   - *Justification:* Helps identify which recommendation criteria should be adjusted to improve the relevance of suggested quests.
 ---
  
 ### Type 4 - Benefits from Data
  
 11. Which neighborhoods (defined by geographical zones in Bogotá) have the most quest activity, so we can offer partnerships to local businesses there?
     - *Justification:* Identifies high-activity areas for possible business partnerships and monetization strategies. Data source: aggregated quest completion data by location.
-12. [Add additional Type 4 question if needed]
+12. Which quest categories are most promising for sponsored quests based on user engagement?
+    -*Justification:* Identifies quest categories with high user engagement to determine where sponsored quests could generate value.
 ---
  
 ### Type 5 - Mixed
  
 13. What characteristics do users classified as "highly active" (defined as: ≥5 completed quests per month) have if they haven't tried a sponsored quest yet, and how should we notify them (email, in-app, push notification)?
     - *Justification:* Combines UX improvement (strategic notification delivery) with data monetization (sponsored quests targeting). Privacy/Ethics: Sponsored content targeting uses only aggregated behavioral data; users can opt out of sponsored content notifications. No third-party data sharing occurs—all data remains within the app.
-14. [Add additional Type 5 question here]
+14. Which users whose quest activity dropped by around 30% are most likely to re-engage via personalized sponsored quests?
+    - * Justification: Combines user retention with sponsored content targeting to maximize engagement and revenue.
 ---
  
 ## 7. VD Map
