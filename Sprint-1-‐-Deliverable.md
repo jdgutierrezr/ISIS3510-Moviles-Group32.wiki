@@ -190,15 +190,18 @@ The app provides a local, intent driven discovery channel to connect experiences
 
 **Execution Context:** The device is connected to mobile data, user profile preferences are loaded, and the app is in the foreground
  
-### Scenario 3: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 3: Completing a quest
+
+**User Action:** The user marks a quest as completed after finishing the activity.
+
+**System Response:** The system verifies the quest completion, records it in the user's activity history, updates the user's completed quest count and streak, and displays the points or reward earned.
+
+**Execution Context:** The user has an active quest, is logged in, and the application has access to the quest data and internet connection
  
-### Scenario 4: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 4: Viewing a Quest on the Map
+**User Action:** The user taps the map option for a quest
+**System Response:** The system displays the quest location on a map
+**Execution Context:** GPS and internet connectivity are enabled
  
 ### Scenario 5: [Descriptive Title]
 **User Action:** [What the user does]
