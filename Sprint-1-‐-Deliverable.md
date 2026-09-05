@@ -208,12 +208,16 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 ### Scenario 5: Viewing Quest Details
 **User Action:** The user taps on a quest from the activity feed.
+
 **System Response:** The system opens the Quest Detail view showing the activity description, location, schedule, duration, price, and reward points.
+
 **Execution Context:** The user is logged in, the quest is available, and the application has internet connectivity.
  
 ### Scenario 6: Saving a Quest
 **User Action:** The user taps the save button on a quest they are interested in.
+
 **System Response:** The system saves the quest to the user's saved activities and confirms that it has been added.
+
 **Execution Context:** The user has an active session and the application has internet connectivity.
  
 ### Scenario 7: [Descriptive Title]
@@ -271,15 +275,23 @@ The app provides a local, intent driven discovery channel to connect experiences
 **System Reaction:** The list of activities loads and appears on the screen in less than 2 seconds
  
 ### Quality Scenario 3: Location update
+
 **Quality Attributes:** Performance / Usability
+
 **App Status and Context:** The user is viewing nearby quests with GPS enabled.
+
 **Changes in Context:** The user's location changes while browsing the map.
+
 **System Reaction:** The app updates the displayed quests according to the user's new location within 2 seconds.
  
 ### Quality Scenario 4: Quest detail accessibility
+
 **Quality Attributes:** Usability
+
 **App Status and Context:** The user opens a quest detail page.
+
 **Changes in Context:** The user needs to review the activity information before deciding whether to accept the quest.
+
 **System Reaction:** The app displays the key information clearly, including location, time, duration, price, and reward, without requiring unnecessary navigation.
  
 ### Quality Scenario 5: [Scenario Name]
