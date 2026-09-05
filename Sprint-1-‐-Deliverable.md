@@ -174,15 +174,21 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 ## 8. Functional Scenarios
  
-### Scenario 1: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 1: Triggering a Random Mystery Quest
+
+**User Action:** The user taps the Random Mystery Quest button on the home screen while applying the energy and proximity filters 
+
+**System Response:** The system retrieves the user's current location, filters uncompleted activities in the catalog that match the chosen distance and energy constraints, and opens the Quest Detail view displaying the recommended plan, expected duration, distance, reward points, and the option to accept or skip the quest
+
+**Execution Context:** The application is running in the foreground with an active user session, GPS location enabled, and standard internet connectivity
  
-### Scenario 2: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 2: Filtering Activities by Schedule and Availability
+
+**User Action:** The user selects the a time filter, for example this weekend, and toggles a duration tag on the activity catalog view.
+
+**System Response:** The system queries the activities database for events scheduled according to the time filters within the specified duration window, removes outdated or fully booked events, and renders the updated list ordered by proximity
+
+**Execution Context:** The device is connected to mobile data, user profile preferences are loaded, and the app is in the foreground
  
 ### Scenario 3: [Descriptive Title]
 **User Action:** [What the user does]
@@ -238,17 +244,25 @@ The app provides a local, intent driven discovery channel to connect experiences
  
 ## 9. Quality Scenarios
  
-### Quality Scenario 1: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+### Quality Scenario 1: Offline warning on screen
+
+**Quality Attributes:** Usability
+
+**App Status and Context:** The user opens the app to see nearby activities
+
+**Changes in Context:** The phone loses internet connection completely
+
+**System Reaction:** The app does not crash and shows a simple message like _No internet connection. Showing saved activities_
  
-### Quality Scenario 2: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+### Quality Scenario 2: Search results loading time
+
+**Quality Attributes:** Performance
+
+**App Status and Context:** The user is on the main screen with normal internet
+
+**Changes in Context:** The user taps the search button to see nearby activities
+
+**System Reaction:** The list of activities loads and appears on the screen in less than 2 seconds
  
 ### Quality Scenario 3: [Scenario Name]
 **Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
