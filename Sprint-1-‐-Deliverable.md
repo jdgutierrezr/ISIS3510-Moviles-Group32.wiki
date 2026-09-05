@@ -307,9 +307,3 @@ The app provides a local, intent driven discovery channel to connect experiences
 **System Reaction:** [How the system responds to maintain quality]
  
 ---
- 
-## Business Model and Value Proposition
- 
-[Add detailed business model and value proposition analysis here]
- 
----
