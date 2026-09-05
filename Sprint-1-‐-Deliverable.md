@@ -49,14 +49,17 @@ The solution is an application that helps people discover popular activities to 
  
 ### Prospective Personas
  
-#### Persona 1: [Name]
-[Add detailed persona information here]
- 
-#### Persona 2: [Name]
-[Add detailed persona information here]
- 
-#### Persona 3: [Name]
-[Add detailed persona information here]
+### Persona 1 - Paola Gonzalez
+
+![Persona 1 - Paola Gonzalez](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/persona/PersonaPaola2.png)
+
+### Persona 2 - Camila Rodriguez
+
+![Persona 2 - Camila Rodriguez](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/persona/persona_camila.png)
+
+### Persona 3 - Andres Morales
+
+![Persona 3 - Andres Morales](https://github.com/user-attachments/assets/64ee7729-3980-43d8-be16-d8c2cd63a103)
  
 ---
  
