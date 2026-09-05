@@ -409,22 +409,27 @@ The app provides a local, intent driven discovery channel to connect experiences
 | **Changes in Context** | The user marks a quest as completed but the network connection drops before the data is synced to the server |
 | **System Reaction** | The app saves the completion locally, notifies the user that it will sync when connectivity is restored, and automatically retries the sync without requiring user intervention once the connection is re-established |
  
-### Quality Scenario 11: [Scenario Name]
  
+### Quality Scenario 11: Continuing Quest Discovery When GPS Becomes Unavailable
+
 | Field | Description |
 |---|---|
-| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
-| **App Status and Context** | [Initial state] |
-| **Changes in Context** | [What changes (user actions, environmental factors)] |
-| **System Reaction** | [How the system responds to maintain quality] |
+| **Quality Attributes** | Fault Tolerance |
+| **App Status and Context** | The user is browsing nearby quests on the map. The app has obtained a valid location, and the phone has an active internet connection. |
+| **Changes in Context** | The user enters a tunnel or an indoor area where the phone can no longer obtain a GPS position. |
+| **System Reaction** | Within 5 seconds of the location service reporting that a position is unavailable, the app informs the user that it is using their last known location. It keeps the previously displayed quests available for browsing and viewing details, and labels their distances as based on that last known location. The app remains responsive without requiring a restart. When the location service supplies a new valid position, the map and nearby quest results update within 2 seconds. |
  
-### Quality Scenario 12: [Scenario Name]
- 
+### Quality Scenario 12: Navigation Handoff After the Default Maps App Changes
+
 | Field | Description |
 |---|---|
-| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
-| **App Status and Context** | [Initial state] |
-| **Changes in Context** | [What changes (user actions, environmental factors)] |
-| **System Reaction** | [How the system responds to maintain quality] |
+| **Quality Attributes** | Interoperability |
+| **App Status and Context** | The user has an active quest with valid destination coordinates on a device that supports choosing a default navigation app. The quest app previously handed navigation requests to the former default maps app. |
+| **Changes in Context** | Outside the quest app, the user changes the device's default navigation app to another installed app that supports the operating system's navigation interface. The user then returns to the active quest and taps Navigate Now. |
+| **System Reaction** | Within 2 seconds of the tap, the quest app submits a navigation request through the operating system's navigation interface, which routes it to the newly selected maps app. The receiving app recognizes the quest's destination coordinates without requiring the user to re-enter the address. The quest remains active when the user returns. The handoff works without changing or updating the quest app. |
  
 ---
+
+## Ethics Video
+
+https://youtu.be/wKgrljF56Ao
