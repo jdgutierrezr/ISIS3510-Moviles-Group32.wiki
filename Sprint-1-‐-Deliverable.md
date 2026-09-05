@@ -175,171 +175,211 @@ The app provides a local, intent driven discovery channel to connect experiences
 ## 8. Functional Scenarios
  
 ### Scenario 1: Triggering a Random Mystery Quest
-
-**User Action:** The user taps the Random Mystery Quest button on the home screen while applying the energy and proximity filters 
-
-**System Response:** The system retrieves the user's current location, filters uncompleted activities in the catalog that match the chosen distance and energy constraints, and opens the Quest Detail view displaying the recommended plan, expected duration, distance, reward points, and the option to accept or skip the quest
-
-**Execution Context:** The application is running in the foreground with an active user session, GPS location enabled, and standard internet connectivity
+ 
+| Field | Description |
+|---|---|
+| **User Action** | The user taps the Random Mystery Quest button on the home screen while applying the energy and proximity filters |
+| **System Response** | The system retrieves the user's current location, filters uncompleted activities in the catalog that match the chosen distance and energy constraints, and opens the Quest Detail view displaying the recommended plan, expected duration, distance, reward points, and the option to accept or skip the quest |
+| **Execution Context** | The application is running in the foreground with an active user session, GPS location enabled, and standard internet connectivity |
  
 ### Scenario 2: Filtering Activities by Schedule and Availability
-
-**User Action:** The user selects the a time filter, for example this weekend, and toggles a duration tag on the activity catalog view.
-
-**System Response:** The system queries the activities database for events scheduled according to the time filters within the specified duration window, removes outdated or fully booked events, and renders the updated list ordered by proximity
-
-**Execution Context:** The device is connected to mobile data, user profile preferences are loaded, and the app is in the foreground
  
-### Scenario 3: Completing a quest
-
-**User Action:** The user marks a quest as completed after finishing the activity.
-
-**System Response:** The system verifies the quest completion, records it in the user's activity history, updates the user's completed quest count and streak, and displays the points or reward earned.
-
-**Execution Context:** The user has an active quest, is logged in, and the application has access to the quest data and internet connection
+| Field | Description |
+|---|---|
+| **User Action** | The user selects a time filter, for example this weekend, and toggles a duration tag on the activity catalog view |
+| **System Response** | The system queries the activities database for events scheduled according to the time filters within the specified duration window, removes outdated or fully booked events, and renders the updated list ordered by proximity |
+| **Execution Context** | The device is connected to mobile data, user profile preferences are loaded, and the app is in the foreground |
+ 
+### Scenario 3: Completing a Quest
+ 
+| Field | Description |
+|---|---|
+| **User Action** | The user marks a quest as completed after finishing the activity |
+| **System Response** | The system verifies the quest completion, records it in the user's activity history, updates the user's completed quest count and streak, and displays the points or reward earned |
+| **Execution Context** | The user has an active quest, is logged in, and the application has access to the quest data and internet connection |
  
 ### Scenario 4: Viewing Quests on the Map
-
-**User Action:** The user taps the map option to look for quests depending on location
-
-**System Response:** The system displays different quest locations on a map
-
-**Execution Context:** GPS and internet connectivity are enabled
+ 
+| Field | Description |
+|---|---|
+| **User Action** | The user taps the map option to look for quests depending on location |
+| **System Response** | The system displays different quest locations on a map |
+| **Execution Context** | GPS and internet connectivity are enabled |
  
 ### Scenario 5: Viewing Quest Details
-**User Action:** The user taps on a quest from the activity feed.
-
-**System Response:** The system opens the Quest Detail view showing the activity description, location, schedule, duration, price, and reward points.
-
-**Execution Context:** The user is logged in, the quest is available, and the application has internet connectivity.
+ 
+| Field | Description |
+|---|---|
+| **User Action** | The user taps on a quest from the activity feed |
+| **System Response** | The system opens the Quest Detail view showing the activity description, location, schedule, duration, price, and reward points |
+| **Execution Context** | The user is logged in, the quest is available, and the application has internet connectivity |
  
 ### Scenario 6: Saving a Quest
-**User Action:** The user taps the save button on a quest they are interested in.
-
-**System Response:** The system saves the quest to the user's saved activities and confirms that it has been added.
-
-**Execution Context:** The user has an active session and the application has internet connectivity.
  
-### Scenario 7: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+| Field | Description |
+|---|---|
+| **User Action** | The user taps the save button on a quest they are interested in |
+| **System Response** | The system saves the quest to the user's saved activities and confirms that it has been added |
+| **Execution Context** | The user has an active session and the application has internet connectivity |
  
-### Scenario 8: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+### Scenario 7: Rating a Completed Quest
+ 
+| Field | Description |
+|---|---|
+| **User Action** | The user opens a quest from their completed history and gives it a star rating and an optional short comment |
+| **System Response** | The system saves the rating to the quest's record, updates the average rating shown to other users, and thanks the user for the feedback |
+| **Execution Context** | The user has already completed the quest, is logged in, and the application has internet connectivity |
+ 
+### Scenario 8: Sharing a Quest with a Friend
+ 
+| Field | Description |
+|---|---|
+| **User Action** | The user taps the share button on a quest and picks a friend or app (like WhatsApp) to send it to |
+| **System Response** | The system generates a shareable link with the quest details and opens the device's share menu so the user can send it |
+| **Execution Context** | The user has an active session, the quest is available, and the device has internet connectivity |
  
 ### Scenario 9: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+ 
+| Field | Description |
+|---|---|
+| **User Action** | [What the user does] |
+| **System Response** | [How the app responds] |
+| **Execution Context** | [Where and when this happens] |
  
 ### Scenario 10: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+ 
+| Field | Description |
+|---|---|
+| **User Action** | [What the user does] |
+| **System Response** | [How the app responds] |
+| **Execution Context** | [Where and when this happens] |
  
 ### Scenario 11: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+ 
+| Field | Description |
+|---|---|
+| **User Action** | [What the user does] |
+| **System Response** | [How the app responds] |
+| **Execution Context** | [Where and when this happens] |
  
 ### Scenario 12: [Descriptive Title]
-**User Action:** [What the user does]
-**System Response:** [How the app responds]
-**Execution Context:** [Where and when this happens]
+ 
+| Field | Description |
+|---|---|
+| **User Action** | [What the user does] |
+| **System Response** | [How the app responds] |
+| **Execution Context** | [Where and when this happens] |
  
 ---
  
 ## 9. Quality Scenarios
  
-### Quality Scenario 1: Offline warning on screen
-
-**Quality Attributes:** Usability
-
-**App Status and Context:** The user opens the app to see nearby activities
-
-**Changes in Context:** The phone loses internet connection completely
-
-**System Reaction:** The app does not crash and shows a simple message like _No internet connection. Showing saved activities_
+### Quality Scenario 1: Offline Warning on Screen
  
-### Quality Scenario 2: Search results loading time
-
-**Quality Attributes:** Performance
-
-**App Status and Context:** The user is on the main screen with normal internet
-
-**Changes in Context:** The user taps the search button to see nearby activities
-
-**System Reaction:** The list of activities loads and appears on the screen in less than 2 seconds
+| Field | Description |
+|---|---|
+| **Quality Attributes** | Usability |
+| **App Status and Context** | The user opens the app to see nearby activities |
+| **Changes in Context** | The phone loses internet connection completely |
+| **System Reaction** | The app does not crash and shows a simple message like *No internet connection. Showing saved activities* |
  
-### Quality Scenario 3: Location update
-
-**Quality Attributes:** Performance / Usability
-
-**App Status and Context:** The user is viewing nearby quests with GPS enabled.
-
-**Changes in Context:** The user's location changes while browsing the map.
-
-**System Reaction:** The app updates the displayed quests according to the user's new location within 2 seconds.
+### Quality Scenario 2: Search Results Loading Time
  
-### Quality Scenario 4: Quest detail accessibility
-
-**Quality Attributes:** Usability
-
-**App Status and Context:** The user opens a quest detail page.
-
-**Changes in Context:** The user needs to review the activity information before deciding whether to accept the quest.
-
-**System Reaction:** The app displays the key information clearly, including location, time, duration, price, and reward, without requiring unnecessary navigation.
+| Field | Description |
+|---|---|
+| **Quality Attributes** | Performance |
+| **App Status and Context** | The user is on the main screen with normal internet |
+| **Changes in Context** | The user taps the search button to see nearby activities |
+| **System Reaction** | The list of activities loads and appears on the screen in less than 2 seconds |
  
-### Quality Scenario 5: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+### Quality Scenario 3: Location Update
  
-### Quality Scenario 6: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+| Field | Description |
+|---|---|
+| **Quality Attributes** | Performance / Usability |
+| **App Status and Context** | The user is viewing nearby quests with GPS enabled |
+| **Changes in Context** | The user's location changes while browsing the map |
+| **System Reaction** | The app updates the displayed quests according to the user's new location within 2 seconds |
+ 
+### Quality Scenario 4: Quest Detail Accessibility
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | Usability |
+| **App Status and Context** | The user opens a quest detail page |
+| **Changes in Context** | The user needs to review the activity information before deciding whether to accept the quest |
+| **System Reaction** | The app displays the key information clearly, including location, time, duration, price, and reward, without requiring unnecessary navigation |
+ 
+### Quality Scenario 5: Battery Usage While Tracking Location
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | Performance / Energy Efficiency |
+| **App Status and Context** | The user has the map open and GPS is actively tracking their location |
+| **Changes in Context** | The user keeps the app open and moving for over 30 minutes |
+| **System Reaction** | The app keeps battery drain low by only updating location when the user moves a meaningful distance, instead of tracking constantly |
+ 
+### Quality Scenario 6: Protecting Location Data
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | Security / Privacy |
+| **App Status and Context** | The app is using the user's GPS location to recommend nearby quests |
+| **Changes in Context** | The user's location data is sent to the server to get quest recommendations |
+| **System Reaction** | The app sends the location data over a secure connection and does not store more precise location history than what is needed for the recommendation |
  
 ### Quality Scenario 7: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
+| **App Status and Context** | [Initial state] |
+| **Changes in Context** | [What changes (user actions, environmental factors)] |
+| **System Reaction** | [How the system responds to maintain quality] |
  
 ### Quality Scenario 8: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
+| **App Status and Context** | [Initial state] |
+| **Changes in Context** | [What changes (user actions, environmental factors)] |
+| **System Reaction** | [How the system responds to maintain quality] |
  
 ### Quality Scenario 9: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
+| **App Status and Context** | [Initial state] |
+| **Changes in Context** | [What changes (user actions, environmental factors)] |
+| **System Reaction** | [How the system responds to maintain quality] |
  
 ### Quality Scenario 10: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
+| **App Status and Context** | [Initial state] |
+| **Changes in Context** | [What changes (user actions, environmental factors)] |
+| **System Reaction** | [How the system responds to maintain quality] |
  
 ### Quality Scenario 11: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
+| **App Status and Context** | [Initial state] |
+| **Changes in Context** | [What changes (user actions, environmental factors)] |
+| **System Reaction** | [How the system responds to maintain quality] |
  
 ### Quality Scenario 12: [Scenario Name]
-**Quality Attributes:** [e.g., Accessibility, Performance, Resilience]
-**App Status and Context:** [Initial state]
-**Changes in Context:** [What changes (user actions, environmental factors)]
-**System Reaction:** [How the system responds to maintain quality]
+ 
+| Field | Description |
+|---|---|
+| **Quality Attributes** | [e.g., Accessibility, Performance, Resilience] |
+| **App Status and Context** | [Initial state] |
+| **Changes in Context** | [What changes (user actions, environmental factors)] |
+| **System Reaction** | [How the system responds to maintain quality] |
  
 ---
