@@ -1,6 +1,6 @@
 # 🚀 Sprint 2
 
-[![Kanban Board](https://img.shields.io/badge/Board-Sprint%201%20Kanban-7289da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/users/jdgutierrezr/projects/3)
+[![Kanban Board](https://img.shields.io/badge/Board-Sprint%202%20Kanban-7289da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/users/jdgutierrezr/projects/3)
 [![Status](https://img.shields.io/badge/Status-In%20Progress-brightgreen?style=for-the-badge)]()
 
 > 💡 **Project Overview**  
