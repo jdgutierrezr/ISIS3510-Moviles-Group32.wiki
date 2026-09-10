@@ -8,3 +8,7 @@
 #### &nbsp;&nbsp;&nbsp;📄 [MS3](MS3)
 #### &nbsp;&nbsp;&nbsp;📄 [MS4](MS4)
 #### &nbsp;&nbsp;&nbsp;📄 [Sprint 1](Sprint-1-‐-Deliverable)
+
+## 🚀 [Sprint 2](Sprint-2)
+#### &nbsp;&nbsp;&nbsp;📄 [MS6](MS6)
+
