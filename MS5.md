@@ -1,7 +1,6 @@
 # UI/UX Design model
 
-Figma prototype:
-https://www.figma.com/proto/noxfb5c1S4gV8VVX4IqJTr/Side-quests?node-id=0-1&p=f&t=yETJD5oCb6v7gtp8-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A233&show-proto-sidebar=1
+[Access to Figma prototype](https://www.figma.com/proto/noxfb5c1S4gV8VVX4IqJTr/Side-quests?node-id=0-1&p=f&t=yETJD5oCb6v7gtp8-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A233&show-proto-sidebar=1)
 
 # Validation of the proposal with real users
 
@@ -45,8 +44,6 @@ Opportunities for improvement identified:
 
 ### Evidence Guerrilla Testing
 
+---
 
-
-
-
-
+[⬅️ Go to Sprint 1](Sprint-1)
