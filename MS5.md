@@ -46,4 +46,4 @@ Opportunities for improvement identified:
 
 ---
 
-[⬅️ Go to Sprint 1](Sprint-1)
+[⬅️ Go to Sprint 2](Sprint-2)
