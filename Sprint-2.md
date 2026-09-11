@@ -12,7 +12,7 @@
  
 | MicroSprint | Description | Quick Link |
 | :---: | :--- | :---: |
-| **MS5** | During this week you will (i) design the UI/UX models of your solutions, (ii) consolidate the solution design, and (iii) validate your proposals with real users. | [No page](#) |
+| **MS5** | During this week you will (i) design the UI/UX models of your solutions, (ii) consolidate the solution design, and (iii) validate your proposals with real users. | [MS5](MS5) |
 | **MS6** | You are hungry for code. Fair enough, we will give you some. | [MS6](MS6) |
 | **MS7** | Now is the time to learn about architecture, programming designs and patterns and architecture for apps. | [Not ready yet]() |
 | **MS8** | Its midterm time, brace yourselves and do your best. | [Not ready yet]() |
