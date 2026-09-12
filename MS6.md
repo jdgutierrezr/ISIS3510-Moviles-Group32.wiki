@@ -29,9 +29,23 @@ For people who feel stuck in a routine or don't want to try new activities alone
 ## 2. UI/UX Design
 
 ### Colour Palette
-TO DO: Insert palette image/swatches (hex codes).
+
+<img width="659" height="396" alt="Screenshot 2026-09-11 at 9 32 08 PM" src="https://github.com/user-attachments/assets/3902dbaf-4869-4a68-a12f-63fbf29b6bc2" />
+
+|Primary|#163820|
+|:---:|:---:|     
+|Secondary|#5A7B62|
+|Tertiary|#BFA78A|
+|Neutral|#FCFAF6|
  
-**Rationale:** TO DO — explain the emotional/brand reasoning behind the palette choice (e.g., energetic tones to convey adventure/discovery, contrast for accessibility, alignment with target persona).
+**Rationale:** 
+
+**Emotional and Brand Reasoning:** The app aims to solve routine fatigue and the stress of planning activities. Serene greens and earthy tones convey calmness and a low-effort experience, helping to reduce users' decision paralysis.
+
+**Target Audience Alignment:** The deep green projects reliability and safety, directly addressing user anxieties about trying new activities alone or concerns about street security.
+
+**Contrast and Accessibility:** The neutral off-white creates a clean background that prevents visual clutter on information dense screens like interactive maps and quest detail cards. Using the deep green for text and core interface elements ensures high contrast and strong legibility for users navigating on the go.  
+ 
  
 
 ### Typography
