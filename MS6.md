@@ -55,6 +55,9 @@ Before settling on a final direction, we explored three different design system 
 #### Neomorphism
 <img width="1127" height="574" alt="ImageToStl com_merged-document (1)" src="https://github.com/user-attachments/assets/a2d1e55c-f398-42d2-b8b0-6a8e08ff6523" />
 
+![](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/prototypes/neumorphism%20p1.jpeg)
+
+
 
 
 #### Fluent Design
