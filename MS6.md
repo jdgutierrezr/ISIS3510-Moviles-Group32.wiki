@@ -104,7 +104,7 @@ Before settling on a final direction, we explored three different design system 
  
 
 ### Navigational Patterns
-<img width="1000"alt="flow" src="https://github.com/user-attachments/assets/3a4bc966-3da5-4f79-8c13-e56e33bc0b43" />
+<img width="1000" alt="flow" src="https://github.com/user-attachments/assets/946bb638-e3be-4852-b25e-76138883e498" />
 ---
  
 [⬅️ Go to Sprint 2](Sprint-2)
