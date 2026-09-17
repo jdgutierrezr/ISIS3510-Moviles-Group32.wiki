@@ -87,4 +87,4 @@ TO DO: Describe primary navigation structure as applied to the native prototype.
  
 ---
 
-[⬅️ Go to Sprint 2](Sprint 2)
+[⬅️ Go to Sprint 2](Sprint-2)
