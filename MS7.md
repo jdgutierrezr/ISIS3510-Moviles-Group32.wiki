@@ -2,10 +2,10 @@
  
 ## 1. Value Proposition
 
-Base Value Proposition
+### Base Value Proposition
 For people who feel stuck in a routine or don't want to try new activities alone, Wandr is a gamified discovery app that turns nearby places into quick, social "quests," unlike Google Maps or Instagram, which only show places but don't help you decide, plan, or find people to go with.
  
-How Smart Features Generate Value
+### How Smart Features Generate Value
 TO DO: For each smart feature of the app, explain how it directly contributes to the value proposition.
  
 | Smart Feature | How It Generates Value |
@@ -14,7 +14,7 @@ TO DO: For each smart feature of the app, explain how it directly contributes to
 | TO DO (e.g., personalized quest recommendations) | TO DO |
 | TO DO (e.g., mystery quest discovery engine) | TO DO |
  
-How CAS Features Generate Value
+### How CAS Features Generate Value
 TO DO: For each CAS (Complex Adaptive System) feature — self-organization, emergent behavior, adaptability, feedback loops — explain how it contributes to the value proposition.
  
 | CAS Feature | How It Generates Value |
@@ -47,8 +47,6 @@ This section applies all UI/UX aspects to the **native prototype**, shown across
 
 **Contrast and Accessibility:** The neutral off-white creates a clean background that prevents visual clutter on information dense screens like interactive maps and quest detail cards. Using the deep green for text and core interface elements ensures high contrast and strong legibility for users navigating on the go.  
  
- 
-
 ### Typography
 
 <img width="1092" height="403" alt="Screenshot 2026-09-11 at 10 22 04 PM" src="https://github.com/user-attachments/assets/588604d3-3307-41a2-9d9c-e88b43e2253c" />
@@ -79,12 +77,12 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="140" height="140" alt="image" src="https://github.com/user-attachments/assets/d51ade19-1d4e-4306-8b9a-e3ad07dc3359" />
  
-### 2.5 UI Prototype — Native Views
+### UI Prototype — Native Views
 TO DO: Embed or link the native Figma prototype. Must show **12 views (mockups)**, covering the full navigational flow.
  
 **Prototype link:** TO DO
  
-### 2.6 Navigational Patterns
+### Navigational Patterns
 TO DO: Describe primary navigation structure as applied to the native prototype.
  
 ---
