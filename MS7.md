@@ -1,0 +1,92 @@
+# MS7 - Value Prop & Native UI
+ 
+## 1. Value Proposition
+
+Base Value Proposition
+For people who feel stuck in a routine or don't want to try new activities alone, Wandr is a gamified discovery app that turns nearby places into quick, social "quests," unlike Google Maps or Instagram, which only show places but don't help you decide, plan, or find people to go with.
+ 
+How Smart Features Generate Value
+TO DO: For each smart feature of the app, explain how it directly contributes to the value proposition.
+ 
+| Smart Feature | How It Generates Value |
+|---|---|
+| TO DO (e.g., smart filtering by proximity/preferences) | TO DO |
+| TO DO (e.g., personalized quest recommendations) | TO DO |
+| TO DO (e.g., mystery quest discovery engine) | TO DO |
+ 
+How CAS Features Generate Value
+TO DO: For each CAS (Complex Adaptive System) feature — self-organization, emergent behavior, adaptability, feedback loops — explain how it contributes to the value proposition.
+ 
+| CAS Feature | How It Generates Value |
+|---|---|
+| TO DO (e.g., buddy system / friend map) | TO DO |
+| TO DO (e.g., gamification & reward loop) | TO DO |
+| TO DO (e.g., community-driven quest ratings) | TO DO |
+ 
+---
+ 
+## 2. UI/UX Design
+ 
+This section applies all UI/UX aspects to the **native prototype**, shown across **12 views**
+ 
+### Colour Palette
+
+<img width="1000" alt="Screenshot 2026-09-11 at 9 32 08 PM" src="https://github.com/user-attachments/assets/3902dbaf-4869-4a68-a12f-63fbf29b6bc2" />
+
+|Primary|#163820|
+|:---:|:---:|     
+|Secondary|#5A7B62|
+|Tertiary|#BFA78A|
+|Neutral|#FCFAF6|
+ 
+**Rationale:** 
+
+**Emotional and Brand Reasoning:** The app aims to solve routine fatigue and the stress of planning activities. Serene greens and earthy tones convey calmness and a low-effort experience, helping to reduce users' decision paralysis.
+
+**Target Audience Alignment:** The deep green projects reliability and safety, directly addressing user anxieties about trying new activities alone or concerns about street security.
+
+**Contrast and Accessibility:** The neutral off-white creates a clean background that prevents visual clutter on information dense screens like interactive maps and quest detail cards. Using the deep green for text and core interface elements ensures high contrast and strong legibility for users navigating on the go.  
+ 
+ 
+
+### Typography
+
+<img width="1092" height="403" alt="Screenshot 2026-09-11 at 10 22 04 PM" src="https://github.com/user-attachments/assets/588604d3-3307-41a2-9d9c-e88b43e2253c" />
+
+### Typography Catalog
+
+| Style | Font | Weight | Size (pt/sp) | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **Headline Large** | Inter | Bold  | 32 | Home screens, main profile greetings. |
+| **Title Large** | Inter | SemiBold | 22 | Quest titles in the activity feed or detail view[cite: 1]. |
+| **Title Medium** | Inter | Medium  | 16 | Category names, secondary section headers. |
+| **Body Large** | Inter | Regular | 16 | Full event and activity descriptions[cite: 1]. |
+| **Body Medium** | Inter | Regular | 14 | General text, user review summaries[cite: 1]. |
+| **Label Large** | Inter | Medium | 14 | Primary action buttons like "Accept Quest" or "Navigate Now"[cite: 1]. |
+| **Label Small** | Inter | Medium | 11 | Secondary metadata (distance in km, reward points, energy level)[cite: 1]. |
+
+### Rationale
+
+**Legibility:** Inter was designed specifically for user interfaces and screen reading. Its tall x-height and optimized spacing ensure that small text remains highly legible. This is crucial when the user needs to quickly scan critical details like prices, schedules, and distances while navigating the city.
+
+**Personality:** It is a neutral, clean, and modern typeface. This neutrality allows the color palette and the promotional event photography to capture the user's attention without creating visual clutter. It conveys efficiency and clarity, aligning with the goal of reducing decision fatigue and making planning a low-effort process.
+
+**Platform Consistency:** The proposed weight and size structure integrates directly with Material Design guidelines. This makes it easier to create clear hierarchical interfaces on information-dense screens, such as interactive maps or the achievements dashboard, ensuring the app feels native, predictable, and easy to navigate.
+ 
+### Icons and Images
+
+Aside from the default icons for features given by IOS and Android, it was proposed to use this logo as a temporary icon for the app.
+
+<img width="140" height="140" alt="image" src="https://github.com/user-attachments/assets/d51ade19-1d4e-4306-8b9a-e3ad07dc3359" />
+ 
+### 2.5 UI Prototype — Native Views
+TO DO: Embed or link the native Figma prototype. Must show **12 views (mockups)**, covering the full navigational flow.
+ 
+**Prototype link:** TO DO
+ 
+### 2.6 Navigational Patterns
+TO DO: Describe primary navigation structure as applied to the native prototype.
+ 
+---
+
+[⬅️ Go to Sprint 2](Sprint 2)
