@@ -57,12 +57,12 @@ This section applies all UI/UX aspects to the **native prototype**, shown across
 | Style | Font | Weight | Size (pt/sp) | Usage |
 | :--- | :--- | :--- | :--- | :--- |
 | **Headline Large** | Inter | Bold  | 32 | Home screens, main profile greetings. |
-| **Title Large** | Inter | SemiBold | 22 | Quest titles in the activity feed or detail view[cite: 1]. |
+| **Title Large** | Inter | SemiBold | 22 | Quest titles in the activity feed or detail view. |
 | **Title Medium** | Inter | Medium  | 16 | Category names, secondary section headers. |
-| **Body Large** | Inter | Regular | 16 | Full event and activity descriptions[cite: 1]. |
-| **Body Medium** | Inter | Regular | 14 | General text, user review summaries[cite: 1]. |
-| **Label Large** | Inter | Medium | 14 | Primary action buttons like "Accept Quest" or "Navigate Now"[cite: 1]. |
-| **Label Small** | Inter | Medium | 11 | Secondary metadata (distance in km, reward points, energy level)[cite: 1]. |
+| **Body Large** | Inter | Regular | 16 | Full event and activity descriptions. |
+| **Body Medium** | Inter | Regular | 14 | General text, user review summaries. |
+| **Label Large** | Inter | Medium | 14 | Primary action buttons like "Accept Quest" or "Navigate Now". |
+| **Label Small** | Inter | Medium | 11 | Secondary metadata (distance in km, reward points, energy level). |
 
 ### Rationale
 
