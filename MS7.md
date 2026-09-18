@@ -4,25 +4,26 @@
 
 ### Base Value Proposition
 For people who feel stuck in a routine or don't want to try new activities alone, Wandr is a gamified discovery app that turns nearby places into quick, social "quests," unlike Google Maps or Instagram, which only show places but don't help you decide, plan, or find people to go with.
- 
+
 ### How Smart Features Generate Value
-TO DO: For each smart feature of the app, explain how it directly contributes to the value proposition.
- 
+
+Wandr uses smart features to reduce the effort required to discover activities and make recommendations more relevant to each user's context.
+
 | Smart Feature | How It Generates Value |
 |---|---|
-| TO DO (e.g., smart filtering by proximity/preferences) | TO DO |
-| TO DO (e.g., personalized quest recommendations) | TO DO |
-| TO DO (e.g., mystery quest discovery engine) | TO DO |
- 
+| **Smart filtering by proximity, time, interests, and energy level** | It combines the user's context and preferences to reduce the number of irrelevant options and surface activities that realistically fit their location, schedule, and current energy. This makes discovering a new activity faster and reduces decision fatigue. |
+| **Personalized quest recommendations** | It uses the user's previous activity history, saved quests, ratings, and categories to recommend activities aligned with their demonstrated interests. This creates a more relevant discovery experience without requiring users to search across multiple platforms. |
+| **Mystery Quest discovery engine** | It selects a suitable activity from the available quests based on the user's current context and preferences. By removing the need to decide between many options while allowing the user to accept or skip the suggestion, it makes trying something new feel easier and more spontaneous. |
+
 ### How CAS Features Generate Value
-TO DO: For each CAS (Complex Adaptive System) feature — self-organization, emergent behavior, adaptability, feedback loops — explain how it contributes to the value proposition.
- 
+
+Wandr also incorporates Complex Adaptive System (CAS) features, where interactions between users, activities, and the system can continuously influence the experience.
+
 | CAS Feature | How It Generates Value |
 |---|---|
-| TO DO (e.g., buddy system / friend map) | TO DO |
-| TO DO (e.g., gamification & reward loop) | TO DO |
-| TO DO (e.g., community-driven quest ratings) | TO DO |
- 
+| **Buddy system / friend map** | Users can interact by showing interest in activities and inviting others to join. These interactions help users find potential companions for quests, reducing the barrier of trying new activities alone and making discovery more social. |
+| **Gamification and reward loop** | Completing quests generates points, streaks, and achievements, which provide feedback to users about their progress. This feedback encourages continued participation and motivates users to keep exploring new activities instead of returning to the same routine. |
+| **Community-driven quest ratings and reviews** | Users contribute ratings and reviews after completing activities. This creates a feedback loop in which user experiences provide information for other users when choosing quests and generate data that can help improve future recommendations. |
 ---
  
 ## 2. UI/UX Design
