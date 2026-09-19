@@ -103,7 +103,17 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="231" height="560" alt="Wandi - M3 Saved Quests" src="https://github.com/user-attachments/assets/3a3dc190-c15b-4443-b5c6-ec45c8a6ff14" />
 
+**View 9 - Active Quest / Navigation**
 
+<img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/13c29f5c-e8d0-499c-b9e0-b2f53bb5d0d7" />
+<img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/265b79db-f016-440e-b17e-435df7974242" />
+
+
+**View 10 - Profile / Streak & Achievements**
+
+<img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/c67e81c8-3bb5-42c5-984c-7c1d71525b29" />
+<img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/f6f4f8b0-7520-4e52-8c91-ea1f4d8ec15d" />
+<img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/3da636b0-d46d-445b-8909-edb0ce4ee688" />
 
 
 **Prototype link:** TO DO
