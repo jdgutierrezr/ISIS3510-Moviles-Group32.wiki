@@ -130,6 +130,8 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 
 **View 12 - Share & Invite Friends**
+
+
 <img width="378" height="1600" alt="image" src="https://github.com/user-attachments/assets/04448564-0859-49b2-be8a-b1c9db57a15a" />
 
 
