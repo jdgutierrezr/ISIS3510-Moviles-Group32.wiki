@@ -77,6 +77,9 @@ This section applies all UI/UX aspects to the **native prototype**, shown across
 Aside from the default icons for features given by IOS and Android, it was proposed to use this logo as a temporary icon for the app.
 
 <img width="140" height="140" alt="image" src="https://github.com/user-attachments/assets/d51ade19-1d4e-4306-8b9a-e3ad07dc3359" />
+
+<img width="125" height="125" alt="image" src="https://github.com/user-attachments/assets/443538ff-8289-4fb0-80d9-5382f1782537" />
+
  
 ### UI Prototype — Native Views
 
@@ -90,7 +93,7 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
  - Scenario 1: Discovering Mystery Quest
 
-<img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/f8444ee3-9c65-4460-a6a3-9948e03ec160" />
+<img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/fe825a30-09e7-464d-a3f9-f47cdeb7e677" />
 
 
 **Prototype link:** TO DO
