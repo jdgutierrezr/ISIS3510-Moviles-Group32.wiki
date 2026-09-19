@@ -95,6 +95,11 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/fe825a30-09e7-464d-a3f9-f47cdeb7e677" />
 
+ - Scenario 2: Events and quests
+
+<img width="231" alt="events quests" src="https://github.com/user-attachments/assets/f4136825-961b-43d8-9018-ad17b91ee67a" />
+
+
 **View 3 - Quest Details**
  
 <img width="231" height="560" alt="Group 4" src="https://github.com/user-attachments/assets/67197e48-54f6-471f-a6cd-e48adb853ff1" />
