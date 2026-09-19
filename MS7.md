@@ -95,6 +95,16 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/fe825a30-09e7-464d-a3f9-f47cdeb7e677" />
 
+**View 3 - Quest Details**
+ 
+<img width="231" height="560" alt="Group 4" src="https://github.com/user-attachments/assets/67197e48-54f6-471f-a6cd-e48adb853ff1" />
+
+**View 4 - Saved Quests**
+
+<img width="231" height="560" alt="Wandi - M3 Saved Quests" src="https://github.com/user-attachments/assets/3a3dc190-c15b-4443-b5c6-ec45c8a6ff14" />
+
+
+
 
 **Prototype link:** TO DO
  
