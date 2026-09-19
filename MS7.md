@@ -135,11 +135,11 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 **View 13 - Personalized recommendations**
 
-![View Near Quest Capacity Design Mockup](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/personalized-recomendations.png)
+<img width="auto" height="840" alt="image" src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/personalized-recomendations.png" />
 
 **View 12 - Near Quest Capacity**
 
-![View Near Quest Capacity Design Mockup](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/quest-near-capacity.png)
+<img width="auto" height="840" alt="image" src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/quest-near-capacity.png" />
  
 ### Navigational Patterns
 
