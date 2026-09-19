@@ -124,6 +124,13 @@ Aside from the default icons for features given by IOS and Android, it was propo
 <img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/f6f4f8b0-7520-4e52-8c91-ea1f4d8ec15d" />
 <img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/3da636b0-d46d-445b-8909-edb0ce4ee688" />
 
+**View 11 - Ratings & Reviews**
+
+<img width="353" height="1600" alt="image" src="https://github.com/user-attachments/assets/4a96170c-9cb6-4f1b-96cd-da33777dccd9" />
+
+**View 12 - Share & Invite Friends**
+<img width="378" height="1600" alt="image" src="https://github.com/user-attachments/assets/04448564-0859-49b2-be8a-b1c9db57a15a" />
+
 
 **Prototype link:** TO DO
  
