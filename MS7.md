@@ -131,9 +131,15 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 **View 12 - Share & Invite Friends**
 
-
 <img width="378" height="1600" alt="image" src="https://github.com/user-attachments/assets/04448564-0859-49b2-be8a-b1c9db57a15a" />
 
+**View 13 - Personalized recommendations**
+
+![View Near Quest Capacity Design Mockup](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/personalized-recomendations.png)
+
+**View 12 - Near Quest Capacity**
+
+![View Near Quest Capacity Design Mockup](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/quest-near-capacity.png)
  
 ### Navigational Patterns
 
