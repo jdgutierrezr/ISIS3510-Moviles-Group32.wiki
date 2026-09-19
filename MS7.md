@@ -103,6 +103,15 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="231" height="560" alt="Wandi - M3 Saved Quests" src="https://github.com/user-attachments/assets/3a3dc190-c15b-4443-b5c6-ec45c8a6ff14" />
 
+**View 5 - Interative Map**
+ 
+<img width="231" height="560" alt="Group 3" src="https://github.com/user-attachments/assets/eda1b935-8169-417b-8d8a-2af91f70b011" />
+
+**View 6 - Activities / Filters**
+
+<img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/d62581dd-5806-47d9-b5b8-d2d167d7310d" />
+
+
 **View 9 - Active Quest / Navigation**
 
 <img width="231" height="560" alt="screen" src="https://github.com/user-attachments/assets/13c29f5c-e8d0-499c-b9e0-b2f53bb5d0d7" />
