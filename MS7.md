@@ -134,11 +134,11 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="378" height="1600" alt="image" src="https://github.com/user-attachments/assets/04448564-0859-49b2-be8a-b1c9db57a15a" />
 
-
-**Prototype link:** TO DO
  
 ### Navigational Patterns
-TO DO: Describe primary navigation structure as applied to the native prototype.
+
+<img width="816" height="532" alt="image" src="https://github.com/user-attachments/assets/a92f973a-c669-4896-9885-6d024ea86723" />
+
  
 ---
 
