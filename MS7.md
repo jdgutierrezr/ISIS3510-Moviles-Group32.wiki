@@ -128,6 +128,7 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 <img width="353" height="1600" alt="image" src="https://github.com/user-attachments/assets/4a96170c-9cb6-4f1b-96cd-da33777dccd9" />
 
+
 **View 12 - Share & Invite Friends**
 <img width="378" height="1600" alt="image" src="https://github.com/user-attachments/assets/04448564-0859-49b2-be8a-b1c9db57a15a" />
 
