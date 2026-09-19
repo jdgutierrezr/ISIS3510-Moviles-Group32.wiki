@@ -144,7 +144,7 @@ Aside from the default icons for features given by IOS and Android, it was propo
 
 **View 12 - Near Quest Capacity**
 
-<img width="auto" height="840" alt="image" src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/mockups/quest-near-capacity.png" />
+<img width="auto" height="840" alt="image" src="https://github.com/user-attachments/assets/6dee0bd5-2c63-4712-8b0a-b1d99c0d875d" />
  
 ### Navigational Patterns
 
