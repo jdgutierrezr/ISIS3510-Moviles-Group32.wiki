@@ -79,8 +79,20 @@ Aside from the default icons for features given by IOS and Android, it was propo
 <img width="140" height="140" alt="image" src="https://github.com/user-attachments/assets/d51ade19-1d4e-4306-8b9a-e3ad07dc3359" />
  
 ### UI Prototype — Native Views
-TO DO: Embed or link the native Figma prototype. Must show **12 views (mockups)**, covering the full navigational flow.
+
+**View 1 - Home/Discovery**
  
+<img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/70387112-83b0-44f7-9883-8871eb650b31" />
+
+**View 2 - Random Mystery Quest**
+
+<img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/4e110c89-6eda-457f-bea8-cab4c22d4e88" />
+
+ - Scenario 1: Discovering Mystery Quest
+
+<img width="231" height="560" alt="image" src="https://github.com/user-attachments/assets/f8444ee3-9c65-4460-a6a3-9948e03ec160" />
+
+
 **Prototype link:** TO DO
  
 ### Navigational Patterns
