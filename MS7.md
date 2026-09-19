@@ -148,7 +148,7 @@ Aside from the default icons for features given by IOS and Android, it was propo
  
 ### Navigational Patterns
 
-<img width="816" height="532" alt="image" src="https://github.com/user-attachments/assets/a92f973a-c669-4896-9885-6d024ea86723" />
+<img width="892" alt="flow" src="https://github.com/user-attachments/assets/45288a1c-759e-46db-83d5-0ed569a0146a" />
 
  
 ---
