@@ -35,4 +35,5 @@ The project is organized into **4 Sprints**, and each one has **4 Micro Sprints 
 |---|---|---|
 | MS6 | UI/UX Design model | [MS5](MS5) |
 | MS6 | Value Proposition & UI | [MS6](MS6) |
-| MS6 | Value Prop & Native UI | [MS7](MS7) |
+| MS7 | Value Prop & Native UI | [MS7](MS7) |
+| Sprint 2 | Deliverable |[Sprint 2](Sprint-2-‐-Deliverable) |
