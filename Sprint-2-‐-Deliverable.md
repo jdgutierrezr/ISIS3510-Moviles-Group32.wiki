@@ -5,7 +5,7 @@
 | # | Business Question | Type | Rationale | Implemented By |
 |---|---|---|---|---|
 | BQ3 | What activities near me match my interests based on my selected energy level right now? | 2 | Delivers personalized recommendations directly in the app by using explicit user input (Likert scale 1-5) combined with location data. | TO DO |
-| BQ4 | How is my activity streak evolving compared to previous weeks? | Type 2 – Direct User Experience Improvement | Wandr's value proposition is to help users break out of their routine. Showing users how many quests they completed each week, compared to previous weeks, gives them direct feedback on their progress and reinforces the gamification and reward loop (CAS feature), motivating them to keep exploring. | Catalina Villacris |
+| BQ4 | How is my activity streak evolving compared to previous weeks? | 2 | Wandr's value proposition is to help users break out of their routine. Showing users how many quests they completed each week, compared to previous weeks, gives them direct feedback on their progress and reinforces the gamification and reward loop (CAS feature), motivating them to keep exploring. | Catalina Villacris |
 | BQ5 | What quest should be recommended to me next, based on my past activity history? | 2 | Provides personalized quest suggestions based on user behavior patterns from completed activities. | TO DO |
 | BQ6 | Which of my favorite places or activities are near me right now? | 2 | Displays relevant locations in real-time using explicit distance threshold and user-saved preferences to improve discovery and engagement. | Juan David |
 | BQ8 | At which step do users most often abandon a quest without finishing it? | 3 | A step is a phase in the quest flow. Identifying drop-off points helps optimize UX and reduce friction. | TO DO |
@@ -160,20 +160,19 @@ sequenceDiagram
 
 ### Design patterns
 
-| Pattern | Where | Problem it solves |
-| --- | --- | --- |
-| **MVVM** | `ui/feature/**/XViewModel.kt` | Screens only render a `UiState` and call functions. All the logic is testable without Android UI. |
-| **Repository** | `data/repository/` | One interface per domain. ViewModels never depend on Supabase or Room. |
-| **DTO** | `data/remote/dto/` | Each class mirrors a Supabase response exactly. Postgres enums stay as `String`, so a new backend value cannot break decoding. |
-| **DAO** | `data/local/dao/` | All local SQL lives in Room DAOs. Queries return `Flow`, and multi-step writes use `@Transaction`. |
-| **Mapper (Adapter)** | `data/mapper/` | Converts DTO → Entity → domain model. If a column changes, only the mapper changes. |
-| **Adapter** | `ui/components/map/`, `core/location/` | `WandrMap` and `LocationProvider` are the interfaces the app expects. `GoogleMapAdapter` and `FusedLocationProvider` translate them to the Google SDKs, so changing the map provider does not touch any screen. |
-| **Facade** | `data/remote/datasource/` | Hides the `supabase-kt` query builder behind simple methods such as `nearbyQuests(lat, lng, radius)`. |
-| **Strategy** | `core/strategy/` | `NetworkFirst`, `CacheFirst` and `CacheOnly` are interchangeable. `StrategySelector` picks one for each request. |
-| **Decorator** | `data/repository/TelemetryQuestRepository.kt` | Adds measurement (BQ1, BQ2) around the real repository without changing it. |
-| **Observer** | Room `Flow` → Repository → ViewModel → Compose | When data changes, every screen that shows it updates automatically. |
-| **Publish-subscribe** | `core/event/AppEventBus.kt` | Publishers and subscribers do not know each other. |
-| **Singleton + Dependency Injection** | `core/di/` (Hilt) | One `SupabaseClient` (one session) and one database for the whole app. Tests pass in fakes. |
+| Pattern | Problem it solves |
+| --- | --- |
+| **MVVM** | Screens only render a `UiState` and call functions. All the logic is testable without an UI. |
+| **Repository** | One interface per domain. ViewModels never depend on Supabase or Room. |
+| **DTO** | Each class mirrors a Supabase response exactly. Postgres enums stay as `String`, so a new backend value cannot break decoding. |
+| **DAO** | All local SQL lives in Room DAOs. Queries return `Flow`, and multi-step writes use `@Transaction`. |
+| **Mapper (Adapter)** | Converts DTO → Entity → domain model. If a column changes, only the mapper changes. |
+| **Adapter** | `WandrMap` and `LocationProvider` are the interfaces the app expects. `GoogleMapAdapter` and `FusedLocationProvider` translate them to the Google SDKs, so changing the map provider does not touch any screen. |
+| **Facade** | Hides the supabase query builder behind simple methods such as `nearbyQuests(lat, lng, radius)`. |
+| **Strategy** | `NetworkFirst`, `CacheFirst` and `CacheOnly` are interchangeable. `StrategySelector` picks one for each request. |
+| **Decorator** | Adds measurement around the real repository without changing it. |
+| **Observer** | When data changes, every screen that shows it updates automatically. |
+| **Singleton + Dependency Injection** | One `SupabaseClient` (one session) and one database for the whole app. |
 
 ### Tactics
 
@@ -192,16 +191,7 @@ sequenceDiagram
 | Testability | Depend on interfaces and inject fakes | Repositories, Hilt | - |
 | Modifiability | Isolate the backend SDK behind facades and mappers | `data/remote`, `data/mapper` | - |
 
-**Rationale:** The patterns and tactics were chosen from the quality scenarios and business questions of Sprint 1, not for their own sake.
-
-- **Offline and persistence (QS1, QS8)** drive the largest decisions: Room as the single source of truth, the Strategy pattern to choose between cache and network, and the Observer pattern so the UI follows the cache.
-- **Business questions BQ1 and BQ2** need response times. The Decorator measures them, the event bus carries them and the collector batches them, so measuring does not slow the user down or drain the battery.
-- **Modifiability** matters because the backend is still changing. DTOs, mappers and facades confine a backend change to the data layer.
-- **Security** is enforced by the backend. The app is treated as untrusted: it can only do what row-level security and the RPC functions allow.
-
-Two limits of the current design:
-- **Writes need a connection.** Completing a step offline fails with a message; it is not queued and retried. Scenario QS10 (eventual connectivity) is not covered yet.
-- **Friends, notifications and the friends map are not cached**, because they are live data.
+**Rationale:** To make sure the app works offline, we use a local database called Room as our main source of truth, the Strategy pattern to switch between the internet and local storage, and the Observer pattern to update the screen automatically. To measure how fast the app responds without draining the battery or slowing down the user, we use a Decorator to time actions and group the tracking data in the background. Since the server code is still changing, we use DTOs, mappers, and facades to protect the main app code from breaking when those updates happen. Finally, we handle all security on the server side, meaning the app is treated as untrusted and can only do exactly what the database rules allow.
 
 ---
  
