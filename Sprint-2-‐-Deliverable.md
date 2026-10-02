@@ -203,7 +203,9 @@ List all features implemented in this sprint and who is responsible for each, pe
 |---|---|---|---|
 | TO DO | TO DO | TO DO | TO DO |
 | TO DO | TO DO | TO DO | TO DO |
-| TO DO | TO DO | TO DO | TO DO |
+| Log in | Email and password login with Supabase Auth. Shows loading and error states, and checks whether the user still needs onboarding. | Android | Juan David |
+| Sign up | Creates the account and the user's profile in the backend. Validates name, email and password before sending. | Android | Juan David |
+| Map / Nearby view | Google Map with the user's current position and one pin per nearby quest, plus a list of those quests with their distance, closest first. | Android | Juan David |
 | Profile / Streak view | Shows the current streak, quests completed, points, active days of the current week and badges (unlocked and locked). Includes loading, error and empty states. | iOS | Catalina Villacris |
 | Streak trend (BQ4) | Chart of quests completed in each of the last 4 weeks, highlighting the current week, plus a message comparing it with the previous week. | iOS | Catalina Villacris |
 | `get_streak_summary` RPC | Supabase function that aggregates the logged-in user's streak, weekly activity and badges for BQ4. Reusable by Android. | Backend (Supabase) | Catalina Villacris |
@@ -212,11 +214,11 @@ List all features implemented in this sprint and who is responsible for each, pe
  
 | Requirement | Feature That Covers It | Responsible |
 |---|---|---|
-| Uses at least one phone sensor | TO DO | TO DO |
+| Uses at least one phone sensor | Map / Nearby view (GPS) – Android | Juan David Gutierrez |
 | Answers a type 2 business question | Streak trend (BQ4) – iOS | Catalina Villacris |
 | Is context-aware | TO DO | TO DO |
 | Is a smart feature | TO DO | TO DO |
-| Allows user authentication | TO DO | TO DO |
+| Allows user authentication | Log in and Sign up – Android | Juan David Gutierrez |
 | Uses an external service (non-auth, connected to backend) | TO DO | TO DO |
  
 ---
