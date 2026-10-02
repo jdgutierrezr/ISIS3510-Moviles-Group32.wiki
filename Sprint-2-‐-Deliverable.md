@@ -66,12 +66,19 @@
  
 ## 3. Architectural Design
  
-Provide a complete architecture design of the app. Each team member must contribute to the implementation of one architectural pattern and be responsible for one design pattern. Every diagram must include a rationale — a diagram without one will not be considered valid.
- 
 ### Architecture - Overall System Structure and Components
-TO DO: Insert high-level architecture diagram (components, layers, modules).
+![Overall architecure diagram](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/diagrams/wandr-diagrams-general-view.png)
  
-**Rationale:** TO DO
+**Rationale:** The app follows the MVVM pattern, organized in three layers with one-way dependencies: View → ViewModel → Model. Each layer only knows the one below it.
+
+- **View:** the screens only draw the state they observe from their ViewModel and report what the user does. They never access data directly. The design system keeps colors, typography and components in one place, so all screens look consistent.
+- **ViewModel:** there is one per screen. It holds the screen's state and survives configuration changes such as rotation, so the View can be rebuilt at any time without losing data.
+- **Model:** repositories are the only entry point to the data. They hide whether it comes from Supabase (remote data sources) or from the local Room database. Mappers convert the backend's format into domain models, so a change in the backend does not reach the ViewModels or the screens.
+- **Local database (Room / SQLite):** the app must keep working without a connection and keep the user's quest progress. Saving the data on the device makes that possible.
+- **Supabase as backend:** it provides authentication, a REST API over PostgreSQL and file storage, so the team does not need to build and host its own server. All communication goes over HTTPS.
+- **Core:** connectivity, location, fetch strategies, the event bus, dependency injection and telemetry are needed by several features. Keeping them in one module avoids repeating them and keeps the device's sensors (GPS, network state) behind a single access point.
+
+This separation lets the team work on screens and data access in parallel, test the logic without a device, and replace a part (for example, the map provider or the backend SDK) without changing the rest.
  
 ### Architecture Design - Component Interaction and Communication
 TO DO: Insert diagram(s) showing how main components interact and communicate (e.g., sequence diagrams, component diagrams).
