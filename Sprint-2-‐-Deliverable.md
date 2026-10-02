@@ -120,7 +120,39 @@ flowchart LR
 
 #### BQ6 – Map / Nearby (Android)
 
-![Nearby quest communication diagram](https://github.com/user-attachments/assets/7ead958a-7879-49d3-80c1-29ba4014eb96)
+```mermaid
+sequenceDiagram
+    box View
+        participant UI as HomeScreen
+    end
+    box ViewModel
+        participant VM as HomeViewModel
+    end
+    box Model
+        participant D as TelemetryQuestRepository
+        participant R as QuestRepositoryImpl
+        participant S as FetchStrategy
+        participant DB as Room
+    end
+    participant API as Supabase
+    participant Bus as AppEventBus
+
+    UI->>VM: observes uiState
+    VM->>D: nearbyQuests(location)
+    D->>R: nearbyQuests(location)
+    R->>S: select(policy).fetch(local, refresh)
+    alt online (NetworkFirst)
+        S->>API: nearby_quests RPC + quest_tags
+        API-->>S: DTOs (JSON)
+        S->>DB: mappers → entities, replaceNearby()
+    else offline (CacheOnly)
+        Note over S: skips the network
+    end
+    DB-->>VM: Flow of quests (isStale = true when offline)
+    VM-->>UI: new UiState
+    D->>Bus: RequestTimed(quest_recommendations_load)
+    Bus->>Bus: TelemetryCollector saves it, uploads a batch later
+```
 
 **Rationale:** The app uses Supabase to store user interests, favorite places, and quest history. When a user opens the app, it uses their phone's GPS to show nearby quests that match their chosen energy level and interests. As users complete quests, the app learns their preferences and recommends new activities they might like. Users can also save places as favorites and see them on a nearby map based on their current location.
 
