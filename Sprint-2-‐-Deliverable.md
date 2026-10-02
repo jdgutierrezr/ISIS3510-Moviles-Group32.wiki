@@ -158,44 +158,50 @@ sequenceDiagram
 
 ### Design Patterns and Tactics
 
-**Rationale:** TO DO
+### Design patterns
 
-#### MVVM – Profile / Streak (iOS) · Catalina Villacris
+| Pattern | Where | Problem it solves |
+| --- | --- | --- |
+| **MVVM** | `ui/feature/**/XViewModel.kt` | Screens only render a `UiState` and call functions. All the logic is testable without Android UI. |
+| **Repository** | `data/repository/` | One interface per domain. ViewModels never depend on Supabase or Room. |
+| **DTO** | `data/remote/dto/` | Each class mirrors a Supabase response exactly. Postgres enums stay as `String`, so a new backend value cannot break decoding. |
+| **DAO** | `data/local/dao/` | All local SQL lives in Room DAOs. Queries return `Flow`, and multi-step writes use `@Transaction`. |
+| **Mapper (Adapter)** | `data/mapper/` | Converts DTO → Entity → domain model. If a column changes, only the mapper changes. |
+| **Adapter** | `ui/components/map/`, `core/location/` | `WandrMap` and `LocationProvider` are the interfaces the app expects. `GoogleMapAdapter` and `FusedLocationProvider` translate them to the Google SDKs, so changing the map provider does not touch any screen. |
+| **Facade** | `data/remote/datasource/` | Hides the `supabase-kt` query builder behind simple methods such as `nearbyQuests(lat, lng, radius)`. |
+| **Strategy** | `core/strategy/` | `NetworkFirst`, `CacheFirst` and `CacheOnly` are interchangeable. `StrategySelector` picks one for each request. |
+| **Decorator** | `data/repository/TelemetryQuestRepository.kt` | Adds measurement (BQ1, BQ2) around the real repository without changing it. |
+| **Observer** | Room `Flow` → Repository → ViewModel → Compose | When data changes, every screen that shows it updates automatically. |
+| **Publish-subscribe** | `core/event/AppEventBus.kt` | Publishers and subscribers do not know each other. |
+| **Singleton + Dependency Injection** | `core/di/` (Hilt) | One `SupabaseClient` (one session) and one database for the whole app. Tests pass in fakes. |
 
-```mermaid
-classDiagram
-    class ProfileView {
-        viewModel: ProfileViewModel
-        body: View
-    }
-    class ProfileViewModel {
-        profile: StreakDTO?
-        isLoading: Bool
-        errorMessage: String?
-        comparisonMessage: String
-        loadStreak()
-    }
-    class StreakService {
-        fetchStreak() StreakDTO
-    }
-    class StreakDTO {
-        userId: String
-        stats: UserStats
-        streak: StreakInfo
-        achievements: [Achievement]
-    }
-    ProfileView --> ProfileViewModel : observes
-    ProfileViewModel --> StreakService : uses
-    StreakService --> StreakDTO : returns
-    ProfileViewModel --> StreakDTO : holds
-```
+### Tactics
 
-- **Model:** `StreakDTO` (with `UserStats`, `StreakInfo`, `WeekData` and `Achievement`) defines the shape of the data returned by `get_streak_summary`. It contains no logic.
-- **ViewModel:** `ProfileViewModel` loads the data, keeps the screen state (loading, error, data) and contains the BQ4 logic in `comparisonMessage`, which compares the current week with the previous one.
-- **View:** `ProfileView` only draws. It reads everything from the ViewModel and updates automatically through `@Published`.
-- **Service:** `StreakService` isolates the connection to Supabase.
+| Quality attribute | Tactic | Where | Scenario |
+| --- | --- | --- | --- |
+| Availability | Local cache with fallback: if the network fails, show saved data marked as stale | `FetchStrategy`, Room | QS1 |
+| Availability | Detect the fault: observe connectivity and switch strategy before calling the network | `ConnectivityObserver`, `StrategySelector` | QS1 |
+| Availability | Degraded mode for location: current fix → last known → center of Bogotá | `LocationProvider` | QS11 |
+| Reliability | Persist state: quest progress is saved in Room after every step | `QuestDao` | QS8 |
+| Performance | Batch requests: telemetry is sent in groups of 20, or when the app goes to the background | `TelemetryCollector` | BQ1, BQ2 |
+| Performance | Reduce requests: tags use `CacheFirst`, and the user search waits 300 ms after the last keystroke | `TagRepository`, `FriendsViewModel` | QS2, QS7 |
+| Energy | Location updates only after moving 50 m | `LocationProvider` | QS5 |
+| Energy | Poll friends' positions only while the screen is visible | `FriendsMapViewModel` | QS5 |
+| Security | Authorize on the server: row-level security and RPC functions; the app only holds a publishable key | Supabase | QS6 |
+| Security | Limit exposure: the cache is cleared on sign out; photos go to a private bucket, in a per-user folder | `CacheInvalidator`, `storage.sql` | QS6 |
+| Testability | Depend on interfaces and inject fakes | Repositories, Hilt | - |
+| Modifiability | Isolate the backend SDK behind facades and mappers | `data/remote`, `data/mapper` | - |
 
-**Rationale:** MVVM separates what is shown from how it is calculated. This made it possible to test the BQ4 logic without the UI  and to start with mock data and later connect to Supabase by changing only the Service.
+**Rationale:** The patterns and tactics were chosen from the quality scenarios and business questions of Sprint 1, not for their own sake.
+
+- **Offline and persistence (QS1, QS8)** drive the largest decisions: Room as the single source of truth, the Strategy pattern to choose between cache and network, and the Observer pattern so the UI follows the cache.
+- **Business questions BQ1 and BQ2** need response times. The Decorator measures them, the event bus carries them and the collector batches them, so measuring does not slow the user down or drain the battery.
+- **Modifiability** matters because the backend is still changing. DTOs, mappers and facades confine a backend change to the data layer.
+- **Security** is enforced by the backend. The app is treated as untrusted: it can only do what row-level security and the RPC functions allow.
+
+Two limits of the current design:
+- **Writes need a connection.** Completing a step offline fails with a message; it is not queued and retried. Scenario QS10 (eventual connectivity) is not covered yet.
+- **Friends, notifications and the friends map are not cached**, because they are live data.
 
 ---
  
