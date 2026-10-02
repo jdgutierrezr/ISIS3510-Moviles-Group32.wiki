@@ -4,12 +4,12 @@
  
 | # | Business Question | Type | Rationale | Implemented By |
 |---|---|---|---|---|
-| BQ3 | What activities near me match my interests based on my selected energy level right now? | Type 2 | Delivers personalized recommendations directly in the app by using explicit user input (Likert scale 1-5) combined with location data. | TO DO |
-| BQ4 | How is my activity streak trending compared to previous weeks? | Type 2 | Shows user engagement trends to encourage habit formation by displaying quantifiable weekly completion metrics. | TO DO |
-| BQ5 | What quest should be recommended to me next, based on my past activity history? | Type 2 | Provides personalized quest suggestions based on user behavior patterns from completed activities. | TO DO |
-| BQ6 | Which of my favorite places or activities are near me right now? | Type 2 | Displays relevant locations in real-time using explicit distance threshold and user-saved preferences to improve discovery and engagement. | Juan David |
-| BQ8 | At which step do users most often abandon a quest without finishing it? | Type 3 | A step is a phase in the quest flow. Identifying drop-off points helps optimize UX and reduce friction. | TO DO |
-| BQ11 | Which neighborhoods (defined by geographical zones in Bogotá) have the most quest activity, so we can offer partnerships to local businesses there?? | Type 4 | Identifies high-activity areas for possible business partnerships and monetization strategies. | TO DO |
+| BQ3 | What activities near me match my interests based on my selected energy level right now? | 2 | Delivers personalized recommendations directly in the app by using explicit user input (Likert scale 1-5) combined with location data. | TO DO |
+| BQ4 | How is my activity streak trending compared to previous weeks? | 2 | Shows user engagement trends to encourage habit formation by displaying quantifiable weekly completion metrics. | TO DO |
+| BQ5 | What quest should be recommended to me next, based on my past activity history? | 2 | Provides personalized quest suggestions based on user behavior patterns from completed activities. | TO DO |
+| BQ6 | Which of my favorite places or activities are near me right now? | 2 | Displays relevant locations in real-time using explicit distance threshold and user-saved preferences to improve discovery and engagement. | Juan David |
+| BQ8 | At which step do users most often abandon a quest without finishing it? | 3 | A step is a phase in the quest flow. Identifying drop-off points helps optimize UX and reduce friction. | TO DO |
+| BQ11 | Which neighborhoods, so we can offer partnerships to local businesses there? | 4 | Identifies high-activity areas for possible business partnerships and monetization strategies. | TO DO |
  
 ---
  
