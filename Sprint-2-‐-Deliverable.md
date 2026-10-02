@@ -26,6 +26,15 @@
 | **Processing** | The `nearby_quests(p_lat, p_lng, p_radius_km)` RPC returns the quests inside the radius, closest first. The result is then filtered to the quests whose tags match the user's interests and whose difficulty fits the selected energy level. |
 | **Exposure** | The Home / Discovery view shows the matching quests with their distance to answer BQ3. |
 
+#### BQ4 data flow (Profile / Streak)
+
+| Phase | Details |
+|---|---|
+| **Collection** | When a user finishes a quest, the `complete_objective` RPC marks the row in `quest_completions` as `completed` with its `completed_at` time, and updates `current_streak` and `current_xp` in `users`. |
+| **Storage** | Supabase tables `users`, `quest_completions`, `badges` and `user_badges`. |
+| **Processing** | The `get_streak_summary()` RPC groups the logged-in user's completed quests by week (last 4 weeks, Bogota time), checks which days of the current week had activity, and marks which badges are unlocked. |
+| **Exposure** | The Profile / Streak view (iOS) shows the weekly chart and compares the current week with the previous one to answer BQ4. |
+
 ### BQ5 data flow (Home "Recommended")
 
 | Phase | Details |
@@ -207,15 +216,15 @@ List all features implemented in this sprint and who is responsible for each, pe
 | Sign up | Creates the account and the user's profile in the backend. Validates name, email and password before sending. | Android | Juan David |
 | Map / Nearby view | Google Map with the user's current position and one pin per nearby quest, plus a list of those quests with their distance, closest first. | Android | Juan David |
 | Profile / Streak view | Shows the current streak, quests completed, points, active days of the current week and badges (unlocked and locked). Includes loading, error and empty states. | iOS | Catalina Villacris |
-| Streak trend (BQ4) | Chart of quests completed in each of the last 4 weeks, highlighting the current week, plus a message comparing it with the previous week. | iOS | Catalina Villacris |
-| `get_streak_summary` RPC | Supabase function that aggregates the logged-in user's streak, weekly activity and badges for BQ4. Reusable by Android. | Backend (Supabase) | Catalina Villacris |
+| Streak trend | Chart of quests completed in each of the last 4 weeks, highlighting the current week, plus a message comparing it with the previous week. | iOS | Catalina Villacris |
+| get_streak_summary RPC | Supabase function that aggregates the logged-in user's streak, weekly activity and badges for BQ4. Reusable by Android. | Backend (Supabase) | Catalina Villacris |
 
 **Coverage check** at minimum, one functionality per item below must be present:
  
 | Requirement | Feature That Covers It | Responsible |
 |---|---|---|
 | Uses at least one phone sensor | Map / Nearby view (GPS) - Android | Juan David |
-| Answers a type 2 business question | Streak trend (BQ4) - iOS | Catalina Villacris |
+| Answers a type 2 business question | Streak trend - iOS | Catalina Villacris |
 | Is context-aware | TO DO | TO DO |
 | Is a smart feature | TO DO | TO DO |
 | Allows user authentication | Log in and Sign up - Android | Juan David |
