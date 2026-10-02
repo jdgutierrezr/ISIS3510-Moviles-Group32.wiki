@@ -120,7 +120,7 @@ flowchart LR
 
 #### BQ6 – Map / Nearby (Android)
 
-[Nearby quest communication diagram](https://github.com/user-attachments/assets/7ead958a-7879-49d3-80c1-29ba4014eb96)
+![Nearby quest communication diagram](https://github.com/user-attachments/assets/7ead958a-7879-49d3-80c1-29ba4014eb96)
 
 **Rationale:** The app uses Supabase to store user interests, favorite places, and quest history. When a user opens the app, it uses their phone's GPS to show nearby quests that match their chosen energy level and interests. As users complete quests, the app learns their preferences and recommends new activities they might like. Users can also save places as favorites and see them on a nearby map based on their current location.
 
