@@ -214,11 +214,11 @@ List all features implemented in this sprint and who is responsible for each, pe
  
 | Requirement | Feature That Covers It | Responsible |
 |---|---|---|
-| Uses at least one phone sensor | Map / Nearby view (GPS) – Android | Juan David Gutierrez |
-| Answers a type 2 business question | Streak trend (BQ4) – iOS | Catalina Villacris |
+| Uses at least one phone sensor | Map / Nearby view (GPS) - Android | Juan David |
+| Answers a type 2 business question | Streak trend (BQ4) - iOS | Catalina Villacris |
 | Is context-aware | TO DO | TO DO |
 | Is a smart feature | TO DO | TO DO |
-| Allows user authentication | Log in and Sign up – Android | Juan David Gutierrez |
+| Allows user authentication | Log in and Sign up - Android | Juan David |
 | Uses an external service (non-auth, connected to backend) | TO DO | TO DO |
  
 ---
