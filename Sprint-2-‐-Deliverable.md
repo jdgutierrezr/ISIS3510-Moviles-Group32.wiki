@@ -81,9 +81,6 @@
 This separation lets the team work on screens and data access in parallel, test the logic without a device, and replace a part (for example, the map provider or the backend SDK) without changing the rest.
  
 ### Architecture Design - Component Interaction and Communication
-TO DO: Insert diagram(s) showing how main components interact and communicate (e.g., sequence diagrams, component diagrams).
- 
-**Rationale:** TO DO
 
 #### BQ4 – Profile / Streak (iOS)
 
@@ -119,7 +116,13 @@ flowchart LR
     VM -- holds --> DTO
 ```
 
-**Rationale:** The iOS side follows MVVM. The view only observes the ViewModel, the ViewModel holds the screen state and the BQ4 comparison logic, and the Service is the only component that knows about Supabase. On the backend, a single RPC function reads the three tables and returns the summary already aggregated, so the phone makes one request instead of several and the Android app can reuse exactly the same calculation. 
+**Rationale:** The iOS side follows MVVM. The view only observes the ViewModel, the ViewModel holds the screen state and the BQ4 comparison logic, and the Service is the only component that knows about Supabase. On the backend, a single RPC function reads the three tables and returns the summary already aggregated, so the phone makes one request instead of several and the Android app can reuse exactly the same calculation.
+
+#### BQ6 – Map / Nearby (Android)
+
+[Nearby quest communication diagram](https://github.com/user-attachments/assets/7ead958a-7879-49d3-80c1-29ba4014eb96)
+
+**Rationale:** The app uses Supabase to store user interests, favorite places, and quest history. When a user opens the app, it uses their phone's GPS to show nearby quests that match their chosen energy level and interests. As users complete quests, the app learns their preferences and recommends new activities they might like. Users can also save places as favorites and see them on a nearby map based on their current location.
 
 ### Design Patterns and Tactics
 
