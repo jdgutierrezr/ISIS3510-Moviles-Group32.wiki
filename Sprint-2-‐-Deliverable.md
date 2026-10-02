@@ -15,17 +15,52 @@
  
 ## 2. Analytics Pipeline
  
-Deliver a diagram describing the design of the analytics pipeline, showing how data flows from collection to the implemented BQs.
- 
-TO DO: Insert analytics pipeline diagram (draw.io or similar).
- 
-**Pipeline description:** TO DO — briefly explain each stage of the pipeline (collection, processing, storage, exposure to BQs).
+![Analytics pipeline diagram drawio](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/diagrams/wandr-diagrams-analytics-pipeline.png)
 
-**BQ4 data flow (Profile / Streak):**
-- **Collection:** when a user finishes a quest, the `complete_objective` RPC marks the row in `quest_completions` as `completed` with its `completed_at` time, and updates `current_streak` and `current_xp` in `users`.
-- **Storage:** Supabase (PostgreSQL), tables `users`, `quest_completions`, `badges` and `user_badges`.
-- **Processing:** the `get_streak_summary()` RPC groups the logged-in user's completed quests by week (last 4 weeks, Bogota time), checks which days of the current week had activity, and marks which badges are unlocked.
-- **Exposure:** the iOS Profile / Streak view calls the RPC, shows the weekly chart and compares the current week with the previous one to answer BQ4.
+### BQ3 data flow (Home / Discovery)
+
+| Phase | Details |
+| :--- | :--- |
+| **Collection** | During onboarding the user picks their interests and energy level. The app saves the interests in `user_interests` and the energy level in `users`. |
+| **Storage** | Supabase tables `users`, `user_interests`, `tags`, `quests`, `quest_tags` and `places`. |
+| **Processing** | The `nearby_quests(p_lat, p_lng, p_radius_km)` RPC returns the quests inside the radius, closest first. The result is then filtered to the quests whose tags match the user's interests and whose difficulty fits the selected energy level. |
+| **Exposure** | The Home / Discovery view shows the matching quests with their distance to answer BQ3. |
+
+### BQ5 data flow (Home "Recommended")
+
+| Phase | Details |
+| :--- | :--- |
+| **Collection** | When a user finishes a quest, the `complete_objective` RPC marks the row in `quest_completions` as `completed`. This builds the user's activity history. |
+| **Storage** | Supabase tables `quest_completions`, `quests`, `quest_tags` and `tags`. |
+| **Processing** | The `recommend_next_quest()` RPC finds the tags that appear most in the logged-in user's completed quests and returns a quest with those tags that the user has not started yet. |
+| **Exposure** | The "Recommended" section of the Home view shows that quest with the reason ("Because you liked …") to answer BQ5. |
+
+### BQ6 data flow (Map / Nearby)
+
+| Phase | Details |
+| :--- | :--- |
+| **Collection** | The user saves a place or activity as a favorite. The phone's GPS gives the current position when the map opens; it is sent as a parameter and is not stored. |
+| **Storage** | Supabase tables `favorite_places` and `places`. |
+| **Processing** | The `nearby_favorites(p_lat, p_lng, p_radius_km)` RPC computes the distance from the user to each of their favorite places, keeps the ones inside the radius and sorts them by distance. |
+| **Exposure** | The Map / Nearby view shows those favorites as pins and in a list with their distance, and lets the user change the radius, to answer BQ6. |
+
+### BQ8 data flow (Abandonment funnel)
+
+| Phase | Details |
+| :--- | :--- |
+| **Collection** | `start_quest` creates a `pending` row in `quest_completions`. Each `complete_objective` call adds a row to `quest_objective_completions`. `abandon_quest` changes the status to `abandoned`. |
+| **Storage** | Supabase tables `quest_completions`, `quest_objective_completions` and `quest_objectives`. |
+| **Processing** | the `quest_abandonment_by_step` SQL view takes every abandoned quest, finds the last step the user completed and counts the abandonments per quest and step, for all users. |
+| **Exposure** | the team's dashboard shows the abandonment funnel, with the step where most users quit, to answer BQ8. It is not shown in the app. |
+
+### BQ11 data flow (Activity map by neighborhood)
+
+| Phase | Details |
+| :--- | :--- |
+| **Collection** | When a user finishes a quest, the `complete_objective` RPC marks the row in `quest_completions` as `completed`. The places and the neighborhoods of Bogota are reference data loaded by the team, not collected from users. |
+| **Storage** | Supabase tables `quest_completions`, `quests`, `places` and `neighborhoods`. |
+| **Processing** | The `quest_activity_by_neighborhood` SQL view links every completed quest to its place and the place to its neighborhood, and counts the completed quests per neighborhood, for all users. |
+| **Exposure** | The team's dashboard shows a map of Bogota with the activity per neighborhood to answer BQ11. It is not shown in the app. |
  
 ---
  
