@@ -274,7 +274,11 @@ List all features implemented in this sprint and who is responsible for each, pe
  
 | Feature | Description | Platform | Responsible |
 |---|---|---|---|
-| TO DO | TO DO | TO DO | TO DO |
+Home / Discovery view | Implemented the Android Home screen with nearby quests, location information, Mystery Quest recommendations, energy-level and radius filters, loading/error/empty states, and quest listings based on the user's preferences and location. | Android | Sharik Galviz
+Mystery Quest filters | Added interactive filters for energy level (Low, Medium, High) and maximum radius (1 km, 3 km, 5 km), connected to the HomeViewModel so the selected preferences update the displayed recommendations. | Android | Sharik Galviz
+Explore / Discover view | Implemented the Explore screen with search, category filters, featured experiences and featured quests. The screen displays events and quests retrieved from the existing data layer and provides empty and loading states. | Android | Sharik Galviz
+Bottom tab navigation | Implemented the shared bottom navigation for Home, Explore, Map, Saved and Profile, and connected the navigation actions so users can move between the main sections of the Android application. | Android | Sharik Galviz
+Main navigation integration | Connected Home and Explore with the application's navigation host and integrated the existing Map and Profile screens into the main navigation flow. | Android | Sharik Galviz
 | Quest Details view | Added the QUEST_VIEWED event and the start action. | Android | Manuela Galarza |
 | Active Quest view | Shows the quest in progress with its progress bar, destination and steps. Steps are checked through the complete_objective RPC; photo steps open the camera and upload the photo to the private quest-photos bucket. Navigate opens the maps app, and Give up asks for confirmation and calls abandon_quest. Includes loading, error and empty states. | Android | Manuela Galarza |
 | Active Quests list | Lists every quest the user has in progress, with its progress. | Android | Manuela Galarza |
