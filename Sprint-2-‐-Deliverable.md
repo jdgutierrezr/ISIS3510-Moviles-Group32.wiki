@@ -275,7 +275,7 @@ List all features implemented in this sprint and who is responsible for each, pe
 | Feature | Description | Platform | Responsible |
 |---|---|---|---|
 | TO DO | TO DO | TO DO | TO DO |
-| Quest Details view | Shows the quest's description, steps and reward, and lets the user start it. | Android | Manuela Galarza |
+| Quest Details view | Added the QUEST_VIEWED event and the start action. | Android | Manuela Galarza |
 | Active Quest view | Shows the quest in progress with its progress bar, destination and steps. Steps are checked through the complete_objective RPC; photo steps open the camera and upload the photo to the private quest-photos bucket. Navigate opens the maps app, and Give up asks for confirmation and calls abandon_quest. Includes loading, error and empty states. | Android | Manuela Galarza |
 | Active Quests list | Lists every quest the user has in progress, with its progress. | Android | Manuela Galarza |
 | Live distance | Shows the distance from the user's GPS position to the quest place, updated while walking, and "You're here!" within 100 m. Shows a message while searching for a signal or without permission. | Android | Manuela Galarza |
@@ -302,7 +302,6 @@ List all features implemented in this sprint and who is responsible for each, pe
 | Is a smart feature | Drop-off hint in Active Quest - Android | Manuela Galarza |
 | Uses an external service (non-auth, connected to backend) | Photo proof upload to Supabase Storage - Android | Manuela Galarza |
 | Allows user authentication | Log in and Sign up - Android | Juan David |
-| Uses an external service (non-auth, connected to backend) | TO DO | TO DO |
  
 ---
 
