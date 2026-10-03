@@ -257,6 +257,48 @@ flowchart LR
 
 **Rationale:** The screens never call the analytics code. The ViewModels only publish quest events to the event bus, and the `QuestFunnelTracker` (Observer) listens to them and saves them as telemetry, so new metrics can be added without changing the screens. The abandonment count is calculated on the server by one RPC, because row-level security only lets each user read their own rows, and that way the phone makes a single request. The same report feeds the internal funnel view and the drop-off hint in Active Quest; if it fails, the quest still works without the hint.
 
+### BQ 11 - Activity Hotspots (Location)
+
+```mermaid
+flowchart LR
+    U((User))
+
+    subgraph IOS["iOS app · MVVM"]
+        V["DiscoveryMapView<br/>SwiftUI + MapKit"]
+        VM["DiscoveryMapViewModel"]
+        LOC["MapLocationService<br/>CoreLocation"]
+        F["MapDataFacade"]
+        R["SupabaseMapRemote"]
+        M["MapQuest / NeighborhoodActivityReport"]
+
+        V -->|user actions| VM
+        VM -->|publishes screen state| V
+        LOC -->|GPS and permission state| VM
+        VM -->|requests geography and analytics| F
+        F -->|requests backend data| R
+        R -->|decoded responses| F
+        F -->|joins coordinates and sorts results| M
+        M -->|map-ready data| VM
+    end
+
+    subgraph BACK["Supabase backend"]
+        N["nearby_quests / nearby_places RPCs"]
+        A["neighborhood_quest_activity RPC"]
+        Q[("quests / places")]
+        C[("quest_completions")]
+        B[("neighborhoods")]
+
+        N -->|reads| Q
+        A -->|counts completed quests<br/>and distinct participants| C
+        A -->|groups activity by place| Q
+        A -->|reads neighborhood assignments| B
+    end
+
+    U -->|opens Map| V
+    R -->|authenticated HTTPS| N
+    R -->|authenticated HTTPS| A
+```
+
 ### Design Patterns and Tactics
 
 ### Design patterns
