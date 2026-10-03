@@ -362,4 +362,6 @@ Main navigation integration | Connected Home and Explore with the application's 
  
 ---
 
+Ethics Video: https://youtu.be/Iug1vyR6aBw
+
 [⬅️ Go to Sprint 2](Sprint-2)
