@@ -127,6 +127,50 @@ flowchart LR
 
 **Rationale:** The iOS side follows MVVM. The view only observes the ViewModel, the ViewModel holds the screen state and the BQ4 comparison logic, and the Service is the only component that knows about Supabase. On the backend, a single RPC function reads the three tables and returns the summary already aggregated, so the phone makes one request instead of several and the Android app can reuse exactly the same calculation.
 
+#### BQ5 – Personalized Quest Recommendations (iOS)
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear"}}}%%
+flowchart LR
+    User((User))
+
+    subgraph iOS["iOS app – MVVM"]
+        HV[HomeView]
+        RV[RecommendedQuestsView]
+        VM[DiscoveryViewModel]
+        QR[QuestRepository]
+        SR[SupabaseQuestRepository]
+        Strategy[HistoryRecommendationStrategy]
+    end
+
+    subgraph Supabase["Supabase backend"]
+        subgraph DB["PostgreSQL"]
+            Q[(quests)]
+            QC[(quest_completions)]
+            P[(places)]
+        end
+    end
+
+    User -->|opens Home| HV
+    HV -->|observes| VM
+    VM -->|requests recommendations| QR
+    QR -->|implemented by| SR
+
+    SR -->|reads| Q
+    SR -->|reads| QC
+    SR -->|reads| P
+
+    SR -->|returns quests, history and ratings| VM
+    VM -->|applies| Strategy
+    Strategy -->|filters and orders completed quests| VM
+
+    VM -->|updates recommendation state| HV
+    HV -->|shows recommended quests| RV
+    RV -->|observes| VM
+```
+**Rationale:** The iOS side follows MVVM. HomeView and RecommendedQuestsView display the recommendation state, while DiscoveryViewModel manages the loading and screen state. The SupabaseQuestRepository retrieves the available quests, the user's completed quests, and the corresponding place ratings from Supabase. The HistoryRecommendationStrategy contains the recommendation logic, excluding completed quests and prioritizing quests whose categories match the user's previous activity, with ratings used to further order the results. This separation keeps the recommendation logic independent from the views and repository and allows the strategy to be changed without modifying the UI.
+
+
 #### BQ6 – Map / Nearby (Android)
 
 ```mermaid
