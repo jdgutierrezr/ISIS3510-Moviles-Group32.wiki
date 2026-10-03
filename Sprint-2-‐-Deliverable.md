@@ -5,7 +5,7 @@
 | # | Business Question | Type | Rationale | Implemented By |
 |---|---|---|---|---|
 | BQ3 | What activities near me match my interests based on my selected energy level right now? | 2 | Delivers personalized recommendations directly in the app by using explicit user input (Likert scale 1-5) combined with location data. | TO DO |
-| BQ4 | How is my activity streak evolving compared to previous weeks? | 2 | Wandr's value proposition is to help users break out of their routine. Showing users how many quests they completed each week, compared to previous weeks, gives them direct feedback on their progress and reinforces the gamification and reward loop (CAS feature), motivating them to keep exploring. | Catalina Villacris |
+| BQ4 | How is my activity streak evolving compared to previous weeks? | 2 | Wandr's value proposition is to help users break out of their routine. Showing users how many quests they completed each week, compared to previous weeks, gives them direct feedback on their progress and reinforces the gamification and reward loop, motivating them to keep exploring. | Catalina Villacris |
 | BQ5 | What quest should be recommended to me next, based on my past activity history? | 2 | Provides personalized quest suggestions based on user behavior patterns from completed activities. | TO DO |
 | BQ6 | Which of my favorite places or activities are near me right now? | 2 | Displays relevant locations in real-time using explicit distance threshold and user-saved preferences to improve discovery and engagement. | Juan David |
 | BQ8 | At which step do users most often abandon a quest without finishing it? | 3 | A step is a phase in the quest flow. Identifying drop-off points helps optimize UX and reduce friction. | TO DO |
@@ -32,7 +32,7 @@
 |---|---|
 | **Collection** | When a user finishes a quest, the `complete_objective` RPC marks the row in `quest_completions` as `completed` with its `completed_at` time, and updates `current_streak` and `current_xp` in `users`. |
 | **Storage** | Supabase tables `users`, `quest_completions`, `badges` and `user_badges`. |
-| **Processing** | The `get_streak_summary()` RPC groups the logged-in user's completed quests by week (last 4 weeks, Bogota time), checks which days of the current week had activity, and marks which badges are unlocked. |
+| **Processing** | The `get_streak_summary()` RPC groups the logged-in user's completed quests by week, checks which days of the current week had activity, reads the user's XP and level, and returns every badge with its description and the day it was unlocked. |
 | **Exposure** | The Profile / Streak view (iOS) shows the weekly chart and compares the current week with the previous one to answer BQ4. |
 
 ### BQ5 data flow (Home "Recommended")
@@ -183,6 +183,19 @@ sequenceDiagram
 | **Observer** | When data changes, every screen that shows it updates automatically. |
 | **Singleton + Dependency Injection** | One `SupabaseClient` (one session) and one database for the whole app. |
 
+#### Swift
+
+#### iOS (SwiftUI)
+
+| Pattern | Problem it solves |
+|---|---|
+| MVVM | Views only draw the state they observe from their ViewModel. The logic (BQ4 comparison, level progress, quest progress) lives in the ViewModel and is tested without the UI. |
+| Observer | ViewModels are `ObservableObject` with `@Published` values. When a value changes (for example, after checking a step), every view that observes it redraws automatically. |
+| DTO | Each struct mirrors a Supabase response. `convertFromSnakeCase` maps the backend's snake_case names to Swift names, so the backend format does not leak into the views. |
+| Facade | Services hide Supabase behind simple methods such as `fetchActiveQuest()` or the neighborhood activity request for the map. ViewModels never build queries or RPC calls themselves. |
+| Strategy | Recommendation strategies are interchangeable. The Home screen asks for "the next quest" and the selected strategy decides how to pick it, without changing the screen. |
+| Singleton | One Supabase client (one session) shared by the whole app. |
+
 ### Tactics
 
 | Quality attribute | Tactic | Where | Scenario |
@@ -215,9 +228,11 @@ List all features implemented in this sprint and who is responsible for each, pe
 | Log in | Email and password login with Supabase Auth. Shows loading and error states, and checks whether the user still needs onboarding. | Android | Juan David |
 | Sign up | Creates the account and the user's profile in the backend. Validates name, email and password before sending. | Android | Juan David |
 | Map / Nearby view | Google Map with the user's current position and one pin per nearby quest, plus a list of those quests with their distance, closest first. | Android | Juan David |
-| Profile / Streak view | Shows the current streak, quests completed, points, active days of the current week and badges (unlocked and locked). Includes loading, error and empty states. | iOS | Catalina Villacris |
-| Streak trend | Chart of quests completed in each of the last 4 weeks, highlighting the current week, plus a message comparing it with the previous week. | iOS | Catalina Villacris |
-| get_streak_summary RPC | Supabase function that aggregates the logged-in user's streak, weekly activity and badges for BQ4. Reusable by Android. | Backend (Supabase) | Catalina Villacris |
+| Profile / Streak view | Shows the current streak, progress to the next level (XP), active days of the current week (today highlighted) and badges in a grid, with the day each one was unlocked or how to unlock it. Same information as the Android version. Includes loading, error and empty states. | iOS | Catalina Villacris |
+| Active Quest view | Shows the user's quest in progress: title, progress bar, destination and the list of steps in order. Includes loading, error and empty states. | iOS | Catalina Villacris |
+| Check quest steps | Tapping a step checks it through the complete_objective RPC. Steps that need a photo open the photo picker, upload the photo to the private quest-photos bucket and send its path as proof. When the last step is checked, the app shows the XP earned. | iOS | Catalina Villacris |
+| Navigate and give up | Navigate opens Apple Maps with directions to the quest place. Give up asks for confirmation and calls the abandon_quest RPC. | iOS | Catalina Villacris |
+| Tab navigation | Bottom tab bar that connects the iOS screens, other screens are added as new tabs. | iOS | Catalina Villacris |
 
 **Coverage check** at minimum, one functionality per item below must be present:
  
