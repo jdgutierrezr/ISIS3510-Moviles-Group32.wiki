@@ -298,6 +298,11 @@ flowchart LR
     R -->|authenticated HTTPS| N
     R -->|authenticated HTTPS| A
 ```
+**Rationale:** The iOS Map follows MVVM. `DiscoveryMapView` renders nearby quests, distances, and neighborhood activity, while `DiscoveryMapViewModel` manages screen state, filtering, loading, and retries. `MapLocationService` provides GPS and permission updates; when location is denied or unavailable, the screen explains the situation and uses Bogotá as a fallback.
+
+The **Facade pattern** is implemented in `MapDataFacade`. It combines nearby quest data with place coordinates and returns sorted, map-ready models. `SupabaseMapRemote` handles authentication, RPC calls, and response decoding, keeping backend details outside the View and ViewModel.
+
+The backend aggregates completed quests per neighborhood over the last 30 days, including distinct participants and active places. The screen ranks neighborhoods and highlights those with the most activity to answer BQ11: where should we prioritize local business partnerships?
 
 ### Design Patterns and Tactics
 
