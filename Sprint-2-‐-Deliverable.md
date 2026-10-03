@@ -294,10 +294,11 @@ Main navigation integration | Connected Home and Explore with the application's 
 | Active Quest view | Shows the user's quest in progress: title, progress bar, destination and the list of steps in order. Includes loading, error and empty states. | iOS | Catalina Villacris |
 | Check quest steps | Tapping a step checks it through the complete_objective RPC. Steps that need a photo open the photo picker, upload the photo to the private quest-photos bucket and send its path as proof. When the last step is checked, the app shows the XP earned. | iOS | Catalina Villacris |
 | Navigate and give up | Navigate opens Apple Maps with directions to the quest place. Give up asks for confirmation and calls the abandon_quest RPC. | iOS | Catalina Villacris |
-| Tab navigation | Bottom tab bar that connects the iOS screens, other screens are added as new tabs. | iOS | Catalina Villacris |
+| Tab navigation | Bottom tab bar that connects the iOS screens, other screens are added as new tabs. | iOS | Catalina Villacris & Manuela Ragua |
 | Home view | Displays the main iOS experience with personalized quest recommendations and navigation to the different app sections. | iOS | Manuela Ragua |
 | Explore view | Displays available quests and events with category filters. Completed quests are excluded from the quest list. | iOS | Manuela Ragua |
 | Personalized Quest Recommendations | Recommends quests based on the user's activity history. Completed quests are excluded, quests categories from completed quests and ratings are considered. | iOS | Manuela Ragua |
+| Recommended Quests view | Displays personalized quest recommendations, allowing users to browse the recommended quests based on their activity history. | iOS | Manuela Ragua |
 | Loading and Error States | Provides loading and error states when retrieving recommendations from the repository | iOS | Manuela Ragua |
 
 **Coverage check** at minimum, one functionality per item below must be present:
