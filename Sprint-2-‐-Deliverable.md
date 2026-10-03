@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | BQ3 | What activities near me match my interests based on my selected energy level right now? | 2 | Delivers personalized recommendations directly in the app by using explicit user input (Likert scale 1-5) combined with location data. | Sharik Galviz |
 | BQ4 | How is my activity streak evolving compared to previous weeks? | 2 | Wandr's value proposition is to help users break out of their routine. Showing users how many quests they completed each week, compared to previous weeks, gives them direct feedback on their progress and reinforces the gamification and reward loop, motivating them to keep exploring. | Catalina Villacris |
-| BQ5 | What quest should be recommended to me next, based on my past activity history? | 2 | Provides personalized quest suggestions based on user behavior patterns from completed activities. | TO DO |
+| BQ5 | What quest should be recommended to me next, based on my past activity history? | 2 | Provides personalized quest suggestions based on user behavior patterns from completed activities. | Manuela Ragua |
 | BQ6 | Which of my favorite places or activities are near me right now? | 2 | Displays relevant locations in real-time using explicit distance threshold and user-saved preferences to improve discovery and engagement. | Juan David |
 | BQ8 | At which step do users most often abandon a quest without finishing it? | 3 | A step is a phase in the quest flow. Identifying drop-off points helps optimize UX and reduce friction. | Manuela Galarza |
 | BQ11 | Which neighborhoods, so we can offer partnerships to local businesses there? | 4 | Identifies high-activity areas for possible business partnerships and monetization strategies. | TO DO |
@@ -295,6 +295,10 @@ Main navigation integration | Connected Home and Explore with the application's 
 | Check quest steps | Tapping a step checks it through the complete_objective RPC. Steps that need a photo open the photo picker, upload the photo to the private quest-photos bucket and send its path as proof. When the last step is checked, the app shows the XP earned. | iOS | Catalina Villacris |
 | Navigate and give up | Navigate opens Apple Maps with directions to the quest place. Give up asks for confirmation and calls the abandon_quest RPC. | iOS | Catalina Villacris |
 | Tab navigation | Bottom tab bar that connects the iOS screens, other screens are added as new tabs. | iOS | Catalina Villacris |
+| Home view | Displays the main iOS experience with personalized quest recommendations and navigation to the different app sections. | iOS | Manuela Ragua |
+| Explore view | Displays available quests and events with category filters. Completed quests are excluded from the quest list. | iOS | Manuela Ragua |
+| Personalized Quest Recommendations | Recommends quests based on the user's activity history. Completed quests are excluded, quests categories from completed quests and ratings are considered. | iOS | Manuela Ragua |
+| Loading and Error States | Provides loading and error states when retrieving recommendations from the repository | iOS | Manuela Ragua |
 
 **Coverage check** at minimum, one functionality per item below must be present:
  
@@ -306,6 +310,7 @@ Main navigation integration | Connected Home and Explore with the application's 
 | Is a smart feature | Drop-off hint in Active Quest - Android | Manuela Galarza |
 | Uses an external service (non-auth, connected to backend) | Photo proof upload to Supabase Storage - Android | Manuela Galarza |
 | Allows user authentication | Log in and Sign up - Android | Juan David |
+| Smart Feature | Personalized Quest Recommendations - iOS | Manuela Ragua |
  
 ---
 
