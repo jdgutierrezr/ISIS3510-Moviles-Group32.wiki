@@ -57,10 +57,10 @@
 
 | Phase | Details |
 | :--- | :--- |
-| **Collection** | `start_quest` creates a `pending` row in `quest_completions`. Each `complete_objective` call adds a row to `quest_objective_completions`. `abandon_quest` changes the status to `abandoned`. |
-| **Storage** | Supabase tables `quest_completions`, `quest_objective_completions` and `quest_objectives`. |
-| **Processing** | the `quest_abandonment_by_step` SQL view takes every abandoned quest, finds the last step the user completed and counts the abandonments per quest and step, for all users. |
-| **Exposure** | the team's dashboard shows the abandonment funnel, with the step where most users quit, to answer BQ8. It is not shown in the app. |
+| **Collection** | `start_quest` creates a `pending` row in `quest_completions`. Each `complete_objective` call adds a row to `quest_objective_completions`. `abandon_quest` changes the status to `abandoned`. The app also saves the funnel events (`QUEST_VIEWED`, `QUEST_ACCEPTED`, `NAVIGATION_STARTED`, `QUEST_COMPLETED`, `QUEST_ABANDONED`) in `telemetry_events`. |
+| **Storage** | Supabase tables `quest_completions`, `quest_objective_completions`, `quest_objectives` and `telemetry_events`. |
+| **Processing** | The `get_quest_dropoff()` RPC takes every abandoned quest, finds the last step the user completed and counts the abandonments per quest and step, for all users. It only returns counts, never who abandoned. It runs on the server because row-level security only lets each user read their own rows. |
+| **Exposure** | The Abandonment Funnel view shows the step where most users quit and the abandonments per quest to answer BQ8. It is an internal team view, only available in debug builds from Profile. Users see the same data as a hint in Active Quest, on the step where most people give up. |
 
 ### BQ11 data flow (Activity map by neighborhood)
 
@@ -165,6 +165,54 @@ sequenceDiagram
 
 **Rationale:** The app uses Supabase to store user interests, favorite places, and quest history. When a user opens the app, it uses their phone's GPS to show nearby quests that match their chosen energy level and interests. As users complete quests, the app learns their preferences and recommends new activities they might like. Users can also save places as favorites and see them on a nearby map based on their current location.
 
+#### BQ8 – Quest / Progress (Android)
+
+```mermaid
+flowchart LR
+    User((User))
+
+    subgraph Android["Android app – MVVM"]
+        QS[QuestDetail / ActiveQuest screens]
+        QVM[Quest ViewModels]
+        FS[QuestDropoffScreen]
+        FVM[QuestDropoffViewModel]
+        QR[QuestRepository]
+        AR[AnalyticsRepository]
+        Bus[AppEventBus]
+        Tracker[QuestFunnelTracker]
+        Tel[TelemetryCollector]
+    end
+
+    subgraph Supabase["Supabase backend"]
+        QRPC[start_quest / complete_objective / abandon_quest]
+        DRPC[get_quest_dropoff RPC]
+        subgraph DB["PostgreSQL"]
+            QC[(quest_completions)]
+            QOC[(quest_objective_completions)]
+            TE[(telemetry_events)]
+        end
+    end
+
+    User -- views, accepts, checks steps --> QS
+    QS -- observes --> QVM
+    QVM -- calls --> QR
+    QR -- HTTPS --> QRPC
+    QRPC -- writes --> QC
+    QRPC -- writes --> QOC
+    QVM -- publishes quest events --> Bus
+    Bus -- notifies --> Tracker
+    Tracker -- funnel events --> Tel
+    Tel -- batch upload --> TE
+    FS -- observes --> FVM
+    FVM -- asks for report --> AR
+    QVM -- asks for drop-off hint --> AR
+    AR -- HTTPS --> DRPC
+    DRPC -- reads --> QC
+    DRPC -- reads --> QOC
+```
+
+**Rationale:** The screens never call the analytics code. The ViewModels only publish quest events to the event bus, and the `QuestFunnelTracker` (Observer) listens to them and saves them as telemetry, so new metrics can be added without changing the screens. The abandonment count is calculated on the server by one RPC, because row-level security only lets each user read their own rows, and that way the phone makes a single request. The same report feeds the internal funnel view and the drop-off hint in Active Quest; if it fails, the quest still works without the hint.
+
 ### Design Patterns and Tactics
 
 ### Design patterns
@@ -180,7 +228,7 @@ sequenceDiagram
 | **Facade** | Hides the supabase query builder behind simple methods such as `nearbyQuests(lat, lng, radius)`. |
 | **Strategy** | `NetworkFirst`, `CacheFirst` and `CacheOnly` are interchangeable. `StrategySelector` picks one for each request. |
 | **Decorator** | Adds measurement around the real repository without changing it. |
-| **Observer** | When data changes, every screen that shows it updates automatically. |
+| **Observer** | When data changes, every screen that shows it updates automatically. The `QuestFunnelTracker` subscribes to the `AppEventBus` and turns quest events into telemetry for BQ8, without the screens knowing about it. |
 | **Singleton + Dependency Injection** | One `SupabaseClient` (one session) and one database for the whole app. |
 
 #### Swift
@@ -208,6 +256,9 @@ sequenceDiagram
 | Performance | Reduce requests: tags use `CacheFirst`, and the user search waits 300 ms after the last keystroke | `TagRepository`, `FriendsViewModel` | QS2, QS7 |
 | Energy | Location updates only after moving 50 m | `LocationProvider` | QS5 |
 | Energy | Poll friends' positions only while the screen is visible | `FriendsMapViewModel` | QS5 |
+| Energy | GPS distance updates only while the Active Quest screen is visible | `ActiveQuestViewModel` | QS5 |
+| Availability | Wait for the saved session to load before uploading a photo after the camera closes; a failed token refresh keeps the user in the app | `awaitUserId`, `SessionViewModel` | QS1 |
+| Security | The analytics RPC returns only aggregated counts, without user ids, and anonymous users cannot call it | `get_quest_dropoff` | QS6 |
 | Security | Authorize on the server: row-level security and RPC functions; the app only holds a publishable key | Supabase | QS6 |
 | Security | Limit exposure: the cache is cleared on sign out; photos go to a private bucket, in a per-user folder | `CacheInvalidator`, `storage.sql` | QS6 |
 | Testability | Depend on interfaces and inject fakes | Repositories, Hilt | - |
@@ -224,7 +275,14 @@ List all features implemented in this sprint and who is responsible for each, pe
 | Feature | Description | Platform | Responsible |
 |---|---|---|---|
 | TO DO | TO DO | TO DO | TO DO |
-| TO DO | TO DO | TO DO | TO DO |
+| Quest Details view | Shows the quest's description, steps and reward, and lets the user start it. | Android | Manuela Galarza |
+| Active Quest view | Shows the quest in progress with its progress bar, destination and steps. Steps are checked through the complete_objective RPC; photo steps open the camera and upload the photo to the private quest-photos bucket. Navigate opens the maps app, and Give up asks for confirmation and calls abandon_quest. Includes loading, error and empty states. | Android | Manuela Galarza |
+| Active Quests list | Lists every quest the user has in progress, with its progress. | Android | Manuela Galarza |
+| Live distance | Shows the distance from the user's GPS position to the quest place, updated while walking, and "You're here!" within 100 m. Shows a message while searching for a signal or without permission. | Android | Manuela Galarza |
+| Drop-off hint | On the step where most people give up that quest, shows how many stopped there to encourage the user. | Android | Manuela Galarza |
+| Abandonment Funnel view | Internal view (debug builds only) with the step where most users quit and the abandonments per quest (BQ8). | Android | Manuela Galarza |
+| Session gate | Splash screen that restores the saved session and opens Home or Log in. If the session ends, it goes back to Log in and clears the cache. | Android | Manuela Galarza |
+| Profile / Streak view | Same information as the iOS version: streak, XP and level, active days of the week and badges. | Android | Manuela Galarza |
 | Log in | Email and password login with Supabase Auth. Shows loading and error states, and checks whether the user still needs onboarding. | Android | Juan David |
 | Sign up | Creates the account and the user's profile in the backend. Validates name, email and password before sending. | Android | Juan David |
 | Map / Nearby view | Google Map with the user's current position and one pin per nearby quest, plus a list of those quests with their distance, closest first. | Android | Juan David |
@@ -240,8 +298,9 @@ List all features implemented in this sprint and who is responsible for each, pe
 |---|---|---|
 | Uses at least one phone sensor | Map / Nearby view (GPS) - Android | Juan David |
 | Answers a type 2 business question | Streak trend - iOS | Catalina Villacris |
-| Is context-aware | TO DO | TO DO |
-| Is a smart feature | TO DO | TO DO |
+| Is context-aware | Live distance to the quest place (GPS) - Android | Manuela Galarza |
+| Is a smart feature | Drop-off hint in Active Quest - Android | Manuela Galarza |
+| Uses an external service (non-auth, connected to backend) | Photo proof upload to Supabase Storage - Android | Manuela Galarza |
 | Allows user authentication | Log in and Sign up - Android | Juan David |
 | Uses an external service (non-auth, connected to backend) | TO DO | TO DO |
  
