@@ -336,20 +336,23 @@ Main navigation integration | Connected Home and Explore with the application's 
 | Map / Nearby view | Google Map with the user's current position and one pin per nearby quest, plus a list of those quests with their distance, closest first. | Android | Juan David |
 | Profile / Streak view | Shows the current streak, progress to the next level (XP), active days of the current week (today highlighted) and badges in a grid, with the day each one was unlocked or how to unlock it. Same information as the Android version. Includes loading, error and empty states. | iOS | Catalina Villacris |
 | Active Quest view | Shows the user's quest in progress: title, progress bar, destination and the list of steps in order. Includes loading, error and empty states. | iOS | Catalina Villacris |
+| Active Quest Review after finish | Shows the user's quest in progress: title, progress bar, destination and the list of steps in order. Includes loading, error and empty states. | iOS | Daniel Reales |
+| Active Quest Review Backend | Shows the user's quest in progress: title, progress bar, destination and the list of steps in order. Includes loading, error and empty states. | iOS | Daniel Reales |
 | Check quest steps | Tapping a step checks it through the complete_objective RPC. Steps that need a photo open the photo picker, upload the photo to the private quest-photos bucket and send its path as proof. When the last step is checked, the app shows the XP earned. | iOS | Catalina Villacris |
 | Navigate and give up | Navigate opens Apple Maps with directions to the quest place. Give up asks for confirmation and calls the abandon_quest RPC. | iOS | Catalina Villacris |
-| Tab navigation | Bottom tab bar that connects the iOS screens, other screens are added as new tabs. | iOS | Catalina Villacris & Manuela Ragua |
+| Tab navigation | Bottom tab bar that connects the iOS screens, other screens are added as new tabs. | iOS | Catalina Villacris & Manuela Ragua & Daniel Reales |
 | Home view | Displays the main iOS experience with personalized quest recommendations and navigation to the different app sections. | iOS | Manuela Ragua |
 | Explore view | Displays available quests and events with category filters. Completed quests are excluded from the quest list. | iOS | Manuela Ragua |
 | Personalized Quest Recommendations | Recommends quests based on the user's activity history. Completed quests are excluded, quests categories from completed quests and ratings are considered. | iOS | Manuela Ragua |
 | Recommended Quests view | Displays personalized quest recommendations, allowing users to browse the recommended quests based on their activity history. | iOS | Manuela Ragua |
 | Loading and Error States | Provides loading and error states when retrieving recommendations from the repository | iOS | Manuela Ragua |
+| Map View with Filters | Shows the user's quest in progress: title, progress bar, destination and the list of steps in order. Includes loading, error and empty states. | iOS | Daniel Reales |
 
 **Coverage check** at minimum, one functionality per item below must be present:
  
 | Requirement | Feature That Covers It | Responsible |
 |---|---|---|
-| Uses at least one phone sensor | Map / Nearby view (GPS) - Android | Juan David |
+| Uses at least one phone sensor | Map / Nearby view (GPS) - Android | Juan David & Daniel Reales |
 | Answers a type 2 business question | Streak trend - iOS | Catalina Villacris |
 | Is context-aware | Live distance to the quest place (GPS) - Android | Manuela Galarza |
 | Is a smart feature | Drop-off hint in Active Quest - Android | Manuela Galarza |
