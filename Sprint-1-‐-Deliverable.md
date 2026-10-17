@@ -432,8 +432,7 @@ The app provides a local, intent driven discovery channel to connect experiences
 
 ## 10. Ethics Video
 
-https://youtu.be/wKgrljF56Ao
-
+https://youtu.be/1Pe2XaWpcdQ
 --- 
 ## 11. Sprint 1 wiki Contributions ([Kanban Board](https://github.com/users/jdgutierrezr/projects/2))
 
