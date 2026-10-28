@@ -14,3 +14,6 @@
 #### &nbsp;&nbsp;&nbsp;📄 [MS6](MS6)
 #### &nbsp;&nbsp;&nbsp;📄 [MS7](MS7)
 #### &nbsp;&nbsp;&nbsp;📄 [Sprint 2](Sprint-2-‐-Deliverable)
+
+## 🚀 [Sprint 3](Sprint-3)
+#### &nbsp;&nbsp;&nbsp;📄 [Sprint 3](Sprint-3-‐-Deliverable)
