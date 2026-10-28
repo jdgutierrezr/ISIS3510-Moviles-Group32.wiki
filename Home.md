@@ -33,7 +33,12 @@ The project is organized into **4 Sprints**, and each one has **4 Micro Sprints 
 ### 🚀 Sprint 2
 | Micro Sprint | Description | Page |
 |---|---|---|
-| MS6 | UI/UX Design model | [MS5](MS5) |
+| MS5 | UI/UX Design model | [MS5](MS5) |
 | MS6 | Value Proposition & UI | [MS6](MS6) |
 | MS7 | Value Prop & Native UI | [MS7](MS7) |
 | Sprint 2 | Deliverable |[Sprint 2](Sprint-2-‐-Deliverable) |
+
+### 🚀 Sprint 3
+| Micro Sprint | Description | Page |
+|---|---|---|
+| Sprint 3 | Deliverable |[Sprint 3](Sprint-3-‐-Deliverable) |
