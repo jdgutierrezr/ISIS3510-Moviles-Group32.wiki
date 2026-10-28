@@ -1,7 +1,7 @@
 # 🚀 Sprint 2
 
 [![Kanban Board](https://img.shields.io/badge/Board-Sprint%202%20Kanban-7289da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/users/jdgutierrezr/projects/3)
-[![Status](https://img.shields.io/badge/Status-In%20Progress-brightgreen?style=for-the-badge)]()
+[![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)]()
 
 > 💡 **Project Overview**  
 > Welcome to **Sprint 2**! This phase focuses on UI/UX design validation, initial codebase implementation, app architecture and software design patterns, and preparing for midterm evaluations.
