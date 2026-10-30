@@ -89,6 +89,7 @@ Includes the features that we already had in Sprint 2.
 > iOS
 
 | # | Feature | Sprint it was built | Owner | Strategies used |
+|---|---|---|---|---|
 | 1 | TO DO | Sprint 3 | TO DO | TO DO |
  
 ### Business Questions for this sprint
@@ -126,7 +127,7 @@ Includes the features that we already had in Sprint 2.
 ### Caching strategies
  
 | Feature | Strategy | What we cache | Why it makes sense here |
-|---|---|---|---|---|---|
+|---|---|---|---|
 | Home and Map: nearby quests | Room as the single source of truth, with `FetchStrategy` | Nearby quests and their tags | The screen always reads from Room, so it shows the same with or without internet. The result tells if the data is saved, and BQ1 stores it as `from_cache`. |
 | TO DO | TO DO | TO DO | TO DO |
  
