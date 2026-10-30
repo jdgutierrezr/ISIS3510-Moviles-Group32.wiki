@@ -75,7 +75,9 @@ flowchart LR
 ### Features delivered in this sprint
  
 Includes the features that we already had in Sprint 2.
- 
+
+> Android 
+
 | # | Feature | Sprint it was built | Owner | Strategies used |
 |---|---|---|---|---|
 | 1 | Map view | Sprint 2 | Juan David | Eventual connectivity, local storage, caching |
@@ -83,6 +85,11 @@ Includes the features that we already had in Sprint 2.
 | 4 | TO DO | Sprint 2 | TO DO | TO DO |
 | 3 | Telemetry queue and BQ1 load time screen | Sprint 3 | Juan David | Local storage, multi-threading, eventual connectivity |
 | 4 | TO DO | Sprint 3 | TO DO | TO DO |
+
+> iOS
+
+| # | Feature | Sprint it was built | Owner | Strategies used |
+| 1 | TO DO | Sprint 3 | TO DO | TO DO |
  
 ### Business Questions for this sprint
  
