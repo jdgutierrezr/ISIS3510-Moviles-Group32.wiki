@@ -361,4 +361,6 @@ Includes the features that we already had in Sprint 2.
  
 ---
 
+Ethics Video: https://www.youtube.com/watch?v=gGY43ym0FUE
+
 [⬅️ Go to Sprint 3](Sprint-3)
