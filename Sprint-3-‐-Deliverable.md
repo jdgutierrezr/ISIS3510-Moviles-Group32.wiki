@@ -123,7 +123,12 @@ Includes the features that we already had in Sprint 2.
 | 4 | Internal analytics screen for low-use categories (BQ7) | Sprint 3 | Sharik Galviz |  Local storage, caching, background data processing |
 | 5 | Mystery Quest recommendations cache | Sprint 3 | Sharik Galviz | Caching, eventual connectivity |
 | 6 | Save Home filters with DataStore | Sprint 3 | Sharik Galviz | Local storage, reactive data streams |
-| 4 | Explore search and category filtering | Sprint 3 | Sharik Galviz | Multi-threading, debouncing |
+| 7 | Explore search and category filtering | Sprint 3 | Sharik Galviz | Multi-threading, debouncing |
+| 8 | Home / Discovery view | Sprint 2 | Sharik Galviz | MVVM, Repository, Facade, Strategy (NetworkFirst / CacheOnly), Observer |
+| 9 | Mystery Quest filters (Energy level & Radius) | Sprint 2 | Sharik Galviz | MVVM, Strategy, Observer |
+| 10 | Explore / Discover view | Sprint 2 | Sharik Galviz | MVVM, Repository, Facade, Observer |
+| 11 | Bottom tab navigation | Sprint 2 | Sharik Galviz | MVVM, Observer |
+| 12 | Main navigation integration | Sprint 2 | Sharik Galviz | MVVM, Dependency Injection, Observer |
 
 
 > iOS
