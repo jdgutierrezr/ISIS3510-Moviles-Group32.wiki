@@ -29,6 +29,10 @@ Fill only if you made changes in the functionalities of Sprint 2
 | 7 | Slow internet | After 5 seconds the screen shows "Slow connection. Showing the saved analysis while the new one loads..." and keeps the saved report on screen. | The user knows why it is taking long and is not left with a loading screen. |
 | 8 | Connection comes back on Activity Insights | The offline notice disappears and the report updates by itself. | The user does not have to refresh by hand. |
 | 9 | The app is opened without internet | Nothing changes on screen. The open is saved on the phone and sent to Supabase when the connection returns. | BQ9 needs to know when each user opened the app, and that data must not be lost. |
+| 10 | No internet when opening the BQ7 analytics screen | The screen displays the last saved analytics report, if one is available. | The user can still consult the latest available information without needing an internet connection. |
+| 11 | No internet when requesting Mystery Quest recommendations | The app displays the last available recommendations from the cache, if they exist, instead of leaving the user without results. | Recent recommendations remain available when the connection is unstable or unavailable. |
+| 12 | The user opens Home without internet or restarts the app | Home filters are restored from DataStore, including the previously selected energy level and radius. | User preferences are stored locally, so they do not need to be downloaded again every time the app opens. |
+| 13 | The user searches or changes categories in Explore | Search and category filtering are performed on the events and quests already available in the screen, without requiring a new request for each filter change. | Filtering locally avoids unnecessary network requests and keeps the interaction responsive. |
  
 ### How the app behaves in each scenario
  
