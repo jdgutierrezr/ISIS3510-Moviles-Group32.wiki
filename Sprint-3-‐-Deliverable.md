@@ -33,6 +33,9 @@ No changes were made in the functionalities of Sprint 2.
 | 17 | No internet when opening the BQ2 step response screen | It shows "We couldn't load the step times" with a "Try again" button. | The averages are calculated on the server, so the screen says it clearly instead of loading forever. |
 | 18 | No internet when opening BQ13 | The last saved BQ13 result is displayed from the local cache. | The user can still see the latest available sponsored quest opportunity without an active connection. |
 | 19 | Connection comes back on BQ13 | The result updates by itself with the new information from Supabase. | The user does not have to refresh by hand. |
+| 20 | No internet when opening Business Insights (BQ12) | The saved report appears with its date. If none exists, the screen asks the user to connect. | Business users can consult previous results after restarting the app. |
+| 21 | A BQ12 request fails while the device reports online | The saved report stays visible with an error and a retry option. | An unstable connection should not erase useful results. |
+| 22 | Connection returns on Business Insights | The visible screen refreshes automatically from Supabase. | The user receives updated rankings without refreshing manually. |
  
 ### How the app behaves in each scenario
  
@@ -125,6 +128,21 @@ No changes were made in the functionalities of Sprint 2.
 - Description of the situation. The user is viewing BQ13 while offline and the connection is restored.
 - App behavior. `NWPathMonitor` detects the connection change and BQ13 automatically requests updated information from Supabase. The new result is displayed and saved again in `NSCache` and `UserDefaults`.
 
+#### Scenario 20 - No internet when opening Business Insights (BQ12)
+
+- Description of the situation. A signed-in user opens Profile → Business Insights offline.
+- App behavior. The screen reads the account's report from NSCache or SwiftData and shows its date. Without a saved report, it asks the user to connect. Business activation requires internet.
+
+#### Scenario 21 - A BQ12 request fails while online
+
+- Description of the situation. NetworkMonitor reports a connection, but Supabase cannot be reached.
+- App behavior. The saved report remains visible with an error. The user can retry with Refresh report.
+
+#### Scenario 22 - Connection returns on Business Insights
+
+- Description of the situation. Connectivity returns while the report screen is visible.
+- App behavior. NetworkMonitor triggers a fresh request. The result replaces the cached and saved report. If a request is still running, one retry waits for it to finish.
+
 ### Diagrams
 
 1. Telemetry queue (eventual connectivity, local storage and multi-threading):
@@ -191,6 +209,24 @@ flowchart LR
     I --> J[Save to UserDefaults]
 ```
 
+5. Business Insights (BQ12): caching, storage and reconnection
+
+```mermaid
+flowchart LR
+    A[Open Business Insights] --> B[Read account report from NSCache or SwiftData]
+    B --> C{Online?}
+    C -- no --> D[Show saved report and date or no-data notice]
+    C -- yes --> E{Report under 5 minutes old?}
+    E -- yes --> F[Show cached report]
+    E -- no --> G[Check business access and fetch from Supabase]
+    D -- reconnect while visible --> G
+    F -- manual refresh --> G
+    G -- no business access --> K[Show activation form]
+    G -- success --> H[Decode in detached task]
+    H --> I[Save report and update UI on MainActor]
+    G -- network failure --> J[Keep saved report and show error]
+```
+
 ---
 
 ## 3. Features and design details
@@ -240,6 +276,7 @@ Includes the features that we already had in Sprint 2.
 | 8 | Personalized Quest Recommendations (BQ5) | Sprint 2 | Manuela Ragua | MVVM, Repository, Strategy |
 | 9 | Sponsored Quest Opportunity (BQ13) | Sprint 3 | Manuela Ragua| Local storage, caching, eventual connectivity |
 | 10 | Sponsored Quest Opportunity Notifications | Sprint 3 | Manuela Ragua| Local storage, caching |
+| 11 | Business Insights (BQ12) with business code activation and category rankings | Sprint 3 | Daniel Reales | Multi-threading, local storage, caching, eventual connectivity |
 
  
 ### Business Questions for this sprint
@@ -251,7 +288,7 @@ Includes the features that we already had in Sprint 2.
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Catalina | Type 3 | It analyzes a group of users, inactive ones, to understand how the app is used and where it fails to keep people. It compares them with active users by age range, occupation, notifications and quest history. In our data, inactive users complete fewer quests and turn off notifications more often |
 | BQ7: Which quest categories are used the least? | Sharik Galviz | Type 3 | It identifies categories selected fewer than 3 times per week on average over the last 4 complete weeks. The weekly breakdown helps identify categories with consistently low usage and supports decisions about the quest offering. |
 | BQ13: What characteristics do highly active users (5+ completed quests per month) who have not tried a sponsored quest have, and how should we notify them? | Manuela Ragua| Type 3 | It identifies highly active users who have not tried sponsored quests and provides them with a targeted sponsored quest opportunity notification. |
-| TO DO | TO DO | TO DO | TO DO |
+| BQ12: Which quest categories are most promising for sponsored quests based on user engagement? | Daniel Reales | Type 4 | Ranks categories by completed quests, then unique participants, over the last 30 days. Ties share a rank. The results guide sponsorship opportunities without predicting revenue. |
  
 ### Eventual connectivity strategies
  
@@ -269,6 +306,7 @@ Includes the features that we already had in Sprint 2.
 | Quest drop-off report (BQ8) | Cache then network, with the saved copy as fallback | The report can be read offline, with the time of the saved copy. |
 | Step response time (BQ2) | Show an error with "Try again" | The averages only exist on the server, so the user is told why it can't load. |
 | Sponsored Quest Opportunity (BQ13) | Show the last available result from the local cache when offline, then refresh automatically when the connection returns | The user can still see the latest sponsored quest opportunity without internet and receives updated information automatically when connectivity is restored. |
+| Business Insights (BQ12) | Show saved results offline and refresh when connectivity returns while the screen is visible | The report stays available with its date. Activation requires a successful backend response. |
  
 ### Local storage strategies
  
@@ -284,6 +322,7 @@ Includes the features that we already had in Sprint 2.
 | Quest drop-off report (BQ8) | JSON file `filesDir/bq8_dropoff_report.json` | The last report and the time it was saved | It is one object read and written whole. It is written to a temporary file first and then renamed, so it is never left half written. |
 | Completed quests in Profile | Room table `quest_completions` (status `completed`) | Title, points and date of each completed quest | The list can be read offline, and quest details use it to mark a quest as already completed. |
 | Sponsored Quest Opportunity | UserDefaults | The last BQ13 active-user result | The result can be recovered after restarting the app and used as an offline fallback. |
+| Business Insights (BQ12) | SwiftData with one `SavedBusinessReport` per account | Category totals, reporting period, generation date and save date | Reports survive app restarts. Logout clears saved data, and denied access removes the account report. |
  
 ### Multi-threading strategies
  
@@ -294,6 +333,7 @@ Includes the features that we already had in Sprint 2.
 | Explore search and category filtering | Kotlin Flow, `debounce(300)` and `Dispatchers.Default` | Search-query and category filtering over the events and quests already available in the screen | Debouncing avoids filtering after every keystroke, while running the filtering work on a background dispatcher keeps the UI responsive. |
 | Active Quest: proof photo | Coroutine on `Dispatchers.Default` | Compressing the photo to JPEG | Compressing on the main thread froze the screen for a moment. |
 | Active Quest: offline sync | WorkManager `CoroutineWorker` with a `Mutex` | Sending the pending actions to Supabase | It runs even if the user leaves the app, only with network, and the `Mutex` stops two syncs from sending the same action twice. |
+| Business Insights (BQ12) | `async/await` requests and `Task.detached` for JSON decoding | Report decoding runs off MainActor. Network requests suspend while waiting | The UI stays responsive. Small SwiftData operations and UI updates use MainActor. Late responses after logout or account changes are discarded. |
  
 ### Caching strategies
  
@@ -304,7 +344,16 @@ Includes the features that we already had in Sprint 2.
 | Mystery Quest recommendations | In-memory cache with a 10-minute validity period | Recommendations associated with the selected energy level and radius | Reusing valid results avoids repeated requests for the same filters. If the cache expires or the connection is unavailable, the app can use the last available recommendations as a fallback. |
 | Quest drop-off report (BQ8) | Memory copy + JSON file, valid for 30 minutes | The last BQ8 report | Going back to the screen does not call Supabase again while it is fresh. The memory copy is skipped if the phone is low on memory. |
 | Sponsored Quest Opportunity (BQ13) | NSCache | The active user and sponsored quest result | The cached result can be displayed immediately while the app obtains fresh information from Supabase. NSCache provides a fast in-memory fallback and can be cleared automatically by iOS when memory is needed. |
+| Business Insights (BQ12) | NSCache keyed by account, valid for 5 minutes | The last category engagement report | Reopening avoids repeated requests while the report is fresh. Manual refresh bypasses the cache. |
  
+### BQ12 implementation and validation
+
+Business access is activated from Profile → Business Insights with testing code `1234`, validated by Supabase. The protected `get_category_engagement` RPC returns category totals. With no completions, the screen shows an insufficient-data message.
+
+All 26 automated tests passed. Orca iPhone simulator checks against live Supabase covered activation, rankings, refresh, persistence after restart, logout and account isolation. Offline transitions were simulated through LLDB, not a physical network outage.
+
+Implementation: [iOS PR #12](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/12), [backend PR #72](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/pull/72) and [testing code PR #73](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/pull/73).
+
 ### New features created only to use a strategy
  
 | New feature | Strategy it uses | Why we created it |
