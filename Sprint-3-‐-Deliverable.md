@@ -143,7 +143,7 @@ Includes the features that we already had in Sprint 2.
 |---|---|---|---|
 | BQ1: What is the average time Home takes to show the nearby quests? | Juan David | Type 1 | It measures what the user waits for when the app opens, including the GPS. It also separates data from the network and data from the cache, to see how much the cache helps. |
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Catalina | Type 3 | It analyzes a group of users, inactive ones, to understand how the app is used and where it fails to keep people. It compares them with active users by age range, occupation, notifications and quest history. In our data, inactive users complete fewer quests and turn off notifications more often |
-| TO DO | TO DO | TO DO | TO DO |
+| BQ7: Which quest categories are used the least? | Sharik Galviz | Type 3 | It identifies categories selected fewer than 3 times per week on average over the last 4 complete weeks. The weekly breakdown helps identify categories with consistently low usage and supports decisions about the quest offering. |
 | TO DO | TO DO | TO DO | TO DO |
  
 ### Eventual connectivity strategies
