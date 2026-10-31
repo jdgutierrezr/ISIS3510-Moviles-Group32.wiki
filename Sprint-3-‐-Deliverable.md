@@ -120,9 +120,9 @@ Includes the features that we already had in Sprint 2.
 | 1 | Map view | Sprint 2 | Juan David | Eventual connectivity, local storage, caching |
 | 2 | Log in and Sign up | Sprint 2 | Juan David and Manuela | Eventual connectivity |
 | 3 | Telemetry queue and BQ1 load time screen | Sprint 3 | Juan David | Local storage, multi-threading, eventual connectivity |
-| 4 | Internal analytics screen for low-use categories (BQ7) | Sprint 3 | Sharik Galviz | TO DO |
+| 4 | Internal analytics screen for low-use categories (BQ7) | Sprint 3 | Sharik Galviz |  Local storage, caching, background data processing |
 | 5 | Mystery Quest recommendations cache | Sprint 3 | Sharik Galviz | Caching, eventual connectivity |
-| 6 | Save Home filters with DataStore | Sprint 3 | Sharik Galviz | TO DO |
+| 6 | Save Home filters with DataStore | Sprint 3 | Sharik Galviz | Local storage, reactive data streams |
 | 4 | Explore search and category filtering | Sprint 3 | Sharik Galviz | Multi-threading, debouncing |
 
 
