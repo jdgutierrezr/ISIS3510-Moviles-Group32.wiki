@@ -177,6 +177,22 @@ flowchart LR
     I --> F
 ```
 
+4. Sponsored Quest Opportunity: cache, local storage and eventual connectivity
+
+```mermaid
+flowchart LR
+    A[Sponsored Quest Opportunity] --> B{NSCache has result?}
+    B -- yes --> C[Show cached result]
+    B -- no --> D{UserDefaults has result?}
+    D -- yes --> E[Show saved result]
+    D -- no --> F[Request data from Supabase]
+    C --> G[Request fresh data from Supabase]
+    E --> G
+    G --> H[Update screen]
+    H --> I[Save to NSCache]
+    I --> J[Save to UserDefaults]
+```
+
 ---
 
 ## 3. Features and design details
@@ -226,6 +242,7 @@ Includes the features that we already had in Sprint 2.
 | 8 | Personalized Quest Recommendations (BQ5) | Sprint 2 | Manuela Ragua | MVVM, Repository, Strategy |
 | 9 | Sponsored Quest Opportunity (BQ13) | Sprint 3 | Manuela Ragua| Local storage, caching, eventual connectivity |
 | 10 | Sponsored Quest Opportunity Notifications | Sprint 3 | Manuela Ragua| Local storage, caching |
+
  
 ### Business Questions for this sprint
  
@@ -253,6 +270,7 @@ Includes the features that we already had in Sprint 2.
 | Active Quest and My Quests | Save while offline in a queue, send in order with WorkManager when the connection returns. My Quests reloads by itself when the connection returns | Quests happen where the signal is weak. The user keeps playing, nothing is lost and the offline notice goes away without refreshing by hand. |
 | Quest drop-off report (BQ8) | Cache then network, with the saved copy as fallback | The report can be read offline, with the time of the saved copy. |
 | Step response time (BQ2) | Show an error with "Try again" | The averages only exist on the server, so the user is told why it can't load. |
+| Sponsored Quest Opportunity (BQ13) | Show the last available result from the local cache when offline, then refresh automatically when the connection returns | The user can still see the latest sponsored quest opportunity without internet and receives updated information automatically when connectivity is restored. |
  
 ### Local storage strategies
  
@@ -267,6 +285,7 @@ Includes the features that we already had in Sprint 2.
 | Active Quest | Private folder `filesDir/pending_photos` | The JPEG of each proof photo waiting to be uploaded | Photos are vital data, so they never go to the public folder by themselves. We check there are 5 MB free before writing. |
 | Quest drop-off report (BQ8) | JSON file `filesDir/bq8_dropoff_report.json` | The last report and the time it was saved | It is one object read and written whole. It is written to a temporary file first and then renamed, so it is never left half written. |
 | Completed quests in Profile | Room table `quest_completions` (status `completed`) | Title, points and date of each completed quest | The list can be read offline, and quest details use it to mark a quest as already completed. |
+| Sponsored Quest Opportunity | UserDefaults | The last BQ13 active-user result | The result can be recovered after restarting the app and used as an offline fallback. |
  
 ### Multi-threading strategies
  
@@ -286,6 +305,7 @@ Includes the features that we already had in Sprint 2.
 | Activity Insights | NSCache in memory, valid for 5 minutes | The last BQ9 report | When the user goes back to the screen, the report appears at once and Supabase is not called again while it is still fresh. NSCache frees memory by itself if iOS needs it. |
 | Mystery Quest recommendations | In-memory cache with a 10-minute validity period | Recommendations associated with the selected energy level and radius | Reusing valid results avoids repeated requests for the same filters. If the cache expires or the connection is unavailable, the app can use the last available recommendations as a fallback. |
 | Quest drop-off report (BQ8) | Memory copy + JSON file, valid for 30 minutes | The last BQ8 report | Going back to the screen does not call Supabase again while it is fresh. The memory copy is skipped if the phone is low on memory. |
+| Sponsored Quest Opportunity (BQ13) | NSCache | The active user and sponsored quest result | The cached result can be displayed immediately while the app obtains fresh information from Supabase. NSCache provides a fast in-memory fallback and can be cleared automatically by iOS when memory is needed. |
  
 ### New features created only to use a strategy
  
