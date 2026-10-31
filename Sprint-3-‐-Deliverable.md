@@ -98,7 +98,7 @@ No changes were made in the functionalities of Sprint 2.
 - App behavior. `ExploreViewModel` observes the search query and selected category using Kotlin Flow. Search input is debounced for 300 milliseconds, and filtering runs on `Dispatchers.Default` using the events and quests already available. The filtered results are exposed through `ExploreUiState` and displayed by the screen. No new network request is needed for each search or category change.
 
 #### Scenario 14 - No internet while doing a quest
-<img width="480" height="1040" alt="14" src="https://github.com/user-attachments/assets/4a4ee8e3-6355-4e87-9a64-7a995544d0cb" />
+
 - Description of the situation. The user is doing a quest in airplane mode and checks a step (with or without photo), starts a quest or gives up.
 - App behavior. `QuestRepository` sees there is no connection (or there are older actions waiting) and saves the action in the Room table `pending_quest_actions`. The change is applied right away in Room, so the screen updates at once. If the step has a photo, the JPEG is saved in the app's private folder (`filesDir/pending_photos`). Then it schedules `QuestSyncWorker` with WorkManager.
 
