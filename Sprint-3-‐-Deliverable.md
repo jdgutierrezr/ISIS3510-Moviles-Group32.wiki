@@ -277,6 +277,10 @@ Includes the features that we already had in Sprint 2.
 | 9 | Sponsored Quest Opportunity (BQ13) | Sprint 3 | Manuela Ragua| Local storage, caching, eventual connectivity |
 | 10 | Sponsored Quest Opportunity Notifications | Sprint 3 | Manuela Ragua| Local storage, caching |
 | 11 | Business Insights (BQ12) with business code activation and category rankings | Sprint 3 | Daniel Reales | Multi-threading, local storage, caching, eventual connectivity |
+| 12 | Quest review screen after completion | Sprint 2 | Daniel Reales | MVVM, Observer |
+| 13 | Quest review backend integration | Sprint 2 | Daniel Reales | Supabase RPC, server validation |
+| 14 | Map with filters, nearby quests and neighborhood activity rankings (BQ11) | Sprint 2 | Daniel Reales | MVVM, Facade, GPS fallback |
+| 15 | Shared tab navigation | Sprint 2 | Catalina Villacris, Manuela Ragua and Daniel Reales | SwiftUI tab navigation |
 
  
 ### Business Questions for this sprint
