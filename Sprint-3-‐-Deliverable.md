@@ -4,13 +4,7 @@
  
 ## 1. Sprint 2 feedback
 
-Fill only if you made changes in the functionalities of Sprint 2
- 
-### Changes made after the feedback
- 
-| Feedback received | Change we made | Where to see it |
-|---|---|---|
-| TO DO | TO DO | TO DO |
+No changes were made in the functionalities of Sprint 2.
  
 ---
  
@@ -33,6 +27,11 @@ Fill only if you made changes in the functionalities of Sprint 2
 | 11 | No internet when requesting Mystery Quest recommendations | The app displays the last available recommendations from the cache, if they exist, instead of leaving the user without results. | Recent recommendations remain available when the connection is unstable or unavailable. |
 | 12 | The user opens Home without internet or restarts the app | Home filters are restored from DataStore, including the previously selected energy level and radius. | User preferences are stored locally, so they do not need to be downloaded again every time the app opens. |
 | 13 | The user searches or changes categories in Explore | Search and category filtering are performed on the events and quests already available in the screen, without requiring a new request for each filter change. | Filtering locally avoids unnecessary network requests and keeps the interaction responsive. |
+| 14 | No internet while doing a quest | Starting, checking a step or giving up still works. The step shows "Done · pending sync" and the screen shows "Pending sync · it will be sent when you're online". | Quests happen outside (parks, Monserrate) where signal is weak. Progress must not be lost. |
+| 15 | Connection comes back with quest actions waiting | My Quests reloads by itself and the offline notice goes away. The pending actions are sent in the same order they were made, and the "pending sync" labels go away. A quest finished offline moves to "Completed quests" in Profile. | The server needs the actions in order (a quest must be started before its steps are checked), and the user does not have to refresh by hand. |
+| 16 | No internet and no space for the proof photo | A "Not enough space" dialog lets the user save the photo in the public gallery, or cancel and check the step later. | We never delete or lose the photo without asking, and app data never goes to the public folder on its own. |
+| 17 | No internet when opening the BQ8 drop-off report | The last saved report appears with "Offline · saved copy from HH:mm". If nothing was saved, it shows "We couldn't load the funnel" with "Try again". | The team can still read the analysis offline. |
+| 18 | No internet when opening the BQ2 step response screen | It shows "We couldn't load the step times" with a "Try again" button. | The averages are calculated on the server, so the screen says it clearly instead of loading forever. |
  
 ### How the app behaves in each scenario
  
@@ -96,6 +95,26 @@ Fill only if you made changes in the functionalities of Sprint 2
 - Description of the situation. The user types a search query or selects a different category while browsing events and quests in Explore.
 - App behavior. `ExploreViewModel` observes the search query and selected category using Kotlin Flow. Search input is debounced for 300 milliseconds, and filtering runs on `Dispatchers.Default` using the events and quests already available. The filtered results are exposed through `ExploreUiState` and displayed by the screen. No new network request is needed for each search or category change.
 
+#### Scenario 14 - No internet while doing a quest
+- Description of the situation. The user is doing a quest in airplane mode and checks a step (with or without photo), starts a quest or gives up.
+- App behavior. `QuestRepository` sees there is no connection (or there are older actions waiting) and saves the action in the Room table `pending_quest_actions`. The change is applied right away in Room, so the screen updates at once. If the step has a photo, the JPEG is saved in the app's private folder (`filesDir/pending_photos`). Then it schedules `QuestSyncWorker` with WorkManager.
+
+#### Scenario 15 - Connection comes back with quest actions waiting
+- Description of the situation. The user turns the connection back on after doing steps offline.
+- App behavior. `ActiveQuestViewModel` listens to the connection status and reloads My Quests when it changes to online, so the offline notice goes away. WorkManager runs `QuestSyncWorker` only when there is a network (`NetworkType.CONNECTED`). `syncPending()` sends the actions one by one, oldest first, under a `Mutex`. If an action fails because of the network, the worker retries with exponential backoff, up to 8 attempts. If the server answers "Quest is not in progress", the action is treated as done. Sent actions and their photos are deleted from the phone. When the last step of a quest is sent, the server marks it as completed, so it leaves My Quests and appears in "Completed quests" in Profile.
+
+#### Scenario 16 - No internet and no space for the proof photo
+- Description of the situation. The user takes the proof photo offline but the phone has less than 5 MB free.
+- App behavior. `FilePendingPhotoStore` checks the free space before writing and fails with `NoSpace`. The screen shows the "Not enough space" dialog. "Save to gallery" stores the photo in `Pictures/Wandr` with MediaStore, and the step is not marked as done, so the user can check it again when there is internet.
+
+#### Scenario 17 - No internet when opening the BQ8 drop-off report
+- Description of the situation. A team member opens Profile → Team analytics in airplane mode.
+- App behavior. `AnalyticsRepository` first reads the report saved in `filesDir/bq8_dropoff_report.json`. If it is less than 30 minutes old it is shown without calling Supabase. If it is older, it tries the network, and when that fails it shows the saved copy with the "Offline · saved copy from HH:mm" badge.
+
+#### Scenario 18 - No internet when opening the BQ2 step response screen
+- Description of the situation. A team member opens the BQ2 screen without internet.
+- App behavior. The call to the `get_step_response_time` function fails, and the screen shows the error state with a "Try again" button that repeats the request.
+
 ### Diagrams
 
 1. Telemetry queue (eventual connectivity, local storage and multi-threading):
@@ -129,6 +148,23 @@ flowchart LR
     K --> L[Save file + NSCache<br/>update screen on main thread]
     H -- connection comes back --> I
 ```
+
+3. Offline quest actions (eventual connectivity, local storage and multi-threading):
+
+```mermaid
+flowchart LR
+    A[User starts, checks a step or gives up] --> B{Online and<br/>nothing waiting?}
+    B -- yes --> C[Send to Supabase]
+    C -- network error --> D
+    B -- no --> D[(Room: pending_quest_actions<br/>photo in filesDir)]
+    D --> E[Apply change in Room<br/>screen shows pending sync]
+    D --> F[WorkManager: QuestSyncWorker<br/>runs when there is network]
+    F --> G[Send actions in order<br/>Mutex]
+    G -- sent --> H[Delete action and photo<br/>refresh quests]
+    G -- network error --> I[Retry with backoff<br/>max 8 attempts]
+    I --> F
+```
+
 ---
 
 ## 3. Features and design details
@@ -153,6 +189,15 @@ Includes the features that we already had in Sprint 2.
 | 10 | Explore / Discover view | Sprint 2 | Sharik Galviz | MVVM, Repository, Facade, Observer |
 | 11 | Bottom tab navigation | Sprint 2 | Sharik Galviz | MVVM, Observer |
 | 12 | Main navigation integration | Sprint 2 | Sharik Galviz | MVVM, Dependency Injection, Observer |
+| 13 | Active Quest and My Quests: objectives, proof photo and give up | Sprint 2 | Manuela Galarza | Eventual connectivity, local storage, multi-threading |
+| 14 | Quest drop-off report (BQ8) | Sprint 2 | Manuela Galarza | Caching, local storage |
+| 15 | Step response time screen (BQ2) | Sprint 3 | Manuela Galarza | Eventual connectivity |
+| 16 | Offline quest actions with background sync | Sprint 3 | Manuela Galarza | Eventual connectivity, local storage, multi-threading |
+| 17 | Completed quests list in Profile | Sprint 3 | Manuela Galarza | Local storage |
+| 18 | See all quests button in Explore | Sprint 3 | Manuela Galarza | — |
+| 19 | Open quest details from the map pins and profile shortcut in Home | Sprint 3 | Manuela Galarza | — |
+| 20 | Quest details: show why a quest can't be started and mark completed quests | Sprint 3 | Manuela Galarza | — |
+| 21 | Clear message in Sign up when the email already has an account | Sprint 3 | Manuela Galarza | — |
 
 
 > iOS
@@ -171,6 +216,7 @@ Includes the features that we already had in Sprint 2.
 | BQ | Made by | Type | Brief rationale |
 |---|---|---|---|
 | BQ1: What is the average time Home takes to show the nearby quests? | Juan David | Type 1 | It measures what the user waits for when the app opens, including the GPS. It also separates data from the network and data from the cache, to see how much the cache helps. |
+| BQ2: Which quest step has the highest average response time? | Manuela Galarza | Type 1 | It measures how long the app takes to answer when the user checks a step, including the photo upload. Each check is saved as a `quest_step_response` measurement with the quest, the step and if it had a photo. The screen shows the slowest step first, so we know which step makes users wait the most. |
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Catalina | Type 3 | It analyzes a group of users, inactive ones, to understand how the app is used and where it fails to keep people. It compares them with active users by age range, occupation, notifications and quest history. In our data, inactive users complete fewer quests and turn off notifications more often |
 | BQ7: Which quest categories are used the least? | Sharik Galviz | Type 3 | It identifies categories selected fewer than 3 times per week on average over the last 4 complete weeks. The weekly breakdown helps identify categories with consistently low usage and supports decisions about the quest offering. |
 | TO DO | TO DO | TO DO | TO DO |
@@ -187,6 +233,9 @@ Includes the features that we already had in Sprint 2.
 | About you | Check the connection before saving | The user gets "You're offline. Your answers were not saved" right away, instead of thinking the answers were saved. |
 | Internal analytics (BQ7) | Show the last locally saved report when offline | The user can still consult the latest available category-usage analysis without an internet connection. A new report requires the necessary data to be available. |
 | Mystery Quest recommendations | Use the last available recommendations as a fallback when the connection is unavailable | The user can still see previously obtained recommendations instead of an empty screen. The fallback is limited to recommendations available in the in-memory cache. |
+| Active Quest and My Quests | Save while offline in a queue, send in order with WorkManager when the connection returns. My Quests reloads by itself when the connection returns | Quests happen where the signal is weak. The user keeps playing, nothing is lost and the offline notice goes away without refreshing by hand. |
+| Quest drop-off report (BQ8) | Cache then network, with the saved copy as fallback | The report can be read offline, with the time of the saved copy. |
+| Step response time (BQ2) | Show an error with "Try again" | The averages only exist on the server, so the user is told why it can't load. |
  
 ### Local storage strategies
  
@@ -197,6 +246,10 @@ Includes the features that we already had in Sprint 2.
 | App open tracking | UserDefaults (key `pendingAppOpen`) | A true/false flag that says an app open is waiting to be sent | It is a small value, so a key-value store is enough, and it survives if the app is closed before the connection returns. |
 | Internal analytics (BQ7) | Local JSON file | The last BQ7 report, containing aggregated category usage information | The report can be displayed offline and remains available after closing and reopening the app. |
 | Home filters | Preferences DataStore (`home_preferences`) | The selected energy level (`energy_level`) and search radius (`radius_km`) | User preferences persist across app restarts, so users do not have to configure their filters every time they open Home. |
+| Active Quest | Room table `pending_quest_actions` | One row per action: type (start, complete, abandon), quest, step, photo file name, time and attempts | Actions wait on the phone in order until they can be sent, even if the app is closed. |
+| Active Quest | Private folder `filesDir/pending_photos` | The JPEG of each proof photo waiting to be uploaded | Photos are vital data, so they never go to the public folder by themselves. We check there are 5 MB free before writing. |
+| Quest drop-off report (BQ8) | JSON file `filesDir/bq8_dropoff_report.json` | The last report and the time it was saved | It is one object read and written whole. It is written to a temporary file first and then renamed, so it is never left half written. |
+| Completed quests in Profile | Room table `quest_completions` (status `completed`) | Title, points and date of each completed quest | The list can be read offline, and quest details use it to mark a quest as already completed. |
  
 ### Multi-threading strategies
  
@@ -205,6 +258,8 @@ Includes the features that we already had in Sprint 2.
 | Telemetry | Kotlin coroutines on `Dispatchers.IO`, launched in the application scope, with a `Mutex` | Saving each measurement in Room and uploading the pending ones in batches of 50 | `record` does not wait, so measuring never slows the screen. The `Mutex` stops two uploads from sending the same rows twice. The application scope lets the upload finish even if the user leaves the screen. |
 | Activity Insights | Swift `async let` for the requests and GCD (`DispatchQueue.global(qos: .userInitiated)`) for the calculation, then `DispatchQueue.main` to update the UI | The 3 Supabase requests (profiles, last opens, quest history) run at the same time. Combining all users into the report and saving the file run in a background thread | The 3 requests do not depend on each other, so running them together makes the screen load faster. The calculation goes through every user, so doing it off the main thread keeps the screen from freezing. |
 | Explore search and category filtering | Kotlin Flow, `debounce(300)` and `Dispatchers.Default` | Search-query and category filtering over the events and quests already available in the screen | Debouncing avoids filtering after every keystroke, while running the filtering work on a background dispatcher keeps the UI responsive. |
+| Active Quest: proof photo | Coroutine on `Dispatchers.Default` | Compressing the photo to JPEG | Compressing on the main thread froze the screen for a moment. |
+| Active Quest: offline sync | WorkManager `CoroutineWorker` with a `Mutex` | Sending the pending actions to Supabase | It runs even if the user leaves the app, only with network, and the `Mutex` stops two syncs from sending the same action twice. |
  
 ### Caching strategies
  
@@ -213,6 +268,7 @@ Includes the features that we already had in Sprint 2.
 | Home and Map: nearby quests | Room as the single source of truth, with `FetchStrategy` | Nearby quests and their tags | The screen always reads from Room, so it shows the same with or without internet. The result tells if the data is saved, and BQ1 stores it as `from_cache`. |
 | Activity Insights | NSCache in memory, valid for 5 minutes | The last BQ9 report | When the user goes back to the screen, the report appears at once and Supabase is not called again while it is still fresh. NSCache frees memory by itself if iOS needs it. |
 | Mystery Quest recommendations | In-memory cache with a 10-minute validity period | Recommendations associated with the selected energy level and radius | Reusing valid results avoids repeated requests for the same filters. If the cache expires or the connection is unavailable, the app can use the last available recommendations as a fallback. |
+| Quest drop-off report (BQ8) | Memory copy + JSON file, valid for 30 minutes | The last BQ8 report | Going back to the screen does not call Supabase again while it is fresh. The memory copy is skipped if the phone is low on memory. |
  
 ### New features created only to use a strategy
  
@@ -221,6 +277,7 @@ Includes the features that we already had in Sprint 2.
 | Telemetry queue | Local storage, multi-threading, eventual connectivity | No Sprint 2 feature measured performance. We needed it to answer BQ1 (and BQ2) and to use these three strategies in a real case. |
 | BQ1 load time screen | Eventual connectivity | The app cannot read the telemetry table (security rules), so this internal screen asks the server for the average. Offline it shows "Try again". |
 | App open tracking | Local storage, eventual connectivity | No Sprint 2 feature saved when users open the app. We needed it for BQ9, and it uses UserDefaults to keep opens made without internet until they can be sent. |
+| Step response time screen (BQ2) | Eventual connectivity | The app cannot read the telemetry table (security rules), so this internal screen asks the server for the averages with `get_step_response_time`. Offline it shows "Try again". |
  
 ---
 
