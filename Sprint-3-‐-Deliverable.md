@@ -98,31 +98,30 @@ No changes were made in the functionalities of Sprint 2.
 - App behavior. `ExploreViewModel` observes the search query and selected category using Kotlin Flow. Search input is debounced for 300 milliseconds, and filtering runs on `Dispatchers.Default` using the events and quests already available. The filtered results are exposed through `ExploreUiState` and displayed by the screen. No new network request is needed for each search or category change.
 
 #### Scenario 14 - No internet while doing a quest
+<img width="480" height="1040" alt="14" src="https://github.com/user-attachments/assets/4a4ee8e3-6355-4e87-9a64-7a995544d0cb" />
 - Description of the situation. The user is doing a quest in airplane mode and checks a step (with or without photo), starts a quest or gives up.
 - App behavior. `QuestRepository` sees there is no connection (or there are older actions waiting) and saves the action in the Room table `pending_quest_actions`. The change is applied right away in Room, so the screen updates at once. If the step has a photo, the JPEG is saved in the app's private folder (`filesDir/pending_photos`). Then it schedules `QuestSyncWorker` with WorkManager.
 
 #### Scenario 15 - Connection comes back with quest actions waiting
+
 - Description of the situation. The user turns the connection back on after doing steps offline.
 - App behavior. `ActiveQuestViewModel` listens to the connection status and reloads My Quests when it changes to online, so the offline notice goes away. WorkManager runs `QuestSyncWorker` only when there is a network (`NetworkType.CONNECTED`). `syncPending()` sends the actions one by one, oldest first, under a `Mutex`. If an action fails because of the network, the worker retries with exponential backoff, up to 8 attempts. If the server answers "Quest is not in progress", the action is treated as done. Sent actions and their photos are deleted from the phone. When the last step of a quest is sent, the server marks it as completed, so it leaves My Quests and appears in "Completed quests" in Profile.
 
-#### Scenario 16 - No internet and no space for the proof photo
-- Description of the situation. The user takes the proof photo offline but the phone has less than 5 MB free.
-- App behavior. `FilePendingPhotoStore` checks the free space before writing and fails with `NoSpace`. The screen shows the "Not enough space" dialog. "Save to gallery" stores the photo in `Pictures/Wandr` with MediaStore, and the step is not marked as done, so the user can check it again when there is internet.
+#### Scenario 16 - No internet when opening the BQ8 drop-off report
 
-#### Scenario 17 - No internet when opening the BQ8 drop-off report
 - Description of the situation. A team member opens Profile → Team analytics in airplane mode.
 - App behavior. `AnalyticsRepository` first reads the report saved in `filesDir/bq8_dropoff_report.json`. If it is less than 30 minutes old it is shown without calling Supabase. If it is older, it tries the network, and when that fails it shows the saved copy with the "Offline · saved copy from HH:mm" badge.
 
-#### Scenario 18 - No internet when opening the BQ2 step response screen
+#### Scenario 17 - No internet when opening the BQ2 step response screen
 - Description of the situation. A team member opens the BQ2 screen without internet.
 - App behavior. The call to the `get_step_response_time` function fails, and the screen shows the error state with a "Try again" button that repeats the request.
 
-#### Scenario 19 - No internet when opening the Sponsored Quest Opportunity (BQ13)
+#### Scenario 18 - No internet when opening the Sponsored Quest Opportunity (BQ13)
 
 - Description of the situation. The user opens BQ13 while the device has no internet connection.
 - App behavior. The app first checks the in-memory `NSCache`. If no result is available, it checks `UserDefaults` and displays the last saved BQ13 result.
 
-#### Scenario 20 - Connection comes back while viewing the Sponsored Quest Opportunity (BQ13)
+#### Scenario 19 - Connection comes back while viewing the Sponsored Quest Opportunity (BQ13)
 
 - Description of the situation. The user is viewing BQ13 while offline and the connection is restored.
 - App behavior. `NWPathMonitor` detects the connection change and BQ13 automatically requests updated information from Supabase. The new result is displayed and saved again in `NSCache` and `UserDefaults`.
