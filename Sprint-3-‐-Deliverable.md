@@ -25,7 +25,10 @@ Fill only if you made changes in the functionalities of Sprint 2
 | 3 | The request fails even though the phone says it is online | Home and Map still show the last saved quests with the "Offline · showing saved data" notice. If nothing was saved yet, they show an error message. | An unstable connection should not leave the screen empty when we already have data. |
 | 4 | Connection comes back | The Map reloads by itself and the saved data notice goes away. Pending measurements are uploaded in the background. | The user does not have to refresh by hand, and nothing is lost. |
 | 5 | The user leaves the app with measurements waiting | If there is a connection and a session, the waiting measurements are sent in the background. If not, they stay saved on the phone. Nothing changes on screen. | Leaving the app is a good moment to send them because the user is not waiting for anything. |
-| 6 | TO DO | TO DO | TO DO |
+| 6 | No internet when opening Activity Insights | The last saved report appears with the notice "You're offline. Showing the analysis saved on [date]". If nothing was saved yet, it says that the report will load when there is internet. | The user can still read the analysis, and the screen never stays loading forever. |
+| 7 | Slow internet | After 5 seconds the screen shows "Slow connection. Showing the saved analysis while the new one loads..." and keeps the saved report on screen. | The user knows why it is taking long and is not left with a loading screen. |
+| 8 | Connection comes back on Activity Insights | The offline notice disappears and the report updates by itself. | The user does not have to refresh by hand. |
+| 9 | The app is opened without internet | Nothing changes on screen. The open is saved on the phone and sent to Supabase when the connection returns. | BQ9 needs to know when each user opened the app, and that data must not be lost. |
  
 ### How the app behaves in each scenario
  
@@ -49,9 +52,25 @@ Fill only if you made changes in the functionalities of Sprint 2
 - Description of the situation. The user opened Home a few times and then sends the app to the background.
 - App behavior. The pending measurements are sent in batches of 50 on a background thread, only if there is a connection and a session. Otherwise they stay in Room until the connection returns.
 
-#### Scenario 6 - TODO
-- Description of the situation. 
-- App behavior.
+#### Scenario 6 - No internet when opening Activity Insights
+
+* Description of the situation: The iPhone is in airplane mode and the user opens Profile → Activity insights.
+* App behavior: `NetworkMonitor` (NWPathMonitor) reports that there is no connection, so the app does not call Supabase. The screen shows the report kept in the cache (NSCache) or, if the app was closed, the one saved in a file on the phone, together with the offline notice and the date of that report. If there is no saved report yet, it shows a message saying that the analysis will load when the internet returns.
+
+#### Scenario 7 - Slow internet
+
+* Description of the situation: The phone has a connection, but Supabase takes a long time to answer (weak signal). We tested it with Network Link Conditioner.
+* App behavior: The saved report stays on screen while the new one loads. If the answer takes more than 5 seconds, the screen shows "Slow connection. Showing the saved analysis while the new one loads...". If the request fails, it shows "Could not update the analysis. Pull down to try again." and keeps the saved report.
+
+#### Scenario 8 - Connection comes back on Activity Insights
+
+* Description of the situation: The user had Activity Insights open in airplane mode and turns the connection back on.
+* App behavior: `NetworkMonitor` publishes the change and the ViewModel calls `loadFromNetwork()` by itself. When the new report arrives, the notice disappears and the report is saved again in the cache and in the file.
+
+#### Scenario 9 - The app is opened without internet
+
+* Description of the situation: A logged-in user opens Wandr in airplane mode.
+* App behavior: `AppOpenTracker` cannot call `touch_last_opened`, so it saves a pending flag in UserDefaults. When `NetworkMonitor` reports that the connection is back, `RootView` calls `sendPendingOpen()` and the open is saved in `users.last_opened_at`.
  
 ### Diagrams
 
@@ -67,9 +86,27 @@ flowchart LR
     F -->|sent| G[Delete sent rows from Room]
     C -->|offline| B
 ```
- 
+
+2. Activity Insights: cache, local storage, multi-threading and eventual connectivity
+
+```mermaid
+flowchart LR
+    A[User opens Activity insights] --> B{NSCache has a report<br/>from the last 5 min?}
+    B -- yes --> C[Show cached report]
+    B -- no --> D{File saved<br/>on the phone?}
+    D -- yes --> E[Show saved report]
+    D -- no --> F[Empty screen with message]
+    E --> G{Internet?}
+    F --> G
+    G -- no --> H[Offline notice<br/>with report date]
+    G -- yes --> I[3 Supabase requests at the same time<br/>async let]
+    I -- more than 5 s --> J[Slow connection notice]
+    I --> K[Calculate report<br/>DispatchQueue.global]
+    K --> L[Save file + NSCache<br/>update screen on main thread]
+    H -- connection comes back --> I
+```
 ---
- 
+
 ## 3. Features and design details
  
 ### Features delivered in this sprint
@@ -90,14 +127,19 @@ Includes the features that we already had in Sprint 2.
 
 | # | Feature | Sprint it was built | Owner | Strategies used |
 |---|---|---|---|---|
-| 1 | TO DO | Sprint 3 | TO DO | TO DO |
+| 1 | Profile: streak, level, weekly quests and achievements | Sprint 2 | Catalina | — |
+| 2 | Active quest: objectives, proof photo, arrival detection and give up | Sprint 2 | Catalina | — |
+| 3 | Log in, Sign up with email code and Log out | Sprint 3 | Catalina | — |
+| 4 | Activity Insights (BQ9) | Sprint 3 | Catalina | Multi-threading, local storage, caching, eventual connectivity |
+| 5 | App open tracking | Sprint 3 | Catalina | Local storage, eventual connectivity |
+| 6 | About you form and profile completion card | Sprint 3 | Catalina | Eventual connectivity |
  
 ### Business Questions for this sprint
  
 | BQ | Made by | Type | Brief rationale |
 |---|---|---|---|
 | BQ1: What is the average time Home takes to show the nearby quests? | Juan David | Type 1 | It measures what the user waits for when the app opens, including the GPS. It also separates data from the network and data from the cache, to see how much the cache helps. |
-| TO DO | TO DO | TO DO | TO DO |
+| BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Catalina | Type 3 | It analyzes a group of users, inactive ones, to understand how the app is used and where it fails to keep people. It compares them with active users by age range, occupation, notifications and quest history. In our data, inactive users complete fewer quests and turn off notifications more often |
 | TO DO | TO DO | TO DO | TO DO |
 | TO DO | TO DO | TO DO | TO DO |
  
@@ -108,28 +150,31 @@ Includes the features that we already had in Sprint 2.
 | Telemetry | Save while offline, send when the connection returns or the app goes to the background | Measurements must not be lost and must not block the user. |
 | Map | Reload by itself when the connection returns | The user sees fresh data without refreshing by hand. |
 | Log in and Sign up | Check the connection before sending | The user gets "No internet connection" at once, instead of waiting for the request to fail. |
-| TO DO | TO DO | TO DO |
+| Activity Insights | Cache then network: show the cached or saved report first, then update it from Supabase. Reload by itself when the connection returns | The user always sees an analysis, even offline, and gets the new one without refreshing by hand. |
+| App open tracking | Save while offline, send when the connection returns | If the open is lost, BQ9 would count an active user as inactive. |
+| About you | Check the connection before saving | The user gets "You're offline. Your answers were not saved" right away, instead of thinking the answers were saved. |
  
 ### Local storage strategies
  
 | Feature | Strategy | What we store | Why it makes sense here |
 |---|---|---|---|
 | Telemetry | Room table `telemetry_events` | One row per measurement: name, duration, success, metadata (JSON) and time | Measurements wait on the phone until they can be sent. The migration only creates the table, so the cache is not deleted when the app updates. |
-| TO DO | TO DO | TO DO | TO DO |
+| Activity Insights | JSON file in the Documents folder (FileManager) | The last BQ9 report: totals, most common values, percentages and date | The report can be shown without internet and after closing the app. A file fits because it is one structured object that is read and written whole. |
+| App open tracking | UserDefaults (key `pendingAppOpen`) | A true/false flag that says an app open is waiting to be sent | It is a small value, so a key-value store is enough, and it survives if the app is closed before the connection returns. |
  
 ### Multi-threading strategies
  
 | Feature | Strategy | What runs off the main thread | Why it makes sense here |
 |---|---|---|---|
 | Telemetry | Kotlin coroutines on `Dispatchers.IO`, launched in the application scope, with a `Mutex` | Saving each measurement in Room and uploading the pending ones in batches of 50 | `record` does not wait, so measuring never slows the screen. The `Mutex` stops two uploads from sending the same rows twice. The application scope lets the upload finish even if the user leaves the screen. |
-| TO DO | TO DO | TO DO | TO DO |
+| Activity Insights | Swift `async let` for the requests and GCD (`DispatchQueue.global(qos: .userInitiated)`) for the calculation, then `DispatchQueue.main` to update the UI | The 3 Supabase requests (profiles, last opens, quest history) run at the same time. Combining all users into the report and saving the file run in a background thread | The 3 requests do not depend on each other, so running them together makes the screen load faster. The calculation goes through every user, so doing it off the main thread keeps the screen from freezing. |
  
 ### Caching strategies
  
 | Feature | Strategy | What we cache | Why it makes sense here |
 |---|---|---|---|
 | Home and Map: nearby quests | Room as the single source of truth, with `FetchStrategy` | Nearby quests and their tags | The screen always reads from Room, so it shows the same with or without internet. The result tells if the data is saved, and BQ1 stores it as `from_cache`. |
-| TO DO | TO DO | TO DO | TO DO |
+| Activity Insights | NSCache in memory, valid for 5 minutes | The last BQ9 report | When the user goes back to the screen, the report appears at once and Supabase is not called again while it is still fresh. NSCache frees memory by itself if iOS needs it. |
  
 ### New features created only to use a strategy
  
@@ -137,7 +182,7 @@ Includes the features that we already had in Sprint 2.
 |---|---|---|
 | Telemetry queue | Local storage, multi-threading, eventual connectivity | No Sprint 2 feature measured performance. We needed it to answer BQ1 (and BQ2) and to use these three strategies in a real case. |
 | BQ1 load time screen | Eventual connectivity | The app cannot read the telemetry table (security rules), so this internal screen asks the server for the average. Offline it shows "Try again". |
-| TO DO | TO DO | TO DO |
+| App open tracking | Local storage, eventual connectivity | No Sprint 2 feature saved when users open the app. We needed it for BQ9, and it uses UserDefaults to keep opens made without internet until they can be sent. |
  
 ---
 
