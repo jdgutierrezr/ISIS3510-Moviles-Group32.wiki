@@ -346,14 +346,6 @@ Includes the features that we already had in Sprint 2.
 | Sponsored Quest Opportunity (BQ13) | NSCache | The active user and sponsored quest result | The cached result can be displayed immediately while the app obtains fresh information from Supabase. NSCache provides a fast in-memory fallback and can be cleared automatically by iOS when memory is needed. |
 | Business Insights (BQ12) | NSCache keyed by account, valid for 5 minutes | The last category engagement report | Reopening avoids repeated requests while the report is fresh. Manual refresh bypasses the cache. |
  
-### BQ12 implementation and validation
-
-Business access is activated from Profile → Business Insights with testing code `1234`, validated by Supabase. The protected `get_category_engagement` RPC returns category totals. With no completions, the screen shows an insufficient-data message.
-
-All 26 automated tests passed. Orca iPhone simulator checks against live Supabase covered activation, rankings, refresh, persistence after restart, logout and account isolation. Offline transitions were simulated through LLDB, not a physical network outage.
-
-Implementation: [iOS PR #12](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/12), [backend PR #72](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/pull/72) and [testing code PR #73](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/pull/73).
-
 ### New features created only to use a strategy
  
 | New feature | Strategy it uses | Why we created it |
