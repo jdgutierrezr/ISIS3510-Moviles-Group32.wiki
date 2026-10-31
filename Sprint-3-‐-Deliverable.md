@@ -185,6 +185,8 @@ Includes the features that we already had in Sprint 2.
 | Activity Insights | Cache then network: show the cached or saved report first, then update it from Supabase. Reload by itself when the connection returns | The user always sees an analysis, even offline, and gets the new one without refreshing by hand. |
 | App open tracking | Save while offline, send when the connection returns | If the open is lost, BQ9 would count an active user as inactive. |
 | About you | Check the connection before saving | The user gets "You're offline. Your answers were not saved" right away, instead of thinking the answers were saved. |
+| Internal analytics (BQ7) | Show the last locally saved report when offline | The user can still consult the latest available category-usage analysis without an internet connection. A new report requires the necessary data to be available. |
+| Mystery Quest recommendations | Use the last available recommendations as a fallback when the connection is unavailable | The user can still see previously obtained recommendations instead of an empty screen. The fallback is limited to recommendations available in the in-memory cache. |
  
 ### Local storage strategies
  
@@ -193,6 +195,8 @@ Includes the features that we already had in Sprint 2.
 | Telemetry | Room table `telemetry_events` | One row per measurement: name, duration, success, metadata (JSON) and time | Measurements wait on the phone until they can be sent. The migration only creates the table, so the cache is not deleted when the app updates. |
 | Activity Insights | JSON file in the Documents folder (FileManager) | The last BQ9 report: totals, most common values, percentages and date | The report can be shown without internet and after closing the app. A file fits because it is one structured object that is read and written whole. |
 | App open tracking | UserDefaults (key `pendingAppOpen`) | A true/false flag that says an app open is waiting to be sent | It is a small value, so a key-value store is enough, and it survives if the app is closed before the connection returns. |
+| Internal analytics (BQ7) | Local JSON file | The last BQ7 report, containing aggregated category usage information | The report can be displayed offline and remains available after closing and reopening the app. |
+| Home filters | Preferences DataStore (`home_preferences`) | The selected energy level (`energy_level`) and search radius (`radius_km`) | User preferences persist across app restarts, so users do not have to configure their filters every time they open Home. |
  
 ### Multi-threading strategies
  
@@ -200,6 +204,7 @@ Includes the features that we already had in Sprint 2.
 |---|---|---|---|
 | Telemetry | Kotlin coroutines on `Dispatchers.IO`, launched in the application scope, with a `Mutex` | Saving each measurement in Room and uploading the pending ones in batches of 50 | `record` does not wait, so measuring never slows the screen. The `Mutex` stops two uploads from sending the same rows twice. The application scope lets the upload finish even if the user leaves the screen. |
 | Activity Insights | Swift `async let` for the requests and GCD (`DispatchQueue.global(qos: .userInitiated)`) for the calculation, then `DispatchQueue.main` to update the UI | The 3 Supabase requests (profiles, last opens, quest history) run at the same time. Combining all users into the report and saving the file run in a background thread | The 3 requests do not depend on each other, so running them together makes the screen load faster. The calculation goes through every user, so doing it off the main thread keeps the screen from freezing. |
+| Explore search and category filtering | Kotlin Flow, `debounce(300)` and `Dispatchers.Default` | Search-query and category filtering over the events and quests already available in the screen | Debouncing avoids filtering after every keystroke, while running the filtering work on a background dispatcher keeps the UI responsive. |
  
 ### Caching strategies
  
@@ -207,6 +212,7 @@ Includes the features that we already had in Sprint 2.
 |---|---|---|---|
 | Home and Map: nearby quests | Room as the single source of truth, with `FetchStrategy` | Nearby quests and their tags | The screen always reads from Room, so it shows the same with or without internet. The result tells if the data is saved, and BQ1 stores it as `from_cache`. |
 | Activity Insights | NSCache in memory, valid for 5 minutes | The last BQ9 report | When the user goes back to the screen, the report appears at once and Supabase is not called again while it is still fresh. NSCache frees memory by itself if iOS needs it. |
+| Mystery Quest recommendations | In-memory cache with a 10-minute validity period | Recommendations associated with the selected energy level and radius | Reusing valid results avoids repeated requests for the same filters. If the cache expires or the connection is unavailable, the app can use the last available recommendations as a fallback. |
  
 ### New features created only to use a strategy
  
