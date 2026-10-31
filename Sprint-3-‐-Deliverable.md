@@ -76,6 +76,26 @@ Fill only if you made changes in the functionalities of Sprint 2
 * Description of the situation: A logged-in user opens Wandr in airplane mode.
 * App behavior: `AppOpenTracker` cannot call `touch_last_opened`, so it saves a pending flag in UserDefaults. When `NetworkMonitor` reports that the connection is back, `RootView` calls `sendPendingOpen()` and the open is saved in `users.last_opened_at`.
  
+#### Scenario 10 - No internet when opening the BQ7 analytics screen
+
+- Description of the situation. The user opens the internal analytics screen for low-use quest categories while the device has no internet connection.
+- App behavior. The screen displays the last BQ7 report saved locally as a JSON file, if one is available. The report contains aggregated category usage information from the last 4 complete weeks. If no report has been saved yet, the screen cannot retrieve new analytics until the connection returns.
+
+#### Scenario 11 - The user requests Mystery Quest recommendations without an available connection
+
+- Description of the situation. The user requests Mystery Quest recommendations while offline or while the connection to Supabase is unavailable.
+- App behavior. The app checks the recommendations cache using the selected energy level and radius. If a valid cached result exists, it displays those recommendations instead of making a network request. If the cache has expired, the app can reuse the last available recommendations as a fallback.
+
+#### Scenario 12 - The user closes and reopens the app after changing Home filters
+
+- Description of the situation. The user changes the energy level or search radius in Home, closes the app and opens it again later.
+- App behavior. `HomePreferencesRepository` reads the saved values from Preferences DataStore through a `Flow`. `HomeViewModel` restores the previously selected energy level and radius before loading nearby quests. If the user has never changed the filters, the default values are used: `balanced` energy and a 3 km radius.
+
+#### Scenario 13 - The user searches or changes categories in Explore
+
+- Description of the situation. The user types a search query or selects a different category while browsing events and quests in Explore.
+- App behavior. `ExploreViewModel` observes the search query and selected category using Kotlin Flow. Search input is debounced for 300 milliseconds, and filtering runs on `Dispatchers.Default` using the events and quests already available. The filtered results are exposed through `ExploreUiState` and displayed by the screen. No new network request is needed for each search or category change.
+
 ### Diagrams
 
 1. Telemetry queue (eventual connectivity, local storage and multi-threading):
