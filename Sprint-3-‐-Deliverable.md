@@ -32,6 +32,8 @@ No changes were made in the functionalities of Sprint 2.
 | 16 | No internet and no space for the proof photo | A "Not enough space" dialog lets the user save the photo in the public gallery, or cancel and check the step later. | We never delete or lose the photo without asking, and app data never goes to the public folder on its own. |
 | 17 | No internet when opening the BQ8 drop-off report | The last saved report appears with "Offline · saved copy from HH:mm". If nothing was saved, it shows "We couldn't load the funnel" with "Try again". | The team can still read the analysis offline. |
 | 18 | No internet when opening the BQ2 step response screen | It shows "We couldn't load the step times" with a "Try again" button. | The averages are calculated on the server, so the screen says it clearly instead of loading forever. |
+| 19 | No internet when opening BQ13 | The last saved BQ13 result is displayed from the local cache. | The user can still see the latest available sponsored quest opportunity without an active connection. |
+| 20 | Connection comes back on BQ13 | BQ13 automatically reloads the information from Supabase and updates the cached result. | The user gets updated information without having to refresh manually. |
  
 ### How the app behaves in each scenario
  
@@ -114,6 +116,16 @@ No changes were made in the functionalities of Sprint 2.
 #### Scenario 18 - No internet when opening the BQ2 step response screen
 - Description of the situation. A team member opens the BQ2 screen without internet.
 - App behavior. The call to the `get_step_response_time` function fails, and the screen shows the error state with a "Try again" button that repeats the request.
+
+#### Scenario 19 - No internet when opening the Sponsored Quest Opportunity (BQ13)
+
+- Description of the situation. The user opens BQ13 while the device has no internet connection.
+- App behavior. The app first checks the in-memory `NSCache`. If no result is available, it checks `UserDefaults` and displays the last saved BQ13 result.
+
+#### Scenario 20 - Connection comes back while viewing the Sponsored Quest Opportunity (BQ13)
+
+- Description of the situation. The user is viewing BQ13 while offline and the connection is restored.
+- App behavior. `NWPathMonitor` detects the connection change and BQ13 automatically requests updated information from Supabase. The new result is displayed and saved again in `NSCache` and `UserDefaults`.
 
 ### Diagrams
 
@@ -210,6 +222,10 @@ Includes the features that we already had in Sprint 2.
 | 4 | Activity Insights (BQ9) | Sprint 3 | Catalina | Multi-threading, local storage, caching, eventual connectivity |
 | 5 | App open tracking | Sprint 3 | Catalina | Local storage, eventual connectivity |
 | 6 | About you form and profile completion card | Sprint 3 | Catalina | Eventual connectivity |
+| 7 | Home / Discovery navigation, filters & quest and events details| Sprint 2 | Manuela Ragua| MVVM, Repository |
+| 8 | Personalized Quest Recommendations (BQ5) | Sprint 2 | Manuela Ragua | MVVM, Repository, Strategy |
+| 9 | Sponsored Quest Opportunity (BQ13) | Sprint 3 | Manuela Ragua| Local storage, caching, eventual connectivity |
+| 10 | Sponsored Quest Opportunity Notifications | Sprint 3 | Manuela Ragua| Local storage, caching |
  
 ### Business Questions for this sprint
  
@@ -219,6 +235,7 @@ Includes the features that we already had in Sprint 2.
 | BQ2: Which quest step has the highest average response time? | Manuela Galarza | Type 1 | It measures how long the app takes to answer when the user checks a step, including the photo upload. Each check is saved as a `quest_step_response` measurement with the quest, the step and if it had a photo. The screen shows the slowest step first, so we know which step makes users wait the most. |
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Catalina | Type 3 | It analyzes a group of users, inactive ones, to understand how the app is used and where it fails to keep people. It compares them with active users by age range, occupation, notifications and quest history. In our data, inactive users complete fewer quests and turn off notifications more often |
 | BQ7: Which quest categories are used the least? | Sharik Galviz | Type 3 | It identifies categories selected fewer than 3 times per week on average over the last 4 complete weeks. The weekly breakdown helps identify categories with consistently low usage and supports decisions about the quest offering. |
+| BQ13: What characteristics do highly active users (5+ completed quests per month) who have not tried a sponsored quest have, and how should we notify them? | Manuela Ragua| Type 3 | It identifies highly active users who have not tried sponsored quests and provides them with a targeted sponsored quest opportunity notification. |
 | TO DO | TO DO | TO DO | TO DO |
  
 ### Eventual connectivity strategies
