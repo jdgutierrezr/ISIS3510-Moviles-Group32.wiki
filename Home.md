@@ -46,4 +46,4 @@ The project is organized into **4 Sprints**, and each one has **4 Micro Sprints 
 ### 🚀 Sprint 4
 | Micro Sprint | Description | Page |
 |---|---|---|
-| Sprint 4 | Deliverable |[Sprint 3](Sprint-3-‐-Deliverable) |
+| Sprint 4 | Deliverable |[Sprint 4](Sprint-4-‐-Deliverable) |
