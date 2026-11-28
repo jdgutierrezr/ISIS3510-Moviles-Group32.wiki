@@ -87,6 +87,14 @@ When a user finishes a quest step that requires a photo, the app froze for a mom
 
 Describe the performance before implementing the optimization.
 
+* **iOS – Catalina Villacris**
+
+Before the change, the proof photo was processed on the **main thread**: `ActiveQuestService` runs on the main actor and called `UIImage(data:)!.jpegData(compressionQuality: 0.7)` on the full 12 MP photo.
+
+- **XCTest (`testMO1_before_fullSizeEncodingOnMainThread`, 12 MP photo, average of 10 runs):** [X] ms of processing, with a memory peak of [X] MB, because the whole 4032 × 3024 image is decoded.
+- **Uploaded file:** [X] KB per photo.
+- **Instruments (Time Profiler + Hangs, real photo from the camera):** `jpegData` and the JPEG decoding appear on the Main Thread for [X] ms, and the Hangs lane marks a hang at the moment the photo is submitted.
+
 [PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
 
 ### 3.4 Optimization Implemented
