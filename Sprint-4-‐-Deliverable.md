@@ -29,6 +29,8 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 |---|---|---|
 | A regular user should not have access to the Business Question views. | Moved the Business Question reports to a Developer view protected with a password. | Completed |
 | The no connection messages should be more highlighted and visible. | Added a yellow notice with a border and an offline icon to My Stats and Inactive users (BQ9). | Completed |
+| Eventual connectivity scenarios needed screenshots. | Added screenshots to the Android scenarios of Sprint 3 and to the new Photo journal scenarios (offline notice, photos not saved on the phone, reconnecting). | Completed |
+| PR titles and descriptions were not informative enough. | Every PR now has a title that says what changes, a description with what / how / testing, and closes its issue. | Completed |
 
 ---
 
@@ -66,6 +68,12 @@ The Map shows nearby quests around the user, so finding a plan takes little effo
 
 For the business side, BQ9 shows who stops using the app. In our current data (partly sample data), 13 of 19 users are inactive. 46% of them never finished a quest, compared with 17% of active users. This tells the team to help users finish a first quest and keep the audience that sponsored quests and analytics depend on.
 
+**Android: Manuela Galarza**
+
+The quest flow is where the user actually goes out: they start a quest, check each step and add a photo as proof, even without signal, because the actions are saved on the phone and sent when the connection returns. Now they can take the photo at full quality or choose one from the gallery, and delete a quest they started by mistake without it counting as given up. The Photo journal turns those proofs into a personal record: how many completed quests have a photo, which categories they documented the most and all their photos in one place. This motivates them to document more quests.
+
+For the business side, the share of quests with photo proof is the evidence of *verified* visits that supports charging businesses per engagement in sponsored quests. BQ16 measures how fast the journal shows the photos: in our data 79.5% of the thumbnails came from the cache, so the photos appear almost at once and without spending mobile data.
+
 ---
 
 ## 3. Micro-Optimization Strategies
@@ -88,6 +96,10 @@ My Stats walked the same completion history several times to count places, categ
 
 - **MO1, overdraw.** The window background was painted under screens that already paint their own background. Almost every screen drew those pixels twice. We selected it because it affects almost the whole app.
 - **MO2, long lists.** Home and Explore used a `Column` with `verticalScroll`, which creates every card even if it is not visible. We selected it because this work grows with the number of quests.
+
+**Android: Manuela Galarza**
+
+The Photo journal shows the proof photos stored in Supabase Storage through **signed URLs**. A signed URL is a different string every time it is signed, so an image loader keyed by URL cannot reuse what it already downloaded. Every time the user restarted the app and opened the journal, every photo was signed and downloaded again: about one second per photo with the grid full of spinners, and mobile data spent on files that had not changed. It was selected because the journal is a new Sprint 4 view and the photos are its main content.
 
 ### 3.2 Profiling Scenario
 
@@ -117,6 +129,14 @@ We compared commits `985ca1f` and `ae7be00` in an isolated iOS harness on an iPh
 - **Profiling tools:** Debug GPU Overdraw, `adb shell dumpsys gfxinfo` and `adb shell dumpsys meminfo`
 - **MO1 scenario:** Home, Explore, the Explore quest list, a quest detail and Profile, in dark mode
 - **MO2 scenario:** Explore on Wi-Fi with 23 quests, median of 5 runs. *Open* means tapping "See all quests". *Scroll* means 8 swipes down and 8 swipes up
+
+**Android: Manuela Galarza**
+
+- **Scenario:** force stop the app, open Profile > Photo journal, wait for all the photos, go back. Repeat 3 times. The same steps for both versions. The journal has 8 thumbnails.
+- **Platform:** Android
+- **Device:** Samsung Galaxy S26+, Wi-Fi
+- **Build:** debug
+- **Profiling tools:** Android Studio App Inspection (Network Inspector) and the app's own telemetry: each image load records `journal_photo_load` with its duration and Coil's `DataSource` (`memory`, `disk` or `network`), the same data BQ16 uses.
 
 
 ### 3.3 Before Optimization
@@ -160,6 +180,16 @@ Instruments recorded the quest statistics aggregation signpost at 268.93 ms for 
 open    janky 1.9%   p50 13 ms   p90 15 ms   p99 27 ms   slowest 27 ms
 scroll  janky 1.7%   p50  9 ms   p90 11 ms   p99 24 ms   slowest 30 ms
 memory  PSS 137.2 MB
+
+**Android: Manuela Galarza**
+
+Image requests without cache, so every image comes from the network. After force stopping the app, all 8 thumbnails were downloaded again in the first visit.
+
+```text
+source    loads   avg_ms
+network       8     1075
+memory       16        0      (visits 2 and 3, same session)
+```
 ```
 
 ### 3.4 Optimization Implemented
@@ -187,6 +217,15 @@ The calculator now counts distinct places, categories, activity periods and mont
 - **MO1 (PR #86).** We removed the window background in `MainActivity`. We also changed the screen transitions so there is always an opaque screen below, which avoids flashes. The GPU now paints fewer layers per pixel. It affects the whole app.
 - **MO2 (PR #85).** Home and Explore now use `LazyColumn` with a `key` per quest, so only the visible cards are created. Explore also keeps each subtitle with `remember` and creates the `DateTimeFormatter` only once.
 
+**Android: Manuela Galarza**
+
+- **What was changed:**
+  - The cache keys use the photo's storage path instead of the signed URL (`diskCacheKey(path)`, `memoryCacheKey("$path@$size")`).
+  - The journal has its own two level cache: 40 MB in memory and 50 MB on disk (`cacheDir/photo_journal_images`), cleared on log out.
+  - Before signing, the repository checks the disk in parallel and only signs the photos that are missing, in one request.
+  - The grid decodes 360 px thumbnails; only the detail loads 1600 px. At most 4 downloads at a time.
+- **Why it improves performance:** a photo already on the phone is read from disk or memory without asking Supabase for a URL or downloading it again.
+- **Affected feature/component:** Photo journal (`PhotoJournalImages`, `PhotoJournalRepository.links()`, `PhotoJournalScreen`).
 
 ### 3.5 Supporting Code
 
@@ -344,6 +383,37 @@ items(state.allQuests, key = { it.id }) { quest ->
 }
 
 private val EVENT_DATE_FORMAT = DateTimeFormatter.ofPattern("EEE · h:mm a")
+
+**Android: Manuela Galarza**
+
+```kotlin
+// Before
+ImageRequest.Builder(context)
+    .data(url)          // signed URL, a different key every time
+    .build()
+
+// After
+ImageRequest.Builder(context)
+    .data(url)
+    .memoryCacheKey("$path@$sizePx")
+    .diskCacheKey(path)
+    .size(sizePx)
+    .build()
+```
+
+```kotlin
+// PhotoJournalRepository.links(): sign only what is not on disk
+val onDisk = stored.map { photo -> async { photo.path to images.isOnDisk(photo.path) } }
+    .awaitAll()
+    .toMap()
+val missing = onDisk.filterValues { !it }.keys.toList()
+val signed = if (online && missing.isNotEmpty()) {
+    safeCall { remote.signedUrls(missing) }.getOrDefault(emptyMap())
+} else {
+    emptyMap()
+}
+```
+
 ```
 
 ### 3.6 After Optimization
@@ -398,6 +468,21 @@ scroll  janky 1.7%   p50  9 ms   p90 11 ms   p99 25 ms   slowest 28 ms
 memory  PSS 140.2 MB
 ```
 
+**Android: Manuela Galarza**
+
+Same steps. In the first visit after force stopping the app, nothing was downloaded: the thumbnails came from disk.
+
+```text
+source    loads   avg_ms
+disk         16       13
+memory       16        0
+network       0        -
+```
+
+Over the whole testing period, BQ16 shows that 79.5% of the thumbnails came from the cache (45.0% memory, 34.5% disk).
+
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013733_Wandr.jpg?raw=true" alt="BQ16 report" width="260">
+
 ### 3.7 Before vs. After
 
 | Metric | Before | After | Improvement |
@@ -451,6 +536,17 @@ MO2, `LazyColumn`
 
 MO1 gave a clear improvement. MO2 gave a small one, only in the p50 when opening the list. With 23 quests, creating every card is still cheap, so the benefit should appear with longer lists. Home was not measured because there were no quests within 5 km.
 
+**Android: Manuela Galarza**
+
+| Metric (first visit after restarting the app) | Before | After | Improvement |
+|---|---|---|---|
+| Thumbnails downloaded from the network | 8 of 8 | 0 of 8 | 100% fewer downloads |
+| Average time per thumbnail | 1075 ms | 13 ms (disk) | About 80 times faster |
+| Signed URLs requested | 8 | 0 | Only missing photos are signed |
+| Visits 2 and 3 in the same session | 0 ms (memory) | 0 ms (memory) | No change |
+
+The gain is in the case that happens in real use: closing the app and opening the journal later. Inside one session both versions reuse the image in memory. The 360 px thumbnails and the limit of 4 downloads are part of the change, but we did not measure them separately.
+
 ---
 
 ## 4. New Views
@@ -465,10 +561,18 @@ Sprint 4 requires one new view per teammate. These views must be different from 
 | iOS | My Stats | Daniel Reales | From Profile, users can see completed and abandoned quest counts, completion rate, distinct places visited, top categories, completion times, six months of activity and estimated distance between consecutive quest locations. | Summary cards surface the totals first, and charts show patterns across categories, Bogotá time bands and months. The distance is labeled as an estimate based on straight-line segments. |
 | iOS | Low-use Categories (BQ7) | Daniel Reales | The internal Developer Dashboard lists categories with low quest-start activity and shows weekly counts, total starts and weekly averages. | The report shows the four complete weeks used in the calculation so reviewers can interpret the average. It labels saved data with its last refresh time when offline. |
 | Android | My Stats | Juan David Gutierrez | Opened from Profile > My stats. Shows completed and abandoned quests, completion rate, places visited, approximate distance, top 3 categories, active hours and quests per month for the last 6 months. | One card per topic, big numbers for totals and bars to compare. It is calculated on the phone, with no backend changes. A yellow notice with an icon marks saved data. Without completed quests it shows a message instead of empty charts. |
+| Android | Photo journal | Manuela Galarza | Opened from Profile > Photo journal (mirror of the iOS view). Shows how many completed quests have photo proof (X of Y, %), the most documented categories with the top one highlighted, and a grid with every proof photo, filterable by category. Tapping a photo opens a sheet with the photo in 1600 px, quest, place, category and date. | Same rules as iOS so both apps show the same numbers: only completed quests, a photo is a non blank proof, a repeated photo counts once, category from the place. The answer comes first and the photos after. Small thumbnails in the grid, big image only in the detail. Offline, a notice says which saved date is shown and photos not on the phone show a cloud icon. Each photo shows a spinner while it loads. |
+| Android | Completed quests | Manuela Galarza | Opened from a card in Profile. Lists the completed quests with date and XP; each one opens its details, where the steps show as done and the quest can be deleted. | It was a long list inside Profile; now Profile shows a card with the count and the list has its own screen. It reads from Room, so it works offline. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 
-[ADD MORE SECTIONS PER NEW VIEW]
+**Android: Photo journal**
+
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_012734_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_012746_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_012757_Wandr.jpg?raw=true" width="230">
+
+**Android: Profile entries**
+
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_015313_Wandr.jpg?raw=true" width="230">
 
 ---
 
@@ -512,6 +616,15 @@ List all the features that will be delivered in this sprint, including functiona
 | My Stats | Sprint 4 | Android | Juan David Gutierrez | New view with the user's quest history summary. Works offline. |
 | Inactive users insights (BQ9) and app open tracking | Sprint 4 | Android | Juan David Gutierrez | Compares inactive and active users, and records each app open. |
 | Developer view | Sprint 4 | Android | Juan David Gutierrez | Password protected screen that groups the internal BQ reports, also in release builds. |
+| Active quest and My Quests: objectives, proof photo and give up | Sprint 2 | Android | Manuela Galarza | Step by step quest flow with photo proof and give up. |
+| Quest drop-off report (BQ8) | Sprint 2 | Android | Manuela Galarza | Funnel of the step where users abandon each quest. Cached and saved on the phone. |
+| Offline quest actions with background sync | Sprint 3 | Android | Manuela Galarza | Start, check steps (with photo) and give up without internet; sent in order with WorkManager when the connection returns. |
+| Step response time screen (BQ2) | Sprint 3 | Android | Manuela Galarza | Shows which quest step takes the longest to answer. |
+| Photo journal | Sprint 4 | Android | Manuela Galarza | New view with the share of completed quests with photo proof, the most documented categories and the gallery of proofs. Works offline. |
+| Photo journal load report (BQ16) | Sprint 4 | Android | Manuela Galarza | Developer view report with the average load time of the journal photos and the share that comes from the cache. |
+| Full size proof photo and gallery picker | Sprint 4 | Android | Manuela Galarza | The proof photo is taken at full size, or chosen from the gallery. |
+| Completed quests view | Sprint 4 | Android | Manuela Galarza | Completed quests moved from Profile to their own view; each one opens its details with the steps marked as done. |
+| Delete quest | Sprint 4 | Android | Manuela Galarza | Deletes the user's progress on a quest so it goes back to not started, without counting as given up. For a completed quest its XP is taken back. Works offline. |
 | [TO BE COMPLETED] | Sprint 2 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -530,12 +643,12 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 | NEW BQ15: How many of my completed quests have photo proof, and which categories have I documented the most? | Catalina Villacris | Type 2 | Shown directly to the user to reinforce the gamification loop: the journal turns each photo proof into a visible record of their adventures and motivates them to document more quests. For the business side, the share of documented quests per category shows which categories generate *verified* visits, which supports charging businesses per engagement in sponsored quests. |
 | BQ7: Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Juan David Gutierrez | Type 3 | Brings to Android the report that iOS delivered in Sprint 3. A user is inactive after more than 14 days without opening the app, or if there is no recorded open. It compares both groups by notifications and quest history, and shows the most common age range, occupation and favorite category. It helps decide who to re-engage and how. The demographics and last opens of existing users are sample data. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| NEW BQ16: How long does the Photo journal take on average to show a photo, and what share comes from the cache (memory or disk) instead of the network? | Manuela Galarza | Type 1 | It measures what the user waits for in the journal and whether the cache is doing its job. Each image load records `journal_photo_load` with its duration, source and size (thumbnail or full). The RPCs `get_journal_photo_load` and `get_journal_photo_load_daily` compute the average, p95 and share per source, and per day. It is shown in Developer view > BQ16. In our data, 79.5% of the thumbnails came from the cache (17 ms from disk vs 2114 ms from the network). |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
-
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013728_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013733_Wandr.jpg?raw=true" width="230">
 ---
 
 ## 5.c Eventual Connectivity Strategies
@@ -551,9 +664,18 @@ Specify the eventual connectivity strategies, where they were used, and why they
 | My Stats | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Offline · calculated on [date]", or "We couldn't load your stats" with "Try again" if there is no copy. | Profile > My stats | Users can read their progress anywhere, and they know how old the data is. |
 | Inactive users insights (BQ9) | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Could not update the analysis. Showing the saved one.", or "We couldn't load the report" with "Try again" if there is no copy. | Developer view > Inactive users | The team can still read the last analysis without internet. |
 | App open tracking | Android | Juan David Gutierrez | Save first, then send when there is connection and a signed in session. Nothing changes on screen. | App start | A lost open would count an active user as inactive in BQ9. |
+| Photo journal | Android | Manuela Galarza | Memory → file → network. Offline it shows the saved journal with "You're offline. Showing your journal saved on [date]" and the photos already on the phone; the others show a cloud icon. It reloads by itself when the connection returns. After 5 s it warns about a slow connection, and if a refresh fails the current journal stays on screen. | Profile > Photo journal | It is the user's personal history, so it must be readable anywhere and never go blank because the connection dropped. |
+| Delete quest | Android | Manuela Galarza | Without internet the delete is saved in `pending_quest_actions` as `delete`, applied on the phone at once, and sent in order when the connection returns. | Active quest, quest details | Same as the other quest actions: the user is often outside with weak signal. |
+| BQ16 report | Android | Manuela Galarza | If a refresh fails, the last report stays on screen; without a report it shows "We couldn't load the report" with "Try again". | Developer view > BQ16 | The averages are calculated on the server, so the screen says it clearly instead of loading forever. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+
+**Android: Photo journal without internet and after reconnecting**
+
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_012909_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_012942_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013001_Wandr.jpg?raw=true" width="230">
+
+**Android: Delete quest and photo source**
+
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_015245_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_015249_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_012820_Wandr.jpg?raw=true" width="230">
 
 ---
 
@@ -571,9 +693,9 @@ Specify the local storage strategies, where they were used, and why they make se
 | My Stats | Android | Juan David Gutierrez | JSON file `my_stats.json` in `filesDir`, written to a temporary file and then renamed. Deleted on sign out. | Last calculated statistics and their date. | It is one object read and written whole, so a file is enough. The rename avoids a half written file. |
 | Inactive users insights (BQ9) | Android | Juan David Gutierrez | JSON file `bq9_activity_insights.json` in `filesDir`, written the same way. | Last report, only with grouped data, and its date. | The report is a small snapshot that must be available offline. |
 | App open tracking | Android | Juan David Gutierrez | SharedPreferences `app_open` | Boolean `pending_app_open` | One flag fits a key-value store and survives if the app is closed. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Photo journal | Android | Manuela Galarza | JSON file per user in `filesDir/photo_journal/<user>.json`, written to a `.tmp` file and then renamed. It checks there are 5 MB free and is deleted on log out. | The completed quests (category, has photo) and the list of photos (path, quest, place, category, date) with the date it was saved | It is one small object read and written whole, so a file is enough. The rename avoids a half written file. |
+| Photo journal images | Android | Manuela Galarza | Coil disk cache in `cacheDir/photo_journal_images` (50 MB), keyed by the storage path | Downloaded proof photos | They can be downloaded again, so the cache folder is the right place; Android can free it if it needs space. Deleted on log out because the photos are private. |
+| Delete quest | Android | Manuela Galarza | Room table `pending_quest_actions` (new type `delete`) | The quest to delete and when, until it is sent | Uses the same queue as the other quest actions, so they are sent in order. || [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 ---
 
@@ -593,9 +715,10 @@ Specify the multi-threading strategies, where they were used, and why they make 
 | My Stats | Android | Juan David Gutierrez | Coroutines with 3 parallel `async` requests, `Dispatchers.Default` and `Dispatchers.IO` | Completions, quests and places are requested together. The calculation runs on `Default` and the file on `IO`. | The requests do not depend on each other, and the calculation goes through the whole history. |
 | Inactive users insights (BQ9) | Android | Juan David Gutierrez | Same pattern as My Stats | Profiles, last opens and quest history are requested together. The calculation runs on `Default` and the file on `IO`. | The calculation goes through every user, so it must not block the screen. |
 | App open tracking | Android | Juan David Gutierrez | Coroutine in the application scope with a `Mutex` | Sending the pending app open. | It finishes even if the user changes screens, and the `Mutex` avoids two sends at the same time. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Photo journal | Android | Manuela Galarza | Coroutines: `Dispatchers.Default` for the statistics, `async`/`awaitAll` for the disk checks and the signing fallback, `Dispatchers.IO` for the file | Counting quests and categories, checking which photos are on disk, signing the missing ones and reading/writing the JSON | The statistics go through the whole history, and the disk checks do not depend on each other, so they run in parallel without blocking the screen. |
+| Photo journal images | Android | Manuela Galarza | Coil fetchers on `Dispatchers.IO.limitedParallelism(4)` | Downloading and decoding the photos, at most 4 at a time | Avoids filling the network on a slow connection, and the grid keeps scrolling while the photos load. |
+| BQ16 report | Android | Manuela Galarza | `coroutineScope` + 2 `async` | The two RPCs (by source and by day) | They do not depend on each other, so the screen waits for the slower one, not for both. |
+| Full size proof photo | Android | Manuela Galarza | `Dispatchers.IO` to copy the gallery image, `Dispatchers.Default` to decode, rotate and compress | Reading a full size photo and scaling it to 1600 px | A full size photo takes a moment to decode, and doing it on the main thread froze the screen. || [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 ---
 
@@ -610,6 +733,6 @@ Specify the caching strategies, where they were used, and why they make sense.
 | Photo Journal thumbnails and profile avatar | iOS | Catalina Villacris | `NSCache` with a 40 MB cost limit (decoded bytes) + disk copy | Decoded thumbnails, detail images and the avatar | Images appear in the first frame when they are in memory. iOS empties the cache under memory pressure. Signed URLs are only requested for photos that are not on the phone yet. |
 | My Stats | iOS | Daniel Reales | The shared `QuestStatisticsStore` uses a Swift dictionary typed `[UUID: QuestStatistics]`, keyed by account UUID. It treats an entry as fresh for five minutes based on `updatedAt`. Manual refresh bypasses the cache. Completing or abandoning a quest clears the dictionary. | Each entry contains the computed report and its refresh timestamp. The store can also read the account’s JSON snapshot from Application Support. | Reopening My Stats can reuse a fresh in-memory result. If there is no fresh entry, the saved snapshot can remain visible while the app refreshes online or when the device is offline. |
 | Low-use Categories (BQ7) | iOS | Daniel Reales | `LowUseCategoriesStore` uses a file-backed cache with one `<account UUID>.json` file per account in `Application Support/LowUseCategories`. The view model keeps one optional `LowUseCategoriesReport` for the displayed account and reuses it for five minutes based on `updatedAt`. Manual refresh and reconnection bypass the freshness check. | The cached report contains the category totals, weekly averages, four weekly counts and its refresh timestamp. | Reopening the view can load the saved report and skip a duplicate RPC while it is fresh. The saved report can also be shown offline after the five-minute window. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Photo journal | Android | Manuela Galarza | Report in memory for 5 minutes, then the JSON file | The last Photo journal report | Going back and forth between Profile and the journal does not repeat the request. After 5 minutes it updates while the saved data is shown. |
+| Photo journal images | Android | Manuela Galarza | Two levels: memory (40 MB) + disk (50 MB), keyed by storage path, not by signed URL | 360 px thumbnails and 1600 px detail images | A signed URL changes every time, so a URL key would never match. With the path as key, a photo already on the phone is never downloaded or signed again (see 3. Micro-optimization). |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
