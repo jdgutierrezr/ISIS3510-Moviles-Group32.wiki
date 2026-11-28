@@ -148,8 +148,9 @@ In the recording the saved copy was less than 30 minutes old, so it was shown di
 
 #### Scenario 22 - Connection returns on Business Insights
 
-<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_offline.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_reconnected.jpg?raw=true" width="230">
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_saved_offline.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_reconnected.jpg?raw=true" width="230">
 
+- Since Sprint 4 the screen shows the last saved report with its date and reloads when the connection returns.
 - Description of the situation. Connectivity returns while the report screen is visible.
 - App behavior. NetworkMonitor triggers a fresh request. The result replaces the cached and saved report. If a request is still running, one retry waits for it to finish.
 
