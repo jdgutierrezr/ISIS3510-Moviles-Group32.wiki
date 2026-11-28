@@ -63,7 +63,7 @@ Describe the performance problem identified in the application and explain why i
 
 * **iOS – Catalina Villacris**
 
-When a user finishes a quest step that requires a photo, the app froze for a moment before the upload started. `ActiveQuestService` and `ProfilePhotoService` run on the main actor (the project's default isolation), and both called `UIImage(data:)!.jpegData(compressionQuality:)` on the full 12 MP camera photo. Decoding that image takes about 48 MB of memory, and the JPEG encoding ran on the main thread, so the UI could not draw. The resulting file was also 3–4 MB, which made the upload slow on mobile data. It was selected because it happens in the core flow of the app (completing a quest) and it is visible to the user.
+When a user uploads a photo (photo proof of a quest step, or profile photo), the app compressed it with `UIImage(data:)!.jpegData(compressionQuality:)`. `ActiveQuestService` and `ProfilePhotoService` run on the main actor (the project's default isolation), so the image was fully decoded and re-encoded **on the main thread**, at its original resolution. This blocks the UI while the user is interacting with the screen, and uploads a file much bigger than needed (the avatar is shown at most at ~300 pt). It was selected because it is in the core flow of the app (completing a quest) and in the profile.
 
 ### 3.2 Profiling Scenario
 
@@ -76,10 +76,11 @@ When a user finishes a quest step that requires a photo, the app froze for a mom
 
 * **iOS – Catalina Villacris**
 
-- **Scenario:** start a quest, reach the step with the camera icon, take a photo and submit it. Also: change the profile photo.
+- **Scenario:** change the profile photo using the same photo taken with the iPhone camera (1467 KB), once with the old code and once with the new one. The quest photo proof uses the same function (`ImageDownsampler.compressForUpload`), with 1600 px instead of 800 px.
 - **Platform:** iOS
-- **Device:** [iPhone model, iOS version] – Release build
-- **Profiling tool:** Xcode Instruments (Time Profiler + Hangs, Allocations) and XCTest performance tests (`XCTClockMetric`, `XCTMemoryMetric`) in `MicroOptimizationPerformanceTests.swift`.
+- **Device:** iPhone 17, iOS 27.2.1
+- **Profiling tool:** time measured inside the app with `ContinuousClock` and an `OSSignposter` interval ("Compress proof photo", visible in Instruments ▸ Points of Interest). The switch `ActiveQuestService.measureLegacyCompression` runs the old code to take the "before" numbers.
+
 
 ### 3.3 Before Optimization
 
@@ -87,15 +88,15 @@ When a user finishes a quest step that requires a photo, the app froze for a mom
 
 Describe the performance before implementing the optimization.
 
+[PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
+
 * **iOS – Catalina Villacris**
 
-Before the change, the proof photo was processed on the **main thread**: `ActiveQuestService` runs on the main actor and called `UIImage(data:)!.jpegData(compressionQuality: 0.7)` on the full 12 MP photo.
+The photo was decoded and encoded on the main thread at full resolution: **50 ms of processing, all of it blocking the main thread** (about 3 frames at 60 Hz in which the UI cannot draw or respond), and an **807 KB** file was uploaded for an image that is shown as a small avatar.
 
-- **XCTest (`testMO1_before_fullSizeEncodingOnMainThread`, 12 MP photo, average of 10 runs):** [X] ms of processing, with a memory peak of [X] MB, because the whole 4032 × 3024 image is decoded.
-- **Uploaded file:** [X] KB per photo.
-- **Instruments (Time Profiler + Hangs, real photo from the camera):** `jpegData` and the JPEG decoding appear on the Main Thread for [X] ms, and the Hangs lane marks a hang at the moment the photo is submitted.
-
-[PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
+![Before](
+<img width="545" height="121" alt="Screenshot 2026-11-27 at 10 18 13 PM" src="https://github.com/user-attachments/assets/fae2b8c4-e602-4a28-b913-c7035e6122a6" />
+)
 
 ### 3.4 Optimization Implemented
 
@@ -109,9 +110,9 @@ Describe:
 
 * **iOS – Catalina Villacris**
 
-- **What was changed:** a new helper, `ImageDownsampler.compressForUpload`, creates a downsampled image directly with ImageIO (`CGImageSourceCreateThumbnailAtIndex`, max 1600 px for proof photos and 800 px for the avatar) and encodes it inside `Task.detached(priority: .userInitiated)`.
-- **Why it improves performance:** ImageIO only decodes the pixels it needs (≈2.5 MP instead of 12 MP), so it uses less CPU and memory, and the work no longer runs on the main thread, so the UI keeps drawing. The smaller file also uploads faster.
-- **Affected feature/component:** Active quest (photo proof upload, `ActiveQuestService.uploadProofPhoto`) and Profile (avatar upload, `ProfilePhotoService.uploadPhoto`).
+- **What was changed:** `ImageDownsampler.compressForUpload` creates a downsampled image directly with ImageIO (`CGImageSourceCreateThumbnailAtIndex`, max 800 px for the avatar and 1600 px for quest proofs) and encodes it inside `Task.detached(priority: .userInitiated)`.
+- **Why it improves performance:** ImageIO only decodes the pixels it needs, so there is less work, and that work runs on a background thread, so the main thread stays free to draw. The smaller image also produces a much smaller file to upload.
+- **Affected feature/component:** Profile (`ProfilePhotoService.uploadPhoto`) and Active quest (`ActiveQuestService.uploadProofPhoto`).
 
 
 ### 3.5 Supporting Code
@@ -159,6 +160,14 @@ static func compressForUpload(_ data: Data, maxPixelSize: Int = 1600, quality: C
 
 Describe the performance after implementing the optimization.
 
+* **iOS – Catalina Villacris**
+
+Processing went down to **21 ms** and it runs on a background thread, so the **main thread is blocked 0 ms**. The uploaded file went from 807 KB to **71 KB**, which also makes the upload faster on mobile data.
+
+![After](
+<img width="548" height="97" alt="Screenshot 2026-11-27 at 10 19 01 PM" src="https://github.com/user-attachments/assets/44fcff6b-cd4d-4dd1-aa88-e8ead97fadbd" />
+)
+
 
 [PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
 
@@ -167,7 +176,14 @@ Describe the performance after implementing the optimization.
 | Metric | Before | After | Improvement |
 |---|---|---|---|
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+
+
+* **iOS – Catalina Villacris**
+
+| Metric | Before | After | Improvement |
+| Processing time (same 1467 KB photo) | 50 ms | 21 ms | 58% faster |
+| Main thread blocked | 50 ms | 0 ms | 100% – main thread free |
+| Uploaded file size | 807 KB | 71 KB | 91% smaller |
 
 ---
 
