@@ -53,7 +53,7 @@ The justification should be based on:
 
 **iOS: Daniel Reales**
 
-My Stats gives users a record of the quests they finish and the places they explore. It uses quest completion history to show progress and help users recognize their exploration habits. The internal Low-use Categories report uses quest starts to identify categories that the team may want to promote or review.
+My Stats gives users a record of the quests they finish and the places they explore. It uses quest completion history to show progress and help users recognize their exploration habits. BQ7 contributes to the discovery experience by showing the Wandr team which place categories average fewer than three quest starts per week across the previous four complete weeks. The weekly counts help the team decide whether to give an overlooked category more visibility or review the quests available in it. Those decisions can help explorers find a wider variety of nearby plans.
 
 ---
 
@@ -122,6 +122,10 @@ End: 6791312208 ns
 Duration: 268.9 ms
 Samples on the aggregation thread: 265
 ```
+
+![Instruments Points of Interest before optimization, showing 268.93 ms for 60 calculations](https://github.com/user-attachments/assets/41eec1c4-c405-461c-aa4d-3c5f0c3d26d6)
+
+Instruments recorded the quest statistics aggregation signpost at 268.93 ms for 60 calculations.
 
 ### 3.4 Optimization Implemented
 
@@ -285,6 +289,10 @@ Duration: 127.2 ms
 Samples on the aggregation thread: 127
 ```
 
+![Instruments Points of Interest after optimization, showing 127.25 ms for 60 calculations](https://github.com/user-attachments/assets/52ee8035-9c34-4e45-873e-fa27a228e72e)
+
+Instruments recorded the same signpost at 127.25 ms for 60 calculations on the same fixture.
+
 ### 3.7 Before vs. After
 
 | Metric | Before | After | Improvement |
@@ -306,6 +314,8 @@ Samples on the aggregation thread: 127
 | Median thread CPU time per calculation | 4.050 ms | 1.974 ms | 51.3% lower |
 | Time Profiler signpost duration for 60 calculations | 268.9 ms | 127.2 ms | 52.7% shorter |
 | Median peak process physical memory | 102.58 MiB | 102.53 MiB | Effectively unchanged |
+
+The single-pass aggregation reduced median CPU time per calculation by 51.3%, from 4.050 ms to 1.974 ms. The Instruments signpost for 60 calculations fell from 268.93 ms to 127.25 ms, a 52.7% reduction. The calculator produced identical statistics, and median peak process memory stayed near 102.6 MiB. The benchmark measured calculation time with the fixture already loaded.
 
 CPU and memory medians summarize three uninstrumented launches per commit. The process memory measurement comes from `TASK_VM_INFO` and includes the harness and fixture. The recorded peak ranges overlap across the two versions.
 
