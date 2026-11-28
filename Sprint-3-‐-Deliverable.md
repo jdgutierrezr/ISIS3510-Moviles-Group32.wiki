@@ -23,7 +23,7 @@ No changes were made in the functionalities of Sprint 2.
 | 7 | Slow internet | After 5 seconds the screen shows "Slow connection. Showing the saved analysis while the new one loads..." and keeps the saved report on screen. | The user knows why it is taking long and is not left with a loading screen. |
 | 8 | Connection comes back on Activity Insights | The offline notice disappears and the report updates by itself. | The user does not have to refresh by hand. |
 | 9 | The app is opened without internet | Nothing changes on screen. The open is saved on the phone and sent to Supabase when the connection returns. | BQ9 needs to know when each user opened the app, and that data must not be lost. |
-| 10 | No internet when opening the BQ7 analytics screen | The screen displays the last saved analytics report, if one is available. | The user can still consult the latest available information without needing an internet connection. |
+| 10 | Opening the BQ7 analytics screen with or without internet | Since Sprint 4, the screen requests the latest report from Supabase. If the request fails, it shows the last saved report, if available, with an offline notice. It refreshes when connectivity returns. | The team can consult updated category usage statistics and retain the last available report offline. |
 | 11 | No internet when requesting Mystery Quest recommendations | The app displays the last available recommendations from the cache, if they exist, instead of leaving the user without results. | Recent recommendations remain available when the connection is unstable or unavailable. |
 | 12 | The user opens Home without internet or restarts the app | Home filters are restored from DataStore, including the previously selected energy level and radius. | User preferences are stored locally, so they do not need to be downloaded again every time the app opens. |
 | 13 | The user searches or changes categories in Explore | Search and category filtering are performed on the events and quests already available in the screen, without requiring a new request for each filter change. | Filtering locally avoids unnecessary network requests and keeps the interaction responsive. |
@@ -79,10 +79,10 @@ No changes were made in the functionalities of Sprint 2.
 * Description of the situation: A logged-in user opens Wandr in airplane mode.
 * App behavior: `AppOpenTracker` cannot call `touch_last_opened`, so it saves a pending flag in UserDefaults. When `NetworkMonitor` reports that the connection is back, `RootView` calls `sendPendingOpen()` and the open is saved in `users.last_opened_at`.
  
-#### Scenario 10 - No internet when opening the BQ7 analytics screen
+#### Scenario 10 - Opening the BQ7 analytics screen with or without internet
 
-- Description of the situation. The user opens the internal analytics screen for low-use quest categories while the device has no internet connection.
-- App behavior. The screen displays the last BQ7 report saved locally as a JSON file, if one is available. The report contains aggregated category usage information from the last 4 complete weeks. If no report has been saved yet, the screen cannot retrieve new analytics until the connection returns.
+- Description of the situation. A team member opens the internal analytics screen for low-use quest categories while the device is online or offline.
+- App behavior. Since Sprint 4, the app uses a network-first strategy to request the latest global category usage report from Supabase for the authorized demonstration account. The report covers the last 4 complete weeks. If the request fails, the screen displays the last saved report with an offline notice, if available. Otherwise, it shows an error with a retry option. The report refreshes when connectivity returns, and manual refresh requests fresh data without waiting for the cache to expire. The local cache is not yet isolated by account.
 
 #### Scenario 11 - The user requests Mystery Quest recommendations without an available connection
 
@@ -246,7 +246,7 @@ Includes the features that we already had in Sprint 2.
 | 1 | Map view | Sprint 2 | Juan David | Eventual connectivity, local storage, caching |
 | 2 | Log in and Sign up | Sprint 2 | Juan David and Manuela | Eventual connectivity |
 | 3 | Telemetry queue and BQ1 load time screen | Sprint 3 | Juan David | Local storage, multi-threading, eventual connectivity |
-| 4 | Internal analytics screen for low-use categories (BQ7) | Sprint 3 | Sharik Galviz |  Local storage, caching, background data processing |
+| 4 | Internal analytics screen for low-use categories (BQ7) | Sprint 3 (updated in Sprint 4) | Sharik Galviz | Local storage, caching, background data processing, eventual connectivity |
 | 5 | Mystery Quest recommendations cache | Sprint 3 | Sharik Galviz | Caching, eventual connectivity |
 | 6 | Save Home filters with DataStore | Sprint 3 | Sharik Galviz | Local storage, reactive data streams |
 | 7 | Explore search and category filtering | Sprint 3 | Sharik Galviz | Multi-threading, debouncing |
@@ -308,7 +308,7 @@ Includes the features that we already had in Sprint 2.
 | Activity Insights | Cache then network: show the cached or saved report first, then update it from Supabase. Reload by itself when the connection returns | The user always sees an analysis, even offline, and gets the new one without refreshing by hand. |
 | App open tracking | Save while offline, send when the connection returns | If the open is lost, BQ9 would count an active user as inactive. |
 | About you | Check the connection before saving | The user gets "You're offline. Your answers were not saved" right away, instead of thinking the answers were saved. |
-| Internal analytics (BQ7) | Show the last locally saved report when offline | The user can still consult the latest available category-usage analysis without an internet connection. A new report requires the necessary data to be available. |
+| Internal analytics (BQ7) | Since Sprint 4: network-first with local cache fallback, manual refresh and automatic refresh on reconnection | The team needs current global category usage statistics. The saved report remains available when the connection is unstable or unavailable. |
 | Mystery Quest recommendations | Use the last available recommendations as a fallback when the connection is unavailable | The user can still see previously obtained recommendations instead of an empty screen. The fallback is limited to recommendations available in the in-memory cache. |
 | Active Quest and My Quests | Save while offline in a queue, send in order with WorkManager when the connection returns. My Quests reloads by itself when the connection returns | Quests happen where the signal is weak. The user keeps playing, nothing is lost and the offline notice goes away without refreshing by hand. |
 | Quest drop-off report (BQ8) | Cache then network, with the saved copy as fallback | The report can be read offline, with the time of the saved copy. |
@@ -323,7 +323,7 @@ Includes the features that we already had in Sprint 2.
 | Telemetry | Room table `telemetry_events` | One row per measurement: name, duration, success, metadata (JSON) and time | Measurements wait on the phone until they can be sent. The migration only creates the table, so the cache is not deleted when the app updates. |
 | Activity Insights | JSON file in the Documents folder (FileManager) | The last BQ9 report: totals, most common values, percentages and date | The report can be shown without internet and after closing the app. A file fits because it is one structured object that is read and written whole. |
 | App open tracking | UserDefaults (key `pendingAppOpen`) | A true/false flag that says an app open is waiting to be sent | It is a small value, so a key-value store is enough, and it survives if the app is closed before the connection returns. |
-| Internal analytics (BQ7) | Local JSON file | The last BQ7 report, containing aggregated category usage information | The report can be displayed offline and remains available after closing and reopening the app. |
+| Internal analytics (BQ7) | Local JSON file (`bq7_low_use_categories.json`) | The last successfully retrieved BQ7 report and its save timestamp | The report remains available offline and after restarting the app. Since Sprint 4, the saved copy is replaced when fresh data is successfully retrieved from Supabase. |
 | Home filters | Preferences DataStore (`home_preferences`) | The selected energy level (`energy_level`) and search radius (`radius_km`) | User preferences persist across app restarts, so users do not have to configure their filters every time they open Home. |
 | Active Quest | Room table `pending_quest_actions` | One row per action: type (start, complete, abandon), quest, step, photo file name, time and attempts | Actions wait on the phone in order until they can be sent, even if the app is closed. |
 | Active Quest | Private folder `filesDir/pending_photos` | The JPEG of each proof photo waiting to be uploaded | Photos are vital data, so they never go to the public folder by themselves. We check there are 5 MB free before writing. |
@@ -349,6 +349,7 @@ Includes the features that we already had in Sprint 2.
 |---|---|---|---|
 | Home and Map: nearby quests | Room as the single source of truth, with `FetchStrategy` | Nearby quests and their tags | The screen always reads from Room, so it shows the same with or without internet. The result tells if the data is saved, and BQ1 stores it as `from_cache`. |
 | Activity Insights | NSCache in memory, valid for 5 minutes | The last BQ9 report | When the user goes back to the screen, the report appears at once and Supabase is not called again while it is still fresh. NSCache frees memory by itself if iOS needs it. |
+| Internal analytics (BQ7) | Since Sprint 4: network-first with an in-memory copy and local JSON file as fallback | The last report, including total starts, weekly averages, weekly breakdowns and the save timestamp | Opening or refreshing the screen requests fresh data from Supabase instead of reusing a report for 30 minutes. The saved report is used if the request fails. The cache is not yet isolated by account. |
 | Mystery Quest recommendations | In-memory cache with a 10-minute validity period | Recommendations associated with the selected energy level and radius | Reusing valid results avoids repeated requests for the same filters. If the cache expires or the connection is unavailable, the app can use the last available recommendations as a fallback. |
 | Quest drop-off report (BQ8) | Memory copy + JSON file, valid for 30 minutes | The last BQ8 report | Going back to the screen does not call Supabase again while it is fresh. The memory copy is skipped if the phone is low on memory. |
 | Sponsored Quest Opportunity (BQ13) | NSCache | The active user and sponsored quest result | The cached result can be displayed immediately while the app obtains fresh information from Supabase. NSCache provides a fast in-memory fallback and can be cleared automatically by iOS when memory is needed. |
