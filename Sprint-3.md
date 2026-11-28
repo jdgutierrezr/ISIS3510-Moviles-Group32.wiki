@@ -1,7 +1,7 @@
 # 🚀 Sprint 3
 
 [![Kanban Board](https://img.shields.io/badge/Board-Sprint%203%20Kanban-7289da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/users/jdgutierrezr/projects/5)
-[![Status](https://img.shields.io/badge/Status-In%20Progress-brightgreen?style=for-the-badge)]()
+[![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)]()
 
 > 💡 **Project Overview**  
 > Welcome to **Sprint 3**! This phase focuses on app implementation and definition, with strategies for threading and concurrency, caching, local storage, and eventual connectivity.
