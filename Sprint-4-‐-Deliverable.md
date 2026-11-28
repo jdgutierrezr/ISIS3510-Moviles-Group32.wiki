@@ -21,8 +21,6 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 
 
 
-
-
 ### Android
 
 | Feedback from Sprint 3 | Change implemented in Sprint 4 | Status |
@@ -31,6 +29,13 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 | The no connection messages should be more highlighted and visible. | Added a yellow notice with a border and an offline icon to My Stats and Inactive users (BQ9). | Completed |
 | Eventual connectivity scenarios needed screenshots. | Added screenshots to the Android scenarios of Sprint 3 and to the new Photo journal scenarios (offline notice, photos not saved on the phone, reconnecting). | Completed |
 | PR titles and descriptions were not informative enough. | Every PR now has a title that says what changes, a description with what / how / testing, and closes its issue. | Completed |
+| Scenario 18 (BQ2 without connection) only showed an error and "Try again". | The BQ2 screen now saves the last report on the phone, shows it offline with an amber notice and its date, and reloads by itself when the connection returns. | Completed |
+| APK bug: the quest detail sheet bounced when scrolled. | The sheet now has a fixed height, so it no longer changes size while it is dragged. | Completed |
+| APK bug: raw Supabase messages ("invalid_credentials", "email_not_confirmed", "over_email_send_rate_limit"). | Supabase error codes are translated into friendly messages, for example "Wrong email or password". | Completed |
+| APK bug: the account could not be confirmed because the email only had a code. | The confirmation email now includes the code (iOS) and a confirmation link (Android). | Completed |
+| APK bug: the revealed Mystery Quest disappeared after opening its details. | The Mystery Quest is loaded only when Home opens or is refreshed, so the revealed quest stays. | Completed |
+| Finished quests could be assigned as Mystery Quest. | Completed quests are filtered out of the Mystery Quest options. | Completed |
+| APK bug: an offline step was unmarked after the connection came back. | When My Quests reloads, the app reapplies the actions that were still pending when the reload started, so steps done offline stay marked. | Completed |
 
 ---
 
