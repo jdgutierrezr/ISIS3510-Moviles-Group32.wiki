@@ -55,6 +55,12 @@ The justification should be based on:
 
 My Stats gives users a record of the quests they finish and the places they explore. It uses quest completion history to show progress and help users recognize their exploration habits. BQ7 contributes to the discovery experience by showing the Wandr team which place categories average fewer than three quest starts per week across the previous four complete weeks. The weekly counts help the team decide whether to give an overlooked category more visibility or review the quests available in it. Those decisions can help explorers find a wider variety of nearby plans.
 
+**Android: Juan David Gutierrez**
+
+The Map shows nearby quests around the user, so finding a plan takes little effort. Sign up and log in create a profile that keeps the user's progress. My Stats turns the quest history into visible progress, such as completion rate, places, distance and active hours, to motivate users to keep exploring. BQ1 measures how long Home takes to show quests, which helps us keep that experience fast.
+
+For the business side, BQ9 shows who stops using the app. In our current data (partly sample data), 13 of 19 users are inactive. 46% of them never finished a quest, compared with 17% of active users. This tells the team to help users finish a first quest and keep the audience that sponsored quests and analytics depend on.
+
 ---
 
 ## 3. Micro-Optimization Strategies
@@ -72,6 +78,11 @@ When a user uploads a photo (photo proof of a quest step, or profile photo), the
 **iOS: Daniel Reales**
 
 My Stats walked the same completion history several times to count places, categories, activity periods and monthly totals. Reopening the view with a long history could trigger that work again after a refresh. We optimized the aggregation because its CPU cost grows with the amount of history.
+
+**Android: Juan David Gutierrez**
+
+- **MO1, overdraw.** The window background was painted under screens that already paint their own background. Almost every screen drew those pixels twice. We selected it because it affects almost the whole app.
+- **MO2, long lists.** Home and Explore used a `Column` with `verticalScroll`, which creates every card even if it is not visible. We selected it because this work grows with the number of quests.
 
 ### 3.2 Profiling Scenario
 
@@ -92,6 +103,15 @@ My Stats walked the same completion history several times to count places, categ
 **iOS: Daniel Reales**
 
 We compared commits `985ca1f` and `ae7be00` in an isolated iOS harness on an iPhone 17 simulator running iOS 26.2 (23C52), built with Xcode 26.2 (17C52) using Swift `-O` and debug symbols. Each version used the same synthetic fixture with 2,400 completed quests, 320 abandoned quests and a fixed cutoff date. After five warmups, each launch measured 60 calculations. We used three uninstrumented launches per version to measure thread CPU time and process memory, plus one Time Profiler trace and one Allocations trace per version. The benchmark starts with the fixture in memory and measures the calculator.
+
+**Android: Juan David Gutierrez**
+
+- **Platform:** Android
+- **Device:** moto g52, 1080×2400 screen at 60 Hz
+- **Build:** release, signed with the debug key and marked as `profileable`
+- **Profiling tools:** Debug GPU Overdraw, `adb shell dumpsys gfxinfo` and `adb shell dumpsys meminfo`
+- **MO1 scenario:** Home, Explore, the Explore quest list, a quest detail and Profile, in dark mode
+- **MO2 scenario:** Explore on Wi-Fi with 23 quests, median of 5 runs. *Open* means tapping "See all quests". *Scroll* means 8 swipes down and 8 swipes up
 
 
 ### 3.3 Before Optimization
@@ -127,6 +147,18 @@ Samples on the aggregation thread: 265
 
 Instruments recorded the quest statistics aggregation signpost at 268.93 ms for 60 calculations.
 
+**Android: Juan David Gutierrez**
+
+**MO1.** Home, Explore and Profile had 1x overdraw on their background. Quest cards, the top bar and the bottom bar had 2x. Some filter and event cards had 3x or more. The before captures are shown next to the after captures in 3.6.
+
+**MO2.** Results with the old `Column`.
+
+```text
+open    janky 1.9%   p50 13 ms   p90 15 ms   p99 27 ms   slowest 27 ms
+scroll  janky 1.7%   p50  9 ms   p90 11 ms   p99 24 ms   slowest 30 ms
+memory  PSS 137.2 MB
+```
+
 ### 3.4 Optimization Implemented
 
 [TO BE COMPLETED]
@@ -146,6 +178,11 @@ Describe:
 **iOS: Daniel Reales**
 
 The calculator now counts distinct places, categories, activity periods and monthly totals in one pass through the completed quests. It fills months with no activity from the same six-month calendar window. This removes temporary category and activity arrays and repeated monthly scans. The distance calculation kept its existing algorithm.
+
+**Android: Juan David Gutierrez**
+
+- **MO1 (PR #86).** We removed the window background in `MainActivity`. We also changed the screen transitions so there is always an opaque screen below, which avoids flashes. The GPU now paints fewer layers per pixel. It affects the whole app.
+- **MO2 (PR #85).** Home and Explore now use `LazyColumn` with a `key` per quest, so only the visible cards are created. Explore also keeps each subtitle with `remember` and creates the `DateTimeFormatter` only once.
 
 
 ### 3.5 Supporting Code
@@ -259,6 +296,53 @@ The report reads each monthly count from the dictionary and uses zero for months
 months: monthStarts.map { Month(start: $0, count: monthCounts[$0, default: 0]) }
 ```
 
+**Android: Juan David Gutierrez**
+
+#### MO1, remove the window background
+
+```kotlin
+// MainActivity.onCreate, after setContent
+window.setBackgroundDrawable(null)
+```
+
+```kotlin
+// WandrNavHost
+NavHost(
+    navController = navController,
+    startDestination = SplashDestination,
+    enterTransition = { fadeIn() },
+    exitTransition = { ExitTransition.KeepUntilTransitionsFinished },
+    popEnterTransition = { EnterTransition.None },
+    popExitTransition = { fadeOut() },
+)
+```
+
+#### MO2, lazy list in Explore
+
+```kotlin
+// Before
+Column(Modifier.verticalScroll(rememberScrollState())) {
+    // ...
+    state.allQuests.forEach { quest -> QuestRow(/* ... */) }
+}
+```
+
+```kotlin
+// After, inside a LazyColumn
+items(state.allQuests, key = { it.id }) { quest ->
+    val subtitle = remember(quest) {
+        listOfNotNull(
+            quest.placeName,
+            quest.distanceKm?.let { String.format(Locale.US, "%.1f km", it) },
+        ).joinToString(" · ")
+    }
+    // ...
+    QuestRow(title = quest.title, subtitle = subtitle, /* ... */)
+}
+
+private val EVENT_DATE_FORMAT = DateTimeFormatter.ofPattern("EEE · h:mm a")
+```
+
 ### 3.6 After Optimization
 
 [TO BE COMPLETED]
@@ -293,6 +377,26 @@ Samples on the aggregation thread: 127
 
 Instruments recorded the same signpost at 127.25 ms for 60 calculations on the same fixture.
 
+**Android: Juan David Gutierrez**
+
+**MO1.** Overdraw colors are true color 0x, blue 1x, green 2x, pink 3x and red 4x or more.
+
+Home (before and after)
+
+<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/overdraw_home.png" alt="Home overdraw before and after" width="600">
+
+Explore (before and after)
+
+<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/overdraw_explore.png" alt="Explore overdraw before and after" width="600">
+
+**MO2.** Results with `LazyColumn`.
+
+```text
+open    janky 1.9%   p50 10 ms   p90 14 ms   p99 25 ms   slowest 25 ms
+scroll  janky 1.7%   p50  9 ms   p90 11 ms   p99 25 ms   slowest 28 ms
+memory  PSS 140.2 MB
+```
+
 ### 3.7 Before vs. After
 
 | Metric | Before | After | Improvement |
@@ -319,6 +423,32 @@ The single-pass aggregation reduced median CPU time per calculation by 51.3%, fr
 
 CPU and memory medians summarize three uninstrumented launches per commit. The process memory measurement comes from `TASK_VM_INFO` and includes the harness and fixture. The recorded peak ranges overlap across the two versions.
 
+**Android: Juan David Gutierrez**
+
+MO1, overdraw
+
+| Area | Before | After | Improvement |
+|---|---|---|---|
+| Background of Home, Explore and Profile | 1x | 0x | 1 level less |
+| Quest cards, top bar and bottom bar | 2x | 1x | 1 level less |
+| Mystery Quest filter card and event card text area | 3x or more | 2x | At least 1 level less |
+| Quest detail sheet (drawn in its own window) | 1x to 2x | 1x to 2x | No change |
+
+MO2, `LazyColumn`
+
+| Metric | Before | After | Result |
+|---|---|---|---|
+| Open list, p50 frame time | 13 ms | 10 ms | 23% faster |
+| Open list, p90 frame time | 15 ms | 14 ms | 1 ms less |
+| Open list, slowest frame | 27 ms | 25 ms | Within variation |
+| Open list, janky frames | 1.9% | 1.9% | No change |
+| Scroll, p90 / p99 | 11 / 24 ms | 11 / 25 ms | No clear change |
+| Scroll, janky frames | 1.7% | 1.7% | No change |
+| Memory (PSS) | 137.2 MB | 140.2 MB | Within variation |
+| Return to the open list, slowest frame (10 runs) | 25.5 ms (19 to 85) | 39 ms (19 to 93) | Not improved, high variation |
+
+MO1 gave a clear improvement. MO2 gave a small one, only in the p50 when opening the list. With 23 quests, creating every card is still cheap, so the benefit should appear with longer lists. Home was not measured because there were no quests within 5 km.
+
 ---
 
 ## 4. New Views
@@ -332,11 +462,21 @@ Sprint 4 requires one new view per teammate. These views must be different from 
 | iOS | Photo Journal | Catalina Villacris | Shows how many of the user's completed quests have photo proof (X of Y, %), a ranking of the most documented categories, and a grid with all the proof photos, filterable by category. Tapping a photo opens a detail screen with the quest, place, category and date. Opened from Profile ▸ Photo journal. | The answer to the BQ is shown first (summary card) and the photos after, so the user sees their progress at a glance. Categories are shown as horizontal bars because they are compared with each other, and the top category is highlighted. The grid uses small downsampled thumbnails and only loads the big image in the detail, so scrolling stays smooth. The same filter chips work as a shortcut from the chart to the photos. Offline, an orange banner says which saved date is shown; photos that are not on the phone show a cloud icon instead of failing. |
 | iOS | My Stats | Daniel Reales | From Profile, users can see completed and abandoned quest counts, completion rate, distinct places visited, top categories, completion times, six months of activity and estimated distance between consecutive quest locations. | Summary cards surface the totals first, and charts show patterns across categories, Bogotá time bands and months. The distance is labeled as an estimate based on straight-line segments. |
 | iOS | Low-use Categories (BQ7) | Daniel Reales | The internal Developer Dashboard lists categories with low quest-start activity and shows weekly counts, total starts and weekly averages. | The report shows the four complete weeks used in the calculation so reviewers can interpret the average. It labels saved data with its last refresh time when offline. |
+| Android | My Stats | Juan David Gutierrez | Opened from Profile ▸ My stats. Shows completed and abandoned quests, completion rate, places visited, approximate distance, top 3 categories, active hours and quests per month for the last 6 months. | One card per topic, big numbers for totals and bars to compare. It is calculated on the phone, with no backend changes. A yellow notice with an icon marks saved data. Without completed quests it shows a message instead of empty charts. |
 
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 
 [ADD MORE SECTIONS PER NEW VIEW]
+
+**Android: Juan David Gutierrez**
+
+My Stats online (left) and offline with the saved copy (right).
+
+<p>
+<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/mystats_online.png" alt="Android My Stats online" width="260">
+<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/mystats_offline.png" alt="Android My Stats offline" width="260">
+</p>
 
 ---
 
@@ -374,6 +514,12 @@ List all the features that will be delivered in this sprint, including functiona
 | Business Insights and business code (BQ12) | Sprint 3 | iOS | Daniel Reales | The business flow uses a business code and shows category engagement insights. |
 | My Stats | Sprint 4 | iOS | Daniel Reales | The Profile view summarizes personal exploration and keeps the latest saved statistics available offline. |
 | Low-use Categories (BQ7) | Sprint 4 | iOS | Daniel Reales | The Developer Dashboard shows the internal four-week category report and supports offline access. |
+| Map / Nearby view | Sprint 2 | Android | Juan David Gutierrez | Google Map with the user's position, one pin per nearby quest and a list sorted by distance. |
+| Log in and Sign up | Sprint 2 | Android | Juan David Gutierrez and Manuela Galarza | Email and password account access, with validation, loading and error states. |
+| Telemetry queue and load time screen (BQ1) | Sprint 3 | Android | Juan David Gutierrez | Saves measurements on the phone, sends them later and shows how long Home takes to load. |
+| My Stats | Sprint 4 | Android | Juan David Gutierrez | New view with the user's quest history summary. Works offline. |
+| Inactive users insights (BQ9) and app open tracking | Sprint 4 | Android | Juan David Gutierrez | Compares inactive and active users, and records each app open. |
+| Developer view | Sprint 4 | Android | Juan David Gutierrez | Password protected screen that groups the internal BQ reports, also in release builds. |
 
 | [TO BE COMPLETED] | Sprint 2 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -392,12 +538,19 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 | BQ14: Which users whose quest activity dropped by around 30% are most likely to re-engage via personalized sponsored quests? | Manuela Ragua | Type 5 | Identifies users whose quest activity has decreased and determines which personalized sponsored quests are the most promising opportunities to re-engage them. |
 | NEW BQ15: How many of my completed quests have photo proof, and which categories have I documented the most? | Catalina Villacris | Type 2 | Shown directly to the user to reinforce the gamification loop: the journal turns each photo proof into a visible record of their adventures and motivates them to document more quests. For the business side, the share of documented quests per category shows which categories generate *verified* visits, which supports charging businesses per engagement in sponsored quests. |
 | BQ7. Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
+| BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Juan David Gutierrez (Android) | Type 3 | Brings to Android the report that iOS delivered in Sprint 3. A user is inactive after more than 14 days without opening the app, or if there is no recorded open. It compares both groups by notifications and quest history, and shows the most common age range, occupation and favorite category. It helps decide who to re-engage and how. |
 
 
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+
+**Android: Juan David Gutierrez**
+
+BQ9 result on 28/11. Inactive users abandon quests more often and finish fewer of them. The demographics and last opens of the existing users are sample data.
+
+<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/bq9_online.png" alt="Android inactive users report (BQ9)" width="260">
 
 
 ---
@@ -412,6 +565,9 @@ Specify the eventual connectivity strategies, where they were used, and why they
 | Photo Journal | iOS | Catalina Villacris | Cache → local file → network. Offline it shows the saved journal and the thumbnails saved on the phone, with the banner "You're offline. Showing your journal saved on [date]". It refreshes by itself when `NetworkMonitor` reports that the connection is back. After 5 s it warns about a slow connection, and if a request fails the saved data stays on screen. | Photo Journal view and its photo detail | The journal is the user's personal history, so it must be readable anywhere (for example while walking around the city without data), and it must never show an empty screen just because the connection dropped. |
 | My Stats | iOS | Daniel Reales | The view keeps the last saved report if the network is unavailable or a refresh fails. It displays the saved date and refreshes when the connection returns. Users can also retry. | Profile > My Stats | Users can still read their history on the go. The view explains when no saved report is available. |
 | Low-use Categories (BQ7) | iOS | Daniel Reales | The view shows the last saved report on connection loss or request failure. It displays the saved date, offers retry and refreshes when connectivity returns. | Developer Dashboard > Low-use Categories | Internal reviewers can still read the last available results. The view distinguishes an unavailable report from a valid result with zero matching categories. |
+| My Stats | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Offline · calculated on [date]", or "We couldn't load your stats" with "Try again" if there is no copy. | Profile ▸ My stats | Users can read their progress anywhere, and they know how old the data is. |
+| Inactive users insights (BQ9) | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Could not update the analysis. Showing the saved one.", or "We couldn't load the report" with "Try again" if there is no copy. | Developer view ▸ Inactive users | The team can still read the last analysis without internet. |
+| App open tracking | Android | Juan David Gutierrez | Save first, then send when there is connection and a signed in session. Nothing changes on screen. | App start | A lost open would count an active user as inactive in BQ9. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -429,6 +585,9 @@ Specify the local storage strategies, where they were used, and why they make se
 | Photo Journal thumbnails and profile avatar | iOS | Catalina Villacris | Downsampled JPEG files in Library/Caches (file name = SHA-256 of the key) | 360 px thumbnails, 1600 px detail images and the 300 px avatar | The photos can be downloaded again, so Caches is the right place (iOS can free it if it needs space). Quest photos are private, so they are deleted on log out. |
 | My Stats | iOS | Daniel Reales | It stores a JSON file per account in Application Support using `completeFileProtection` and clears it on sign-out. | Last calculated statistics and their refresh timestamp. | A compact snapshot restores the dashboard offline without storing raw quest history in the file. |
 | Low-use Categories (BQ7) | iOS | Daniel Reales | It stores a JSON file per account in Application Support using `completeFileProtection`. It clears the file on sign-out or when Supabase explicitly denies access. | The last category report and its refresh timestamp. | A saved copy supports offline review, and an explicit access denial removes the previous report. |
+| My Stats | Android | Juan David Gutierrez | JSON file `my_stats.json` in `filesDir`, written to a temporary file and then renamed. Deleted on sign out. | Last calculated statistics and their date. | It is one object read and written whole, so a file is enough. The rename avoids a half written file. |
+| Inactive users insights (BQ9) | Android | Juan David Gutierrez | JSON file `bq9_activity_insights.json` in `filesDir`, written the same way. | Last report, only with grouped data, and its date. | The report is a small snapshot that must be available offline. |
+| App open tracking | Android | Juan David Gutierrez | SharedPreferences `app_open` | Boolean `pending_app_open` | One flag fits a key-value store and survives if the app is closed. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -448,6 +607,9 @@ Specify the multi-threading strategies, where they were used, and why they make 
 | Start a quest list | iOS | Catalina Villacris | `async let` | The quest catalog and the user's completions are requested in parallel (MO4) | The two requests do not depend on each other, so the user waits for the slower one, not for both. |
 | My Stats | iOS | Daniel Reales | The view uses `async let` for independent requests and `Task.detached` for aggregation. The main actor updates the view state. | Paginated completed quests with place details and the abandoned-quest count are fetched in parallel. The calculator runs off the main actor. | The two requests can overlap, and long histories can be processed without making the interface wait on the main actor. |
 | Low-use Categories (BQ7) | iOS | Daniel Reales | The view awaits one Supabase RPC asynchronously. | Supabase computes and returns the four-week aggregates in a single request. | The interface can show loading or saved data while the server prepares the report. |
+| My Stats | Android | Juan David Gutierrez | Coroutines with 3 parallel `async` requests, `Dispatchers.Default` and `Dispatchers.IO` | Completions, quests and places are requested together. The calculation runs on `Default` and the file on `IO`. | The requests do not depend on each other, and the calculation goes through the whole history. |
+| Inactive users insights (BQ9) | Android | Juan David Gutierrez | Same pattern as My Stats | Profiles, last opens and quest history are requested together. The calculation runs on `Default` and the file on `IO`. | The calculation goes through every user, so it must not block the screen. |
+| App open tracking | Android | Juan David Gutierrez | Coroutine in the application scope with a `Mutex` | Sending the pending app open. | It finishes even if the user changes screens, and the `Mutex` avoids two sends at the same time. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
