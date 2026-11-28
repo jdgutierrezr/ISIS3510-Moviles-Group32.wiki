@@ -34,6 +34,12 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 | APK bug: the revealed Mystery Quest disappeared after opening its details. | The Mystery Quest is loaded only when Home opens or is refreshed, so the revealed quest stays. | Completed |
 | Finished quests could be assigned as Mystery Quest. | Completed quests are filtered out of the Mystery Quest options. | Completed |
 | APK bug: an offline step was unmarked after the connection came back. | When My Quests reloads, the app reapplies the actions that were still pending when the reload started, so steps done offline stay marked. | Completed |
+| BQ7 must reflect changes in the database to demonstrate that its results are dynamically calculated. | Replaced the cache-first strategy with network-first loading and corrected the RPC authorization to retrieve global aggregated statistics for the authorized account. Verified that database changes are reflected in the Android report. | Completed |
+
+
+<!--EndFragment-->
+</body>
+</html>
 
 ---
 
