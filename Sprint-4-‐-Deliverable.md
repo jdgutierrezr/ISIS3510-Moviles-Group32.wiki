@@ -176,21 +176,21 @@ Instruments recorded the quest statistics aggregation signpost at 268.93 ms for 
 
 **MO2.** Results with the old `Column`.
 
-```text
+````text
 open    janky 1.9%   p50 13 ms   p90 15 ms   p99 27 ms   slowest 27 ms
 scroll  janky 1.7%   p50  9 ms   p90 11 ms   p99 24 ms   slowest 30 ms
 memory  PSS 137.2 MB
+````
 
 **Android: Manuela Galarza**
 
 Image requests without cache, so every image comes from the network. After force stopping the app, all 8 thumbnails were downloaded again in the first visit.
 
-```text
+````text
 source    loads   avg_ms
 network       8     1075
 memory       16        0      (visits 2 and 3, same session)
-```
-```
+````
 
 ### 3.4 Optimization Implemented
 
@@ -383,6 +383,7 @@ items(state.allQuests, key = { it.id }) { quest ->
 }
 
 private val EVENT_DATE_FORMAT = DateTimeFormatter.ofPattern("EEE · h:mm a")
+````
 
 **Android: Manuela Galarza**
 
@@ -412,8 +413,6 @@ val signed = if (online && missing.isNotEmpty()) {
 } else {
     emptyMap()
 }
-```
-
 ```
 
 ### 3.6 After Optimization
@@ -649,6 +648,7 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013728_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013733_Wandr.jpg?raw=true" width="230">
+
 ---
 
 ## 5.c Eventual Connectivity Strategies
@@ -695,7 +695,8 @@ Specify the local storage strategies, where they were used, and why they make se
 | App open tracking | Android | Juan David Gutierrez | SharedPreferences `app_open` | Boolean `pending_app_open` | One flag fits a key-value store and survives if the app is closed. |
 | Photo journal | Android | Manuela Galarza | JSON file per user in `filesDir/photo_journal/<user>.json`, written to a `.tmp` file and then renamed. It checks there are 5 MB free and is deleted on log out. | The completed quests (category, has photo) and the list of photos (path, quest, place, category, date) with the date it was saved | It is one small object read and written whole, so a file is enough. The rename avoids a half written file. |
 | Photo journal images | Android | Manuela Galarza | Coil disk cache in `cacheDir/photo_journal_images` (50 MB), keyed by the storage path | Downloaded proof photos | They can be downloaded again, so the cache folder is the right place; Android can free it if it needs space. Deleted on log out because the photos are private. |
-| Delete quest | Android | Manuela Galarza | Room table `pending_quest_actions` (new type `delete`) | The quest to delete and when, until it is sent | Uses the same queue as the other quest actions, so they are sent in order. || [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Delete quest | Android | Manuela Galarza | Room table `pending_quest_actions` (new type `delete`) | The quest to delete and when, until it is sent | Uses the same queue as the other quest actions, so they are sent in order. |
+| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 ---
 
@@ -718,7 +719,8 @@ Specify the multi-threading strategies, where they were used, and why they make 
 | Photo journal | Android | Manuela Galarza | Coroutines: `Dispatchers.Default` for the statistics, `async`/`awaitAll` for the disk checks and the signing fallback, `Dispatchers.IO` for the file | Counting quests and categories, checking which photos are on disk, signing the missing ones and reading/writing the JSON | The statistics go through the whole history, and the disk checks do not depend on each other, so they run in parallel without blocking the screen. |
 | Photo journal images | Android | Manuela Galarza | Coil fetchers on `Dispatchers.IO.limitedParallelism(4)` | Downloading and decoding the photos, at most 4 at a time | Avoids filling the network on a slow connection, and the grid keeps scrolling while the photos load. |
 | BQ16 report | Android | Manuela Galarza | `coroutineScope` + 2 `async` | The two RPCs (by source and by day) | They do not depend on each other, so the screen waits for the slower one, not for both. |
-| Full size proof photo | Android | Manuela Galarza | `Dispatchers.IO` to copy the gallery image, `Dispatchers.Default` to decode, rotate and compress | Reading a full size photo and scaling it to 1600 px | A full size photo takes a moment to decode, and doing it on the main thread froze the screen. || [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Full size proof photo | Android | Manuela Galarza | `Dispatchers.IO` to copy the gallery image, `Dispatchers.Default` to decode, rotate and compress | Reading a full size photo and scaling it to 1600 px | A full size photo takes a moment to decode, and doing it on the main thread froze the screen. |
+| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 ---
 
