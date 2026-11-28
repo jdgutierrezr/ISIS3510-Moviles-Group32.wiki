@@ -185,7 +185,75 @@ static func compressForUpload(_ data: Data, maxPixelSize: Int = 1600, quality: C
 
 **iOS: Daniel Reales**
 
-The baseline builds intermediate groups and filters the history for each month. The optimized loop updates counters as it reads each completion. [Baseline calculator](https://github.com/swift-group-32/Wandr-Swift-group-32/blob/985ca1f/Wandr-Swift-group-32/Features/QuestStatistics/QuestStatistics.swift#L81-L115) · [Optimized calculator](https://github.com/swift-group-32/Wandr-Swift-group-32/blob/ae7be00/Wandr-Swift-group-32/Features/QuestStatistics/QuestStatistics.swift#L81-L124) · [Swift PR #21](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/21)
+#### My Stats aggregation before optimization
+
+The calculator built a set of places, then created and grouped separate arrays for categories and completion times.
+
+```swift
+let places = Set(completions.compactMap { $0.quest?.place?.id })
+let categoryNames = completions.compactMap { completion -> String? in
+    guard let category = completion.quest?.place?.category?
+        .trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+        !category.isEmpty else { return nil }
+    return category
+}
+let categoryCounts = Dictionary(grouping: categoryNames, by: { $0 }).mapValues(\.count)
+let categorizedCount = categoryNames.count
+let activity = Dictionary(grouping: completions.compactMap { row in
+    row.completedAt.map { TimeBand(hour: calendar.component(.hour, from: $0)) }
+}, by: { $0 }).mapValues(\.count)
+```
+
+For each of the six months, the calculator filtered the entire history again. Each filter built a temporary array just to count its elements.
+
+```swift
+months: monthStarts.map { month in
+    let count = completions.filter { completion in
+        guard let date = completion.completedAt, date >= month, date <= now else { return false }
+        return calendar.dateInterval(of: .month, for: date)?.start == month
+    }.count
+    return Month(start: month, count: count)
+}
+```
+
+#### My Stats aggregation after optimization
+
+The calculator inserts place IDs into a set and updates dictionaries for categories, time bands and months during one pass. It uses the Bogotá calendar to group the completion timestamps.
+
+```swift
+var places: Set<String> = []
+var categoryCounts: [String: Int] = [:]
+var categorizedCount = 0
+var activity: [TimeBand: Int] = [:]
+var monthCounts: [Date: Int] = [:]
+
+for completion in completions {
+    let place = completion.quest?.place
+    if let place {
+        places.insert(place.id)
+        if let category = place.category?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(),
+           !category.isEmpty {
+            categoryCounts[category, default: 0] += 1
+            categorizedCount += 1
+        }
+    }
+
+    guard let date = completion.completedAt else { continue }
+    let band = TimeBand(hour: calendar.component(.hour, from: date))
+    activity[band, default: 0] += 1
+
+    if let oldestMonth = monthStarts.first, date >= oldestMonth, date <= now,
+       let month = calendar.dateInterval(of: .month, for: date)?.start {
+        monthCounts[month, default: 0] += 1
+    }
+}
+```
+
+The report reads each monthly count from the dictionary and uses zero for months with no completions. It sorts the category counts to find the top three and calculates distance with the existing algorithm.
+
+```swift
+months: monthStarts.map { Month(start: $0, count: monthCounts[$0, default: 0]) }
+```
 
 ### 3.6 After Optimization
 
@@ -252,8 +320,8 @@ Sprint 4 requires one new view per teammate. These views must be different from 
 | iOS | Mystery Quest | Manuela Ragua | Allows users to select their current energy level and receive a quest recommendation from Supabase. The view includes loading, error, quest result and retry states. | The view was designed as a separate discovery experience from the regular personalized recommendations. The energy-level selector gives users control over the type of quest, while the random recommendation preserves the mystery aspect. Loading and error states provide clear feedback during the request. |
 | iOS | Reengagement Insights (BQ14) | Manuela Ragua | Internal business view that identifies users whose quest activity dropped by around 20–40% and displays personalized sponsored quest recommendations to support re-engagement. | The view separates internal business analysis from the user-facing recommendation flow. The report presents the activity drop, preferred category, recommended sponsored quest and reengagement likelihood in a compact format. It also supports offline access through locally stored data and refreshes automatically when connectivity is restored. |
 | iOS | Photo Journal | Catalina Villacris | Shows how many of the user's completed quests have photo proof (X of Y, %), a ranking of the most documented categories, and a grid with all the proof photos, filterable by category. Tapping a photo opens a detail screen with the quest, place, category and date. Opened from Profile ▸ Photo journal. | The answer to the BQ is shown first (summary card) and the photos after, so the user sees their progress at a glance. Categories are shown as horizontal bars because they are compared with each other, and the top category is highlighted. The grid uses small downsampled thumbnails and only loads the big image in the detail, so scrolling stays smooth. The same filter chips work as a shortcut from the chart to the photos. Offline, an orange banner says which saved date is shown; photos that are not on the phone show a cloud icon instead of failing. |
-| iOS | My Stats | Daniel Reales | From Profile, users can see completed and abandoned quest counts, completion rate, distinct places visited, top categories, completion times, six months of activity and estimated distance between consecutive quest locations. [Swift PR #21](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/21) | Summary cards surface the totals first, and charts show patterns across categories, Bogotá time bands and months. The distance is labeled as an estimate based on straight-line segments. |
-| iOS | Low-use Categories (BQ7) | Daniel Reales | The internal Developer Dashboard lists categories with low quest-start activity and shows weekly counts, total starts and weekly averages. [Swift PR #22](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/22) | The report shows the four complete weeks used in the calculation so reviewers can interpret the average. It labels saved data with its last refresh time when offline. |
+| iOS | My Stats | Daniel Reales | From Profile, users can see completed and abandoned quest counts, completion rate, distinct places visited, top categories, completion times, six months of activity and estimated distance between consecutive quest locations. | Summary cards surface the totals first, and charts show patterns across categories, Bogotá time bands and months. The distance is labeled as an estimate based on straight-line segments. |
+| iOS | Low-use Categories (BQ7) | Daniel Reales | The internal Developer Dashboard lists categories with low quest-start activity and shows weekly counts, total starts and weekly averages. | The report shows the four complete weeks used in the calculation so reviewers can interpret the average. It labels saved data with its last refresh time when offline. |
 
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
@@ -291,11 +359,11 @@ List all the features that will be delivered in this sprint, including functiona
 | Inactive users insights (BQ9) | Sprint 3 | iOS | Catalina Villacris | Business view of inactive users, with cache, local storage and offline support; it records the last app open of each user. |
 | About you and profile completion | Sprint 3 | iOS | Catalina Villacris | Form for the user's interests and preferences, and a card showing how complete the profile is. |
 | Photo Journal (photo proof BQ) | Sprint 4 | iOS | Catalina Villacris | New view with the share of completed quests that have photo proof, the most documented categories and a filterable gallery of proof photos. Works offline. |
-| Post-quest ratings and reviews | Sprint 2 | iOS | Daniel Reales | Users can rate and review a place after completing a quest. [Swift PR #3](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/3) |
-| Map activity by neighborhood (BQ11) | Sprint 2 | iOS | Daniel Reales | The map shows quest activity by neighborhood. [Swift PR #5](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/5) |
-| Business Insights and business code (BQ12) | Sprint 3 | iOS | Daniel Reales | The business flow uses a business code and shows category engagement insights. [Swift PR #12](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/12) |
-| My Stats | Sprint 4 | iOS | Daniel Reales | The Profile view summarizes personal exploration and keeps the latest saved statistics available offline. [Issue #87](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/issues/87) · [Swift PR #21](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/21) |
-| Low-use Categories (BQ7) | Sprint 4 | iOS | Daniel Reales | The Developer Dashboard shows the internal four-week category report and supports offline access. [Issue #94](https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/issues/94) · [Swift PR #22](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/22) |
+| Post-quest ratings and reviews | Sprint 2 | iOS | Daniel Reales | Users can rate and review a place after completing a quest. |
+| Map activity by neighborhood (BQ11) | Sprint 2 | iOS | Daniel Reales | The map shows quest activity by neighborhood. |
+| Business Insights and business code (BQ12) | Sprint 3 | iOS | Daniel Reales | The business flow uses a business code and shows category engagement insights. |
+| My Stats | Sprint 4 | iOS | Daniel Reales | The Profile view summarizes personal exploration and keeps the latest saved statistics available offline. |
+| Low-use Categories (BQ7) | Sprint 4 | iOS | Daniel Reales | The Developer Dashboard shows the internal four-week category report and supports offline access. |
 
 | [TO BE COMPLETED] | Sprint 2 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -313,7 +381,7 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 |---|---|---|---|
 | BQ14: Which users whose quest activity dropped by around 30% are most likely to re-engage via personalized sponsored quests? | Manuela Ragua | Type 5 | Identifies users whose quest activity has decreased and determines which personalized sponsored quests are the most promising opportunities to re-engage them. |
 | NEW BQ15: How many of my completed quests have photo proof, and which categories have I documented the most? | Catalina Villacris | Type 2 | Shown directly to the user to reinforce the gamification loop: the journal turns each photo proof into a visible record of their adventures and motivates them to document more quests. For the business side, the share of documented quests per category shows which categories generate *verified* visits, which supports charging businesses per engagement in sponsored quests. |
-| BQ7. Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. [Kotlin PR #58](https://github.com/jdgutierrezr/wandr-android/pull/58) · [Swift PR #22](https://github.com/swift-group-32/Wandr-Swift-group-32/pull/22) |
+| BQ7. Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
 
 
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -385,8 +453,8 @@ Specify the caching strategies, where they were used, and why they make sense.
 | Reengagement Insights (BQ14) | iOS | Manuela Ragua | NSCache with 5-minute validity | ReengagementInsightsReport and individual ReengagementRecommendation objects | Avoids unnecessary backend requests when the report is still fresh and allows the report to be displayed quickly. |
 | Photo Journal | iOS | Catalina Villacris | `NSCache` per user with 5-minute validity | The last Photo Journal report | Going back and forth between Profile and the journal does not repeat the request. After 5 minutes it updates in the background while the cached data is shown. |
 | Photo Journal thumbnails and profile avatar | iOS | Catalina Villacris | `NSCache` with a 40 MB cost limit (decoded bytes) + disk copy | Decoded thumbnails, detail images and the avatar | Images appear in the first frame when they are in memory. iOS empties the cache under memory pressure. Signed URLs are only requested for photos that are not on the phone yet. |
-| My Stats | iOS | Daniel Reales | An in-memory snapshot is valid for five minutes per account. Manual refresh bypasses it, and quest completion or abandonment invalidates it. | The computed My Stats report. | Reopening My Stats can reuse recent results. Finishing or abandoning a quest makes the next load reflect the new history. |
-| Low-use Categories (BQ7) | iOS | Daniel Reales | The view reuses the signed-in account’s saved report for five minutes. Manual refresh and reconnection trigger a fresh request. | The last category report and its refresh timestamp. | Reopening the view avoids a duplicate RPC while the previous report is fresh. |
+| My Stats | iOS | Daniel Reales | The shared `QuestStatisticsStore` uses a Swift dictionary typed `[UUID: QuestStatistics]`, keyed by account UUID. It treats an entry as fresh for five minutes based on `updatedAt`. Manual refresh bypasses the cache. Completing or abandoning a quest clears the dictionary. | Each entry contains the computed report and its refresh timestamp. The store can also read the account’s JSON snapshot from Application Support. | Reopening My Stats can reuse a fresh in-memory result. If there is no fresh entry, the saved snapshot can remain visible while the app refreshes online or when the device is offline. |
+| Low-use Categories (BQ7) | iOS | Daniel Reales | `LowUseCategoriesStore` uses a file-backed cache with one `<account UUID>.json` file per account in `Application Support/LowUseCategories`. The view model keeps one optional `LowUseCategoriesReport` for the displayed account and reuses it for five minutes based on `updatedAt`. Manual refresh and reconnection bypass the freshness check. | The cached report contains the category totals, weekly averages, four weekly counts and its refresh timestamp. | Reopening the view can load the saved report and skip a duplicate RPC while it is fresh. The saved report can also be shown offline after the five-minute window. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
