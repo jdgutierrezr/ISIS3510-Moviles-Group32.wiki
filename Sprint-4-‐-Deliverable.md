@@ -738,3 +738,8 @@ Specify the caching strategies, where they were used, and why they make sense.
 | Photo journal | Android | Manuela Galarza | Report in memory for 5 minutes, then the JSON file | The last Photo journal report | Going back and forth between Profile and the journal does not repeat the request. After 5 minutes it updates while the saved data is shown. |
 | Photo journal images | Android | Manuela Galarza | Two levels: memory (40 MB) + disk (50 MB), keyed by storage path, not by signed URL | 360 px thumbnails and 1600 px detail images | A signed URL changes every time, so a URL key would never match. With the path as key, a photo already on the phone is never downloaded or signed again (see 3. Micro-optimization). |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+
+# Ethics Video and Project Board
+
+Project Board: https://github.com/users/jdgutierrezr/projects/6
+Ethics Video
