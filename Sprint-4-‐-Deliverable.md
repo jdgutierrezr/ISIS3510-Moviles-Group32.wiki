@@ -28,7 +28,7 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 | Feedback from Sprint 3 | Change implemented in Sprint 4 | Status |
 |---|---|---|
 | A regular user should not have access to the Business Question views. | Moved the Business Question reports to a Developer view protected with a password. | Completed |
-| The no connection messages should be more highlighted and visible. | Added a yellow notice with a border and an offline icon to My Stats and Inactive users (BQ9). | Completed in the Sprint 4 views |
+| The no connection messages should be more highlighted and visible. | Added a yellow notice with a border and an offline icon to My Stats and Inactive users (BQ9). | Completed |
 
 ---
 
