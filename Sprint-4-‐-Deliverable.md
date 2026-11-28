@@ -37,9 +37,6 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 | BQ7 must reflect changes in the database to demonstrate that its results are dynamically calculated. | Replaced the cache-first strategy with network-first loading and corrected the RPC authorization to retrieve global aggregated statistics for the authorized account. Verified that database changes are reflected in the Android report. | Completed |
 
 
-<!--EndFragment-->
-</body>
-</html>
 
 ---
 
