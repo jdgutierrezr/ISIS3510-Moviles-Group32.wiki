@@ -25,6 +25,11 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 
 ### Android
 
+| Feedback from Sprint 3 | Change implemented in Sprint 4 | Status |
+|---|---|---|
+| A regular user should not have access to the Business Question views. | Moved the Business Question reports to a Developer view protected with a password. | Completed |
+| The no connection messages should be more highlighted and visible. | Added a yellow notice with a border and an offline icon to My Stats and Inactive users (BQ9). | Completed in the Sprint 4 views |
+
 ---
 
 ## 2. Value Proposition
@@ -71,7 +76,7 @@ For the business side, BQ9 shows who stops using the app. In our current data (p
 
 Describe the performance problem identified in the application and explain why it was selected for optimization.
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 When a user uploads a photo (photo proof of a quest step, or profile photo), the app compressed it with `UIImage(data:)!.jpegData(compressionQuality:)`. `ActiveQuestService` and `ProfilePhotoService` run on the main actor (the project's default isolation), so the image was fully decoded and re-encoded **on the main thread**, at its original resolution. This blocks the UI while the user is interacting with the screen, and uploads a file much bigger than needed (the avatar is shown at most at ~300 pt). It was selected because it is in the core flow of the app (completing a quest) and in the profile.
 
@@ -93,12 +98,12 @@ My Stats walked the same completion history several times to count places, categ
 - Device: [TO BE COMPLETED]
 - Profiling tool: [TO BE COMPLETED]
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 - **Scenario:** change the profile photo using the same photo taken with the iPhone camera (1467 KB), once with the old code and once with the new one. The quest photo proof uses the same function (`ImageDownsampler.compressForUpload`), with 1600 px instead of 800 px.
 - **Platform:** iOS
 - **Device:** iPhone 17, iOS 27.2.1
-- **Profiling tool:** time measured inside the app with `ContinuousClock` and an `OSSignposter` interval ("Compress proof photo", visible in Instruments ▸ Points of Interest). The switch `ActiveQuestService.measureLegacyCompression` runs the old code to take the "before" numbers.
+- **Profiling tool:** time measured inside the app with `ContinuousClock` and an `OSSignposter` interval ("Compress proof photo", visible in Instruments > Points of Interest). The switch `ActiveQuestService.measureLegacyCompression` runs the old code to take the "before" numbers.
 
 **iOS: Daniel Reales**
 
@@ -122,7 +127,7 @@ Describe the performance before implementing the optimization.
 
 [PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 The photo was decoded and encoded on the main thread at full resolution: **50 ms of processing, all of it blocking the main thread** (about 3 frames at 60 Hz in which the UI cannot draw or respond), and an **807 KB** file was uploaded for an image that is shown as a small avatar.
 
@@ -167,7 +172,7 @@ Describe:
 - Why the change should improve performance.
 - Which feature or component was affected.
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 - **What was changed:** `ImageDownsampler.compressForUpload` creates a downsampled image directly with ImageIO (`CGImageSourceCreateThumbnailAtIndex`, max 800 px for the avatar and 1600 px for quest proofs) and encodes it inside `Task.detached(priority: .userInitiated)`.
 - **Why it improves performance:** ImageIO only decodes the pixels it needs, so there is less work, and that work runs on a background thread, so the main thread stays free to draw. The smaller image also produces a much smaller file to upload.
@@ -189,7 +194,7 @@ The calculator now counts distinct places, categories, activity periods and mont
 
 Add the relevant code supporting the optimization.
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 ```swift
 // Before (ActiveQuestService, main actor)
@@ -347,7 +352,7 @@ private val EVENT_DATE_FORMAT = DateTimeFormatter.ofPattern("EEE · h:mm a")
 
 Describe the performance after implementing the optimization.
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 Processing went down to **21 ms** and it runs on a background thread, so the **main thread is blocked 0 ms**. The uploaded file went from 807 KB to **71 KB**, which also makes the upload faster on mobile data.
 
@@ -400,7 +405,7 @@ memory  PSS 140.2 MB
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 
-* **iOS – Catalina Villacris**
+**iOS: Catalina Villacris**
 
 | Metric | Before | After | Improvement |
 |---|---|---|---|
@@ -456,23 +461,14 @@ Sprint 4 requires one new view per teammate. These views must be different from 
 |---|---|---|---|---|
 | iOS | Mystery Quest | Manuela Ragua | Allows users to select their current energy level and receive a quest recommendation from Supabase. The view includes loading, error, quest result and retry states. | The view was designed as a separate discovery experience from the regular personalized recommendations. The energy-level selector gives users control over the type of quest, while the random recommendation preserves the mystery aspect. Loading and error states provide clear feedback during the request. |
 | iOS | Reengagement Insights (BQ14) | Manuela Ragua | Internal business view that identifies users whose quest activity dropped by around 20–40% and displays personalized sponsored quest recommendations to support re-engagement. | The view separates internal business analysis from the user-facing recommendation flow. The report presents the activity drop, preferred category, recommended sponsored quest and reengagement likelihood in a compact format. It also supports offline access through locally stored data and refreshes automatically when connectivity is restored. |
-| iOS | Photo Journal | Catalina Villacris | Shows how many of the user's completed quests have photo proof (X of Y, %), a ranking of the most documented categories, and a grid with all the proof photos, filterable by category. Tapping a photo opens a detail screen with the quest, place, category and date. Opened from Profile ▸ Photo journal. | The answer to the BQ is shown first (summary card) and the photos after, so the user sees their progress at a glance. Categories are shown as horizontal bars because they are compared with each other, and the top category is highlighted. The grid uses small downsampled thumbnails and only loads the big image in the detail, so scrolling stays smooth. The same filter chips work as a shortcut from the chart to the photos. Offline, an orange banner says which saved date is shown; photos that are not on the phone show a cloud icon instead of failing. |
+| iOS | Photo Journal | Catalina Villacris | Shows how many of the user's completed quests have photo proof (X of Y, %), a ranking of the most documented categories, and a grid with all the proof photos, filterable by category. Tapping a photo opens a detail screen with the quest, place, category and date. Opened from Profile > Photo journal. | The answer to the BQ is shown first (summary card) and the photos after, so the user sees their progress at a glance. Categories are shown as horizontal bars because they are compared with each other, and the top category is highlighted. The grid uses small downsampled thumbnails and only loads the big image in the detail, so scrolling stays smooth. The same filter chips work as a shortcut from the chart to the photos. Offline, an orange banner says which saved date is shown; photos that are not on the phone show a cloud icon instead of failing. |
 | iOS | My Stats | Daniel Reales | From Profile, users can see completed and abandoned quest counts, completion rate, distinct places visited, top categories, completion times, six months of activity and estimated distance between consecutive quest locations. | Summary cards surface the totals first, and charts show patterns across categories, Bogotá time bands and months. The distance is labeled as an estimate based on straight-line segments. |
 | iOS | Low-use Categories (BQ7) | Daniel Reales | The internal Developer Dashboard lists categories with low quest-start activity and shows weekly counts, total starts and weekly averages. | The report shows the four complete weeks used in the calculation so reviewers can interpret the average. It labels saved data with its last refresh time when offline. |
-| Android | My Stats | Juan David Gutierrez | Opened from Profile ▸ My stats. Shows completed and abandoned quests, completion rate, places visited, approximate distance, top 3 categories, active hours and quests per month for the last 6 months. | One card per topic, big numbers for totals and bars to compare. It is calculated on the phone, with no backend changes. A yellow notice with an icon marks saved data. Without completed quests it shows a message instead of empty charts. |
+| Android | My Stats | Juan David Gutierrez | Opened from Profile > My stats. Shows completed and abandoned quests, completion rate, places visited, approximate distance, top 3 categories, active hours and quests per month for the last 6 months. | One card per topic, big numbers for totals and bars to compare. It is calculated on the phone, with no backend changes. A yellow notice with an icon marks saved data. Without completed quests it shows a message instead of empty charts. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 
 [ADD MORE SECTIONS PER NEW VIEW]
-
-**Android: Juan David Gutierrez**
-
-My Stats online (left) and offline with the saved copy (right).
-
-<p>
-<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/mystats_online.png" alt="Android My Stats online" width="260">
-<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/mystats_offline.png" alt="Android My Stats offline" width="260">
-</p>
 
 ---
 
@@ -532,18 +528,12 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 |---|---|---|---|
 | BQ14: Which users whose quest activity dropped by around 30% are most likely to re-engage via personalized sponsored quests? | Manuela Ragua | Type 5 | Identifies users whose quest activity has decreased and determines which personalized sponsored quests are the most promising opportunities to re-engage them. |
 | NEW BQ15: How many of my completed quests have photo proof, and which categories have I documented the most? | Catalina Villacris | Type 2 | Shown directly to the user to reinforce the gamification loop: the journal turns each photo proof into a visible record of their adventures and motivates them to document more quests. For the business side, the share of documented quests per category shows which categories generate *verified* visits, which supports charging businesses per engagement in sponsored quests. |
-| BQ7. Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
-| BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Juan David Gutierrez (Android) | Type 3 | Brings to Android the report that iOS delivered in Sprint 3. A user is inactive after more than 14 days without opening the app, or if there is no recorded open. It compares both groups by notifications and quest history, and shows the most common age range, occupation and favorite category. It helps decide who to re-engage and how. |
+| BQ7: Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
+| BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Juan David Gutierrez | Type 3 | Brings to Android the report that iOS delivered in Sprint 3. A user is inactive after more than 14 days without opening the app, or if there is no recorded open. It compares both groups by notifications and quest history, and shows the most common age range, occupation and favorite category. It helps decide who to re-engage and how. The demographics and last opens of existing users are sample data. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-
-**Android: Juan David Gutierrez**
-
-BQ9 result on 28/11. Inactive users abandon quests more often and finish fewer of them. The demographics and last opens of the existing users are sample data.
-
-<img src="https://raw.githubusercontent.com/wiki/jdgutierrezr/ISIS3510-Moviles-Group32/images/sprint4/bq9_online.png" alt="Android inactive users report (BQ9)" width="260">
 
 
 ---
@@ -558,8 +548,8 @@ Specify the eventual connectivity strategies, where they were used, and why they
 | Photo Journal | iOS | Catalina Villacris | Cache → local file → network. Offline it shows the saved journal and the thumbnails saved on the phone, with the banner "You're offline. Showing your journal saved on [date]". It refreshes by itself when `NetworkMonitor` reports that the connection is back. After 5 s it warns about a slow connection, and if a request fails the saved data stays on screen. | Photo Journal view and its photo detail | The journal is the user's personal history, so it must be readable anywhere (for example while walking around the city without data), and it must never show an empty screen just because the connection dropped. |
 | My Stats | iOS | Daniel Reales | The view keeps the last saved report if the network is unavailable or a refresh fails. It displays the saved date and refreshes when the connection returns. Users can also retry. | Profile > My Stats | Users can still read their history on the go. The view explains when no saved report is available. |
 | Low-use Categories (BQ7) | iOS | Daniel Reales | The view shows the last saved report on connection loss or request failure. It displays the saved date, offers retry and refreshes when connectivity returns. | Developer Dashboard > Low-use Categories | Internal reviewers can still read the last available results. The view distinguishes an unavailable report from a valid result with zero matching categories. |
-| My Stats | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Offline · calculated on [date]", or "We couldn't load your stats" with "Try again" if there is no copy. | Profile ▸ My stats | Users can read their progress anywhere, and they know how old the data is. |
-| Inactive users insights (BQ9) | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Could not update the analysis. Showing the saved one.", or "We couldn't load the report" with "Try again" if there is no copy. | Developer view ▸ Inactive users | The team can still read the last analysis without internet. |
+| My Stats | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Offline · calculated on [date]", or "We couldn't load your stats" with "Try again" if there is no copy. | Profile > My stats | Users can read their progress anywhere, and they know how old the data is. |
+| Inactive users insights (BQ9) | Android | Juan David Gutierrez | Network first, saved copy as fallback. It reloads when the connection returns. Offline it shows "Could not update the analysis. Showing the saved one.", or "We couldn't load the report" with "Try again" if there is no copy. | Developer view > Inactive users | The team can still read the last analysis without internet. |
 | App open tracking | Android | Juan David Gutierrez | Save first, then send when there is connection and a signed in session. Nothing changes on screen. | App start | A lost open would count an active user as inactive in BQ9. |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
