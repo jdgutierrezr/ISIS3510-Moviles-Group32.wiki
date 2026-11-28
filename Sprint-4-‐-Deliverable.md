@@ -74,6 +74,12 @@ The quest flow is where the user actually goes out: they start a quest, check ea
 
 For the business side, the share of quests with photo proof is the evidence of *verified* visits that supports charging businesses per engagement in sponsored quests. BQ16 measures how fast the journal shows the photos: in our data 79.5% of the thumbnails came from the cache, so the photos appear almost at once and without spending mobile data.
 
+**Android: Sharik Galviz**
+
+Sponsored Quest Opportunities brings the Sprint 3 iOS BQ13 implementation to Android. The user sees their monthly completed-quest count and active sponsored opportunities if they have completed at least five quests and have never attempted a sponsored quest. The Notifications view provides an in-app channel, with a badge in Home, read-state controls and offline synchronization. This connects active explorers with sponsored activities and supports the proposed sponsorship model without claiming that sponsorship revenue has already been generated.
+
+The feature uses existing completion records, sponsored quest attempts, active sponsored quests and notification read status. In a functional test, a user with five completed quests received multiple sponsored recommendations. The shared Supabase RPC evaluates eligibility and creates a targeted notification; Android adds a local seven-day cooldown after successful creation and a per-user opt-out. In-app delivery is a reasonable initial choice for active users, but no comparative conversion data for email or push notifications was collected. No backend changes or additional sponsor-facing personal data collection were introduced.
+
 ---
 
 ## 3. Micro-Optimization Strategies
@@ -100,6 +106,11 @@ My Stats walked the same completion history several times to count places, categ
 **Android: Manuela Galarza**
 
 The Photo journal shows the proof photos stored in Supabase Storage through **signed URLs**. A signed URL is a different string every time it is signed, so an image loader keyed by URL cannot reuse what it already downloaded. Every time the user restarted the app and opened the journal, every photo was signed and downloaded again: about one second per photo with the grid full of spinners, and mobile data spent on files that had not changed. It was selected because the journal is a new Sprint 4 view and the photos are its main content.
+
+**Android: Sharik Galviz**
+
+- **MO1, Batch notification read updates.** The repository sent one remote update and wrote one local snapshot for every pending read ID. This increases synchronization latency when several notifications are marked as read offline. A batch request reduces repeated network round trips and persistence operations.
+- **MO2, Cache-first local access.** The repository repeatedly read and deserialized the same per-user JSON snapshot, even when a persisted copy was already present in memory. This was selected because opening Notifications and applying read actions repeatedly access the local snapshot.
 
 ### 3.2 Profiling Scenario
 
@@ -138,6 +149,13 @@ We compared commits `985ca1f` and `ae7be00` in an isolated iOS harness on an iPh
 - **Build:** debug
 - **Profiling tools:** Android Studio App Inspection (Network Inspector) and the app's own telemetry: each image load records `journal_photo_load` with its duration and Coil's `DataSource` (`memory`, `disk` or `network`), the same data BQ16 uses.
 
+**Android: Sharik Galviz**
+
+- **Platform/device:** Android, Samsung SM-A546E, Android 16 (API 36), physical device, debug build.
+- **Measurement tools:** manual instrumentation with Kotlin `TimeSource.Monotonic` and Android Studio Logcat (`BQ13_PERFORMANCE`, `BQ13_CACHE_PERFORMANCE`). No dedicated CPU profiling trace was completed.
+- **MO1 scenario:** mark 16 unread notifications as read while offline, restore connectivity and measure the pending-read synchronization. Compare one successful run per version; failed attempts are reported separately.
+- **MO2 scenario:** restart the app and repeatedly open Notifications from Home, keeping the list at 18 notifications. Compare six recorded local-access operations per version, separating the first disk read from subsequent accesses.
+- The counters measure application-level remote calls, logical file reads and deserializations, not transport-level packets or physical disk I/O.
 
 ### 3.3 Before Optimization
 
@@ -192,6 +210,18 @@ network       8     1075
 memory       16        0      (visits 2 and 3, same session)
 ````
 
+**Android: Sharik Galviz**
+
+**MO1.** One successful synchronization of 16 pending reads required 16 remote calls and 3306 ms. An earlier failed attempt left all 16 IDs pending.
+
+```text
+strategy=BEFORE pending=16 requests=1 successful=0 remaining=16 duration_ms=61
+strategy=BEFORE pending=16 requests=16 successful=16 remaining=0 duration_ms=3306
+```
+
+**MO2.** All six accesses read the JSON file and deserialized 18 notifications. Recorded durations in microseconds: `12882, 5559, 5198, 4999, 3573, 4417`. The first read was slower than later reads; the overall mean was 6104.67 µs.
+
+
 ### 3.4 Optimization Implemented
 
 [TO BE COMPLETED]
@@ -226,6 +256,11 @@ The calculator now counts distinct places, categories, activity periods and mont
   - The grid decodes 360 px thumbnails; only the detail loads 1600 px. At most 4 downloads at a time.
 - **Why it improves performance:** a photo already on the phone is read from disk or memory without asking Supabase for a URL or downloading it again.
 - **Affected feature/component:** Photo journal (`PhotoJournalImages`, `PhotoJournalRepository.links()`, `PhotoJournalScreen`).
+
+**Android: Sharik Galviz**
+
+- **MO1:** replaced sequential pending-read updates with `markAsReadBatch`, filtering by the authenticated user and the exact pending notification IDs. A successful batch persists the updated pending set once; a failed operation retains the IDs for retry. The shared backend and iOS code remain unchanged.
+- **MO2:** `FileNotificationCache.readLocal` now checks the per-user memory map under a `Mutex` before switching to `Dispatchers.IO`. On a miss it checks again under the lock, reads the persisted JSON and stores the result in memory. This avoids repeated file reads and decoding without changing the network-first policy when opening Notifications.
 
 ### 3.5 Supporting Code
 
@@ -415,6 +450,71 @@ val signed = if (online && missing.isNotEmpty()) {
 }
 ```
 
+**Android: Sharik Galviz**
+
+#### MO1 — Batch notification updates
+
+File: `app/src/main/java/com/kotlin/wandr/data/repository/NotificationRepository.kt` (`synchronizePendingReads`, relevant excerpts).
+
+```kotlin
+// Before: one request and one cache write per pending ID
+for (notificationId in entry.pendingReadIds) {
+    remote.markAsRead(userId = entry.userId, notificationId = notificationId)
+    current = current.copy(pendingReadIds = current.pendingReadIds - notificationId)
+    cache.write(current)
+}
+```
+
+```kotlin
+// After: one batch request and one cache write
+remote.markAsReadBatch(
+    userId = entry.userId,
+    notificationIds = entry.pendingReadIds,
+)
+check(remote.currentUserId() == entry.userId) { "User session changed." }
+val synchronized = entry.copy(pendingReadIds = emptySet())
+cache.write(synchronized)
+current = synchronized
+```
+
+File: `app/src/main/java/com/kotlin/wandr/data/remote/datasource/NotificationRemoteDataSource.kt` (`markAsReadBatch`, excerpt).
+
+```kotlin
+supabase.from("notifications").update({ set("read_status", true) }) {
+    filter {
+        eq("user_id", userId)
+        eq("read_status", false)
+        isIn("id", notificationIds.toList())
+    }
+}
+```
+
+#### MO2 — Cache-first local access
+
+File: `app/src/main/java/com/kotlin/wandr/data/local/NotificationCache.kt` (`readLocal`, relevant excerpts).
+
+```kotlin
+// Before: reads and decodes the persisted file on each successful call
+val entry = json.decodeFromString(
+    NotificationCacheEntry.serializer(),
+    AtomicFile(file).readFully().decodeToString(),
+)
+memoryCache[userId] = entry
+```
+
+```kotlin
+// After: early return from memory before disk work
+val cached = mutex.withLock { memoryCache[userId] }
+if (cached != null && cached.userId == userId) {
+    // Performance logging omitted from this excerpt.
+    return cached
+}
+// On a miss, switch to Dispatchers.IO, recheck under the mutex,
+// and read and decode the persisted snapshot only if necessary.
+```
+
+The instrumentation uses `TimeSource.Monotonic.markNow()` and records elapsed milliseconds for synchronization and microseconds for local access. The excerpts omit surrounding error handling and logging for clarity.
+
 ### 3.6 After Optimization
 
 [TO BE COMPLETED]
@@ -482,6 +582,21 @@ Over the whole testing period, BQ16 shows that 79.5% of the thumbnails came from
 
 <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013733_Wandr.jpg?raw=true" alt="BQ16 report" width="260">
 
+**Android: Sharik Galviz**
+
+**MO1.** The successful batch handled 16 pending reads in 443 ms with one remote call. A failed batch retained all 16 IDs for retry.
+
+```text
+strategy=AFTER pending=16 requests=1 successful=0 remaining=16 duration_ms=58
+strategy=AFTER pending=16 requests=1 successful=16 remaining=0 duration_ms=443
+```
+
+<img width="1366" height="294" alt="image" src="https://github.com/user-attachments/assets/7ef947d2-849d-48aa-97da-205dd897d466" />
+
+**MO2.** After the initial disk access (27757 µs), the next five calls used memory and reported `17, 18, 17, 16, 15` µs. Each returned 18 notifications. Five file reads and five deserializations were avoided.
+
+<img width="1368" height="496" alt="image" src="https://github.com/user-attachments/assets/b57b8a3a-a312-42ff-bafd-767703b79416" />
+
 ### 3.7 Before vs. After
 
 | Metric | Before | After | Improvement |
@@ -546,6 +661,33 @@ MO1 gave a clear improvement. MO2 gave a small one, only in the p50 when opening
 
 The gain is in the case that happens in real use: closing the app and opening the journal later. Inside one session both versions reuse the image in memory. The 360 px thumbnails and the limit of 4 downloads are part of the change, but we did not measure them separately.
 
+**Android: Sharik Galviz**
+
+**MO1 — Batch notification updates**
+
+| Metric | Before | After | Improvement |
+|---|---:|---:|---|
+| Pending IDs | 16 | 16 | Same workload |
+| Remote calls | 16 | 1 | 93.75% fewer |
+| Observed synchronization time | 3306 ms | 443 ms | 86.60% lower (7.46× speedup) |
+| Remaining pending IDs | 0 | 0 | Same reported result |
+| Local writes during successful synchronization (from code) | 16 | 1 | 93.75% fewer |
+
+For one notification, the baseline was 186 ms and the optimized measurements were 207 and 209 ms; no latency improvement was observed for that case. The principal benefit is batching multiple pending IDs. The results are from one comparable successful batch per version, not an average. A successful remote call and an empty pending set do not independently prove that all database rows changed. Additional remote-state verification and large-batch testing remain pending.
+
+**MO2 — Cache-first local access**
+
+| Metric | Before | After | Improvement |
+|---|---:|---:|---|
+| Logical disk reads (six accesses) | 6 | 1 | 83.33% fewer |
+| JSON deserializations | 6 | 1 | 83.33% fewer |
+| Mean access time (all six) | 6104.67 µs | 4640 µs | 23.99% lower |
+| Mean after first access | 4749.20 µs | 16.60 µs | 99.65% lower (about 286×) |
+| Median access time | 5098.50 µs | 17 µs | Lower observed latency |
+| First disk access | 12882 µs | 27757 µs | Slower in this run |
+
+The warm-cache benefit is clear in the operation counters. The BEFORE timer began inside the IO dispatcher and lock, whereas the AFTER timer began before the lock and possible dispatcher switch; timings are therefore indicative rather than strictly equivalent. These are local access measurements, not end-to-end screen latency or CPU time. Dedicated profiler traces were not collected, and full post-optimization regression testing remains pending.
+
 ---
 
 ## 4. New Views
@@ -562,7 +704,9 @@ Sprint 4 requires one new view per teammate. These views must be different from 
 | Android | My Stats | Juan David Gutierrez | Opened from Profile > My stats. Shows completed and abandoned quests, completion rate, places visited, approximate distance, top 3 categories, active hours and quests per month for the last 6 months. | One card per topic, big numbers for totals and bars to compare. It is calculated on the phone, with no backend changes. A yellow notice with an icon marks saved data. Without completed quests it shows a message instead of empty charts. |
 | Android | Photo journal | Manuela Galarza | Opened from Profile > Photo journal (mirror of the iOS view). Shows how many completed quests have photo proof (X of Y, %), the most documented categories with the top one highlighted, and a grid with every proof photo, filterable by category. Tapping a photo opens a sheet with the photo in 1600 px, quest, place, category and date. | Same rules as iOS so both apps show the same numbers: only completed quests, a photo is a non blank proof, a repeated photo counts once, category from the place. The answer comes first and the photos after. Small thumbnails in the grid, big image only in the detail. Offline, a notice says which saved date is shown and photos not on the phone show a cloud icon. Each photo shows a spinner while it loads. |
 | Android | Completed quests | Manuela Galarza | Opened from a card in Profile. Lists the completed quests with date and XP; each one opens its details, where the steps show as done and the quest can be deleted. | It was a long list inside Profile; now Profile shows a card with the count and the list has its own screen. It reads from Room, so it works offline. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Android | Sponsored Quest Opportunities (BQ13) | Sharik Galviz | Profile entry opens the user's monthly activity and active sponsored quest recommendations when eligible. | Activity summary first, sponsor and duration on each card, reason for recommendation, existing quest-detail navigation, saved-data notice and retry. |
+| Android | Notifications | Sharik Galviz | Home bell opens a list of notifications with read controls, relative timestamps and sponsored notification preferences. | Red unread badge, type-specific icons, shared reactive state, individual and bulk read actions, offline and pending-sync notices. |
+
 
 
 **Android: Photo journal**
@@ -624,11 +768,14 @@ List all the features that will be delivered in this sprint, including functiona
 | Full size proof photo and gallery picker | Sprint 4 | Android | Manuela Galarza | The proof photo is taken at full size, or chosen from the gallery. |
 | Completed quests view | Sprint 4 | Android | Manuela Galarza | Completed quests moved from Profile to their own view; each one opens its details with the steps marked as done. |
 | Delete quest | Sprint 4 | Android | Manuela Galarza | Deletes the user's progress on a quest so it goes back to not started, without counting as given up. For a completed quest its XP is taken back. Works offline. |
-| [TO BE COMPLETED] | Sprint 2 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | Sprint 4 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | Sprint 4 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Home / Discovery view and Mystery Quest filters | Sprint 2 | Android | Sharik Galviz | Nearby quests and discovery filters. |
+| Explore / Discover and bottom tab navigation | Sprint 2 | Android | Sharik Galviz | Browse quests and events and navigate between main screens. |
+| Low-use categories analytics (BQ7) | Sprint 3 | Android | Sharik Galviz | Aggregated category-usage report for the last four complete weeks, with saved report fallback. |
+| Mystery Quest cache and persistent Home filters | Sprint 3 | Android | Sharik Galviz | Reuses recommendations and saves energy and radius preferences. |
+| Explore search and category filtering | Sprint 3 | Android | Sharik Galviz | Debounced local filtering on a background dispatcher. |
+| Sponsored Quest Opportunities (BQ13) | Sprint 4 | Android | Sharik Galviz | Identifies eligible active users and shows sponsored quest recommendations with offline fallback. |
+| Notifications and targeted BQ13 generation | Sprint 4 | Android | Sharik Galviz | Home unread badge, notification tray, offline read synchronization, existing BQ13 RPC, local cooldown and opt-out. |
+
 
 ---
 
@@ -643,9 +790,7 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 | BQ7: Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Juan David Gutierrez | Type 3 | Brings to Android the report that iOS delivered in Sprint 3. A user is inactive after more than 14 days without opening the app, or if there is no recorded open. It compares both groups by notifications and quest history, and shows the most common age range, occupation and favorite category. It helps decide who to re-engage and how. The demographics and last opens of existing users are sample data. |
 | NEW BQ16: How long does the Photo journal take on average to show a photo, and what share comes from the cache (memory or disk) instead of the network? | Manuela Galarza | Type 1 | It measures what the user waits for in the journal and whether the cache is doing its job. Each image load records `journal_photo_load` with its duration, source and size (thumbnail or full). The RPCs `get_journal_photo_load` and `get_journal_photo_load_daily` compute the average, p95 and share per source, and per day. It is shown in Developer view > BQ16. In our data, 79.5% of the thumbnails came from the cache (17 ms from disk vs 2114 ms from the network). |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| BQ13: What characteristics do highly active users (5+ completed quests per month) who have not tried a sponsored quest have, and how should we notify them? | Sharik Galviz (Android port of Manuela Ragua's Sprint 3 BQ13) | Type 3 | Identifies highly active users who have not tried sponsored quests and provides a targeted sponsored quest opportunity notification. In-app is the implemented channel; no empirical email/push comparison or population-wide characterization was conducted. |
 
 <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013728_Wandr.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/Screenshot_20261128_013733_Wandr.jpg?raw=true" width="230">
 
@@ -667,7 +812,9 @@ Specify the eventual connectivity strategies, where they were used, and why they
 | Photo journal | Android | Manuela Galarza | Memory → file → network. Offline it shows the saved journal with "You're offline. Showing your journal saved on [date]" and the photos already on the phone; the others show a cloud icon. It reloads by itself when the connection returns. After 5 s it warns about a slow connection, and if a refresh fails the current journal stays on screen. | Profile > Photo journal | It is the user's personal history, so it must be readable anywhere and never go blank because the connection dropped. |
 | Delete quest | Android | Manuela Galarza | Without internet the delete is saved in `pending_quest_actions` as `delete`, applied on the phone at once, and sent in order when the connection returns. | Active quest, quest details | Same as the other quest actions: the user is often outside with weak signal. |
 | BQ16 report | Android | Manuela Galarza | If a refresh fails, the last report stays on screen; without a report it shows "We couldn't load the report" with "Try again". | Developer view > BQ16 | The averages are calculated on the server, so the screen says it clearly instead of loading forever. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Sponsored Quest Opportunities (BQ13) | Android | Sharik Galviz | Fresh network data with memory reuse and persisted fallback; automatically refresh on reconnection while the ViewModel is active. | Profile > Sponsored Quest Opportunities | Previously saved recommendations stay available offline with a stale-data warning and retry option. |
+| Notifications | Android | Sharik Galviz | Network-first on opening; use saved notifications offline, persist pending read IDs, retry synchronization on reconnect. | Home and Notifications | Users can read their tray and mark notifications as read without losing updates after an app restart. |
+| BQ13 targeted notifications | Android | Sharik Galviz | Evaluate the existing RPC during fresh online notification fetches; skip when offline or local preferences prevent generation. | NotificationRepository | Existing notifications can still load if generation fails; evaluation can resume on reconnection. |
 
 **Android: Photo journal without internet and after reconnecting**
 
@@ -696,7 +843,9 @@ Specify the local storage strategies, where they were used, and why they make se
 | Photo journal | Android | Manuela Galarza | JSON file per user in `filesDir/photo_journal/<user>.json`, written to a `.tmp` file and then renamed. It checks there are 5 MB free and is deleted on log out. | The completed quests (category, has photo) and the list of photos (path, quest, place, category, date) with the date it was saved | It is one small object read and written whole, so a file is enough. The rename avoids a half written file. |
 | Photo journal images | Android | Manuela Galarza | Coil disk cache in `cacheDir/photo_journal_images` (50 MB), keyed by the storage path | Downloaded proof photos | They can be downloaded again, so the cache folder is the right place; Android can free it if it needs space. Deleted on log out because the photos are private. |
 | Delete quest | Android | Manuela Galarza | Room table `pending_quest_actions` (new type `delete`) | The quest to delete and when, until it is sent | Uses the same queue as the other quest actions, so they are sent in order. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Sponsored Quest Opportunities | Android | Sharik Galviz | Per-user JSON in `filesDir/sponsored_quests_<userId>.json`, temporary file then rename. | User activity summary, recommendations and save timestamp. | Supports reopening offline without an additional request. |
+| Notifications | Android | Sharik Galviz | Per-user JSON in `filesDir/notifications_<userId>.json` using `AtomicFile`. | Notification list, read status, pending read IDs and save timestamp. | Persists changes before publishing them, preserving pending updates across restarts. |
+| BQ13 notification preferences | Android | Sharik Galviz | Private SharedPreferences `bq13_preferences`, keys scoped by user ID. | Enabled flag and last successful creation timestamp. | Local opt-out and seven-day cooldown survive restarts; no shared backend changes. |
 
 ---
 
@@ -720,8 +869,8 @@ Specify the multi-threading strategies, where they were used, and why they make 
 | Photo journal images | Android | Manuela Galarza | Coil fetchers on `Dispatchers.IO.limitedParallelism(4)` | Downloading and decoding the photos, at most 4 at a time | Avoids filling the network on a slow connection, and the grid keeps scrolling while the photos load. |
 | BQ16 report | Android | Manuela Galarza | `coroutineScope` + 2 `async` | The two RPCs (by source and by day) | They do not depend on each other, so the screen waits for the slower one, not for both. |
 | Full size proof photo | Android | Manuela Galarza | `Dispatchers.IO` to copy the gallery image, `Dispatchers.Default` to decode, rotate and compress | Reading a full size photo and scaling it to 1600 px | A full size photo takes a moment to decode, and doing it on the main thread froze the screen. |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-
+| Sponsored Quest Opportunities | Android | Sharik Galviz | `coroutineScope` with three `async` requests, `Dispatchers.Default`, `Dispatchers.IO`. | Monthly completions, user profile and sponsored attempts are fetched concurrently; recommendation mapping runs on Default and file work on IO. | Independent requests overlap; processing and file access do not block the UI. |
+| Notifications | Android | Sharik Galviz | Suspend functions, `viewModelScope`, repository/cache `Mutex`, `Dispatchers.IO`, shared `StateFlow`. | Remote reads and updates suspend; file work runs on IO; repository operations are serialized. | Prevents overlapping writes within the repository and keeps Home and Notifications in sync. Locking across network calls can delay concurrent operations. |
 ---
 
 ## 5.f Caching Strategies
@@ -737,7 +886,8 @@ Specify the caching strategies, where they were used, and why they make sense.
 | Low-use Categories (BQ7) | iOS | Daniel Reales | `LowUseCategoriesStore` uses a file-backed cache with one `<account UUID>.json` file per account in `Application Support/LowUseCategories`. The view model keeps one optional `LowUseCategoriesReport` for the displayed account and reuses it for five minutes based on `updatedAt`. Manual refresh and reconnection bypass the freshness check. | The cached report contains the category totals, weekly averages, four weekly counts and its refresh timestamp. | Reopening the view can load the saved report and skip a duplicate RPC while it is fresh. The saved report can also be shown offline after the five-minute window. |
 | Photo journal | Android | Manuela Galarza | Report in memory for 5 minutes, then the JSON file | The last Photo journal report | Going back and forth between Profile and the journal does not repeat the request. After 5 minutes it updates while the saved data is shown. |
 | Photo journal images | Android | Manuela Galarza | Two levels: memory (40 MB) + disk (50 MB), keyed by storage path, not by signed URL | 360 px thumbnails and 1600 px detail images | A signed URL changes every time, so a URL key would never match. With the path as key, a photo already on the phone is never downloaded or signed again (see 3. Micro-optimization). |
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
+| Sponsored Quest Opportunities | Android | Sharik Galviz | Per-user memory cache with five-minute TTL and JSON fallback. | User activity, eligibility inputs, recommendations and timestamp. | Reopening can avoid duplicate network calls; reconnection forces refresh. Month/activity invalidation and logout cleanup remain pending. |
+| Notifications | Android | Sharik Galviz | One-minute memory freshness for optional cached fetches; network-first on tray entry; cache-first local access for persisted snapshots. | Notification list, pending read IDs and timestamp. | Avoids redundant disk access and JSON decoding without changing network freshness policy; account-switch isolation and logout cleanup need further validation. |
 
 # Ethics Video and Project Board
 
