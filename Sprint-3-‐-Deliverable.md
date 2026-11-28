@@ -100,57 +100,50 @@ No changes were made in the functionalities of Sprint 2.
 - App behavior. `ExploreViewModel` observes the search query and selected category using Kotlin Flow. Search input is debounced for 300 milliseconds, and filtering runs on `Dispatchers.Default` using the events and quests already available. The filtered results are exposed through `ExploreUiState` and displayed by the screen. No new network request is needed for each search or category change.
 
 #### Scenario 14 - No internet while doing a quest
-
+ 
 - Description of the situation. The user is doing a quest in airplane mode and checks a step (with or without photo), starts a quest or gives up.
 - App behavior. `QuestRepository` sees there is no connection (or there are older actions waiting) and saves the action in the Room table `pending_quest_actions`. The change is applied right away in Room, so the screen updates at once. If the step has a photo, the JPEG is saved in the app's private folder (`filesDir/pending_photos`). Then it schedules `QuestSyncWorker` with WorkManager.
-
-#### Scenario 15 - Connection comes back with quest actions waiting
-
 <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario14_before.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario14_pending_sync.jpg?raw=true" width="230">
-
+ 
+#### Scenario 15 - Connection comes back with quest actions waiting
+ 
 - Description of the situation. The user turns the connection back on after doing steps offline.
 - App behavior. `ActiveQuestViewModel` listens to the connection status and reloads My Quests when it changes to online, so the offline notice goes away. WorkManager runs `QuestSyncWorker` only when there is a network (`NetworkType.CONNECTED`). `syncPending()` sends the actions one by one, oldest first, under a `Mutex`. If an action fails because of the network, the worker retries with exponential backoff, up to 8 attempts. If the server answers "Quest is not in progress", the action is treated as done. Sent actions and their photos are deleted from the phone. When the last step of a quest is sent, the server marks it as completed, so it leaves My Quests and appears in "Completed quests" in Profile.
-
-#### Scenario 16 - No internet when opening the BQ8 drop-off report
-
 <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario15_offline_all_steps.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario15_my_quests_offline.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario15_my_quests_reconnected.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario15_completed_after_sync.jpg?raw=true" width="230">
-- Description of the situation. A team member opens Profile → Team analytics in airplane mode.
+ 
+#### Scenario 16 - No internet when opening the BQ8 drop-off report
+ 
+- Description of the situation. A team member opens Profile → Developer view → BQ8 in airplane mode.
 - App behavior. `AnalyticsRepository` first reads the report saved in `filesDir/bq8_dropoff_report.json`. If it is less than 30 minutes old it is shown without calling Supabase. If it is older, it tries the network, and when that fails it shows the saved copy with the "Offline · saved copy from HH:mm" badge.
-
-#### Scenario 17 - No internet when opening the BQ2 step response screen
-
 <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario17_bq8_offline.jpg?raw=true" width="230">
-
+In the recording the saved copy was less than 30 minutes old, so it was shown directly with "Updated at 23:15", without calling Supabase.
+ 
+#### Scenario 17 - No internet when opening the BQ2 step response screen
+ 
 - Description of the situation. A team member opens the BQ2 screen without internet.
 - App behavior. The call to the `get_step_response_time` function fails, and the screen shows the error state with a "Try again" button that repeats the request.
-
+<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_saved_offline.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_reconnected.jpg?raw=true" width="230">
+ 
+Since Sprint 4 the screen shows the last saved report with its date and reloads when the connection returns.
+ 
 #### Scenario 18 - No internet when opening the Sponsored Quest Opportunity (BQ13)
-
-In the recording the saved copy was less than 30 minutes old, so it was shown directly with "Updated at 23:15", without calling Supabase.
-
+ 
 - Description of the situation. The user opens BQ13 while the device has no internet connection.
 - App behavior. The app first checks the in-memory `NSCache`. If no result is available, it checks `UserDefaults` and displays the last saved BQ13 result.
-
 #### Scenario 19 - Connection comes back while viewing the Sponsored Quest Opportunity (BQ13)
-
+ 
 - Description of the situation. The user is viewing BQ13 while offline and the connection is restored.
 - App behavior. `NWPathMonitor` detects the connection change and BQ13 automatically requests updated information from Supabase. The new result is displayed and saved again in `NSCache` and `UserDefaults`.
-
 #### Scenario 20 - No internet when opening Business Insights (BQ12)
-
+ 
 - Description of the situation. A signed-in user opens Profile → Business Insights offline.
 - App behavior. The screen reads the account's report from NSCache or SwiftData and shows its date. Without a saved report, it asks the user to connect. Business activation requires internet.
-
 #### Scenario 21 - A BQ12 request fails while online
-
+ 
 - Description of the situation. NetworkMonitor reports a connection, but Supabase cannot be reached.
 - App behavior. The saved report remains visible with an error. The user can retry with Refresh report.
-
 #### Scenario 22 - Connection returns on Business Insights
-
-<img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_saved_offline.jpg?raw=true" width="230"> <img src="https://github.com/jdgutierrezr/ISIS3510-Moviles-Group32/blob/main/.wiki-assets/ss/s3_scenario18_bq2_reconnected.jpg?raw=true" width="230">
-
-- Since Sprint 4 the screen shows the last saved report with its date and reloads when the connection returns.
+ 
 - Description of the situation. Connectivity returns while the report screen is visible.
 - App behavior. NetworkMonitor triggers a fresh request. The result replaces the cached and saved report. If a request is still running, one retry waits for it to finish.
 
