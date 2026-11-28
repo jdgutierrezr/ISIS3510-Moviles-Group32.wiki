@@ -4,8 +4,6 @@
 
 ## 1. Sprint 3 feedback
 
-[TO BE COMPLETED]
-
 Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functionalities based on feedback received during the previous oral exam.
 
 ### iOS
@@ -40,8 +38,6 @@ Describe any changes, fixes or improvements made to Sprint 2 or Sprint 3 functio
 ---
 
 ## 2. Value Proposition
-
-[TO BE COMPLETED]
 
 Justify that the value proposition of the app is being delivered.
 
@@ -91,8 +87,6 @@ The feature uses existing completion records, sponsored quest attempts, active s
 
 ### 3.1 Optimization Selected
 
-[TO BE COMPLETED]
-
 Describe the performance problem identified in the application and explain why it was selected for optimization.
 
 **iOS: Catalina Villacris**
@@ -118,13 +112,6 @@ The Photo journal shows the proof photos stored in Supabase Storage through **si
 - **MO2, Cache-first local access.** The repository repeatedly read and deserialized the same per-user JSON snapshot, even when a persisted copy was already present in memory. This was selected because opening Notifications and applying read actions repeatedly access the local snapshot.
 
 ### 3.2 Profiling Scenario
-
-[TO BE COMPLETED]
-
-- Scenario: [TO BE COMPLETED]
-- Platform: [TO BE COMPLETED]
-- Device: [TO BE COMPLETED]
-- Profiling tool: [TO BE COMPLETED]
 
 **iOS: Catalina Villacris**
 
@@ -163,12 +150,6 @@ We compared commits `985ca1f` and `ae7be00` in an isolated iOS harness on an iPh
 - The counters measure application-level remote calls, logical file reads and deserializations, not transport-level packets or physical disk I/O.
 
 ### 3.3 Before Optimization
-
-[TO BE COMPLETED]
-
-Describe the performance before implementing the optimization.
-
-[PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
 
 **iOS: Catalina Villacris**
 
@@ -229,14 +210,6 @@ strategy=BEFORE pending=16 requests=16 successful=16 remaining=0 duration_ms=330
 
 ### 3.4 Optimization Implemented
 
-[TO BE COMPLETED]
-
-Describe:
-
-- What was changed.
-- Why the change should improve performance.
-- Which feature or component was affected.
-
 **iOS: Catalina Villacris**
 
 - **What was changed:** `ImageDownsampler.compressForUpload` creates a downsampled image directly with ImageIO (`CGImageSourceCreateThumbnailAtIndex`, max 800 px for the avatar and 1600 px for quest proofs) and encodes it inside `Task.detached(priority: .userInitiated)`.
@@ -268,10 +241,6 @@ The calculator now counts distinct places, categories, activity periods and mont
 - **MO2:** `FileNotificationCache.readLocal` now checks the per-user memory map under a `Mutex` before switching to `Dispatchers.IO`. On a miss it checks again under the lock, reads the persisted JSON and stores the result in memory. This avoids repeated file reads and decoding without changing the network-first policy when opening Notifications.
 
 ### 3.5 Supporting Code
-
-[TO BE COMPLETED]
-
-Add the relevant code supporting the optimization.
 
 **iOS: Catalina Villacris**
 
@@ -522,8 +491,6 @@ The instrumentation uses `TimeSource.Monotonic.markNow()` and records elapsed mi
 
 ### 3.6 After Optimization
 
-[TO BE COMPLETED]
-
 Describe the performance after implementing the optimization.
 
 **iOS: Catalina Villacris**
@@ -603,11 +570,6 @@ strategy=AFTER pending=16 requests=1 successful=16 remaining=0 duration_ms=443
 <img width="1368" height="496" alt="image" src="https://github.com/user-attachments/assets/b57b8a3a-a312-42ff-bafd-767703b79416" />
 
 ### 3.7 Before vs. After
-
-| Metric | Before | After | Improvement |
-|---|---|---|---|
-| [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
-
 
 **iOS: Catalina Villacris**
 
