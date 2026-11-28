@@ -16,7 +16,7 @@
 | **MS10** | In this MS we will talk about local storage in mobile devices and Eventual Connectivity. | [Not page]() |
 | **MS11** | This micro-sprint will be about Performance and Caching. | [Not page]() |
 | **MS12** | During this micro-sprint, we will review performance, builds and runs. | [Not page]() |
-| **Sprint 3** | Final Sprint 3 Deliverable | [Sprint 3](Sprint-3---delirevable) |
+| **Sprint 3** | Final Sprint 3 Deliverable | [Sprint 3](Sprint-3-‐-Deliverable) |
  
 ---
 

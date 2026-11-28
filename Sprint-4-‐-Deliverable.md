@@ -126,9 +126,7 @@ Describe the performance before implementing the optimization.
 
 The photo was decoded and encoded on the main thread at full resolution: **50 ms of processing, all of it blocking the main thread** (about 3 frames at 60 Hz in which the UI cannot draw or respond), and an **807 KB** file was uploaded for an image that is shown as a small avatar.
 
-![Before](
 <img width="545" height="121" alt="Screenshot 2026-11-27 at 10 18 13 PM" src="https://github.com/user-attachments/assets/fae2b8c4-e602-4a28-b913-c7035e6122a6" />
-)
 
 **iOS: Daniel Reales**
 
@@ -353,9 +351,7 @@ Describe the performance after implementing the optimization.
 
 Processing went down to **21 ms** and it runs on a background thread, so the **main thread is blocked 0 ms**. The uploaded file went from 807 KB to **71 KB**, which also makes the upload faster on mobile data.
 
-![After](
 <img width="548" height="97" alt="Screenshot 2026-11-27 at 10 19 01 PM" src="https://github.com/user-attachments/assets/44fcff6b-cd4d-4dd1-aa88-e8ead97fadbd" />
-)
 
 
 [PROFILING SCREENSHOT / LOG - TO BE COMPLETED]
@@ -407,6 +403,7 @@ memory  PSS 140.2 MB
 * **iOS – Catalina Villacris**
 
 | Metric | Before | After | Improvement |
+|---|---|---|---|
 | Processing time (same 1467 KB photo) | 50 ms | 21 ms | 58% faster |
 | Main thread blocked | 50 ms | 0 ms | 100% – main thread free |
 | Uploaded file size | 807 KB | 71 KB | 91% smaller |
@@ -463,7 +460,6 @@ Sprint 4 requires one new view per teammate. These views must be different from 
 | iOS | My Stats | Daniel Reales | From Profile, users can see completed and abandoned quest counts, completion rate, distinct places visited, top categories, completion times, six months of activity and estimated distance between consecutive quest locations. | Summary cards surface the totals first, and charts show patterns across categories, Bogotá time bands and months. The distance is labeled as an estimate based on straight-line segments. |
 | iOS | Low-use Categories (BQ7) | Daniel Reales | The internal Developer Dashboard lists categories with low quest-start activity and shows weekly counts, total starts and weekly averages. | The report shows the four complete weeks used in the calculation so reviewers can interpret the average. It labels saved data with its last refresh time when offline. |
 | Android | My Stats | Juan David Gutierrez | Opened from Profile ▸ My stats. Shows completed and abandoned quests, completion rate, places visited, approximate distance, top 3 categories, active hours and quests per month for the last 6 months. | One card per topic, big numbers for totals and bars to compare. It is calculated on the phone, with no backend changes. A yellow notice with an icon marks saved data. Without completed quests it shows a message instead of empty charts. |
-
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 
 
@@ -520,7 +516,6 @@ List all the features that will be delivered in this sprint, including functiona
 | My Stats | Sprint 4 | Android | Juan David Gutierrez | New view with the user's quest history summary. Works offline. |
 | Inactive users insights (BQ9) and app open tracking | Sprint 4 | Android | Juan David Gutierrez | Compares inactive and active users, and records each app open. |
 | Developer view | Sprint 4 | Android | Juan David Gutierrez | Password protected screen that groups the internal BQ reports, also in release builds. |
-
 | [TO BE COMPLETED] | Sprint 2 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | Sprint 3 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
@@ -539,8 +534,6 @@ The BQs implemented in this sprint must come from the list submitted in the Spri
 | NEW BQ15: How many of my completed quests have photo proof, and which categories have I documented the most? | Catalina Villacris | Type 2 | Shown directly to the user to reinforce the gamification loop: the journal turns each photo proof into a visible record of their adventures and motivates them to document more quests. For the business side, the share of documented quests per category shows which categories generate *verified* visits, which supports charging businesses per engagement in sponsored quests. |
 | BQ7. Which place categories receive fewer than three quest starts per week on average over the last four complete weeks? | Daniel Reales | Type 3 | This report helps the team decide which categories may need more visibility or a review of their quest supply. Swift calls the same Supabase RPC, `get_low_use_categories`, as Kotlin. An iPhone 17 simulator run against live Supabase returned seven categories with four weekly counts each and averages below three. A separate simulator check reopened the saved report with connectivity set to offline. |
 | BQ9: What do users who haven't opened the app in the last 2 weeks have in common? | Juan David Gutierrez (Android) | Type 3 | Brings to Android the report that iOS delivered in Sprint 3. A user is inactive after more than 14 days without opening the app, or if there is no recorded open. It compares both groups by notifications and quest history, and shows the most common age range, occupation and favorite category. It helps decide who to re-engage and how. |
-
-
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
 | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] | [TO BE COMPLETED] |
